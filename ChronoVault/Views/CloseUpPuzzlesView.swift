@@ -173,7 +173,7 @@ struct CloseUpModalOverlay: View {
                         )
                         .overlay(
                             RoundedRectangle(cornerRadius: 10)
-                                .strokeBorder(unlocked ? VaultTheme.solvedEmerald : VaultTheme.brassGradient, lineWidth: 2)
+                                .strokeBorder(unlocked ? VaultTheme.solvedEmerald : VaultTheme.brassMid, lineWidth: 2)
                         )
 
                     Button {
@@ -399,7 +399,7 @@ struct CloseUpModalOverlay: View {
                                 .foregroundColor(s.studySafeUnlocked ? VaultTheme.solvedEmerald : VaultTheme.brassBright)
                                 .frame(width: 86, height: 86)
                                 .background(Circle().fill(VaultTheme.walnutMid))
-                                .overlay(Circle().strokeBorder(s.studySafeUnlocked ? VaultTheme.solvedEmerald : VaultTheme.brassGradient, lineWidth: 3))
+                                .overlay(Circle().strokeBorder(s.studySafeUnlocked ? VaultTheme.solvedEmerald : VaultTheme.brassMid, lineWidth: 3))
                             Text(store.t(names[val]))
                                 .font(.system(size: 12, weight: .semibold, design: .serif))
                                 .foregroundColor(VaultTheme.creamText)
@@ -668,7 +668,7 @@ struct CloseUpModalOverlay: View {
                                 Circle()
                                     .fill(VaultTheme.walnutMid)
                                     .frame(width: 108, height: 108)
-                                    .overlay(Circle().strokeBorder(installed ? (s.studyGearAngles[i] == 0 ? VaultTheme.solvedEmerald : VaultTheme.brassGradient) : VaultTheme.brassDark, lineWidth: 3))
+                                    .overlay(Circle().strokeBorder(installed ? (s.studyGearAngles[i] == 0 ? VaultTheme.solvedEmerald : VaultTheme.brassBright) : VaultTheme.brassDark, lineWidth: 3))
                                 if installed {
                                     Image(systemName: "gearshape.fill")
                                         .font(.system(size: 68))
