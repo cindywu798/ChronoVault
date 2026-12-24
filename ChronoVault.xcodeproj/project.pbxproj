@@ -31,7 +31,7 @@
 		A10000000000000000000004 /* EscapeModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EscapeModels.swift; sourceTree = "<group>"; };
 		A10000000000000000000005 /* HapticsManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HapticsManager.swift; sourceTree = "<group>"; };
 		A10000000000000000000006 /* SoundManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundManager.swift; sourceTree = "<group>"; };
-		A10000000000000000000007 /* EscapeStore.swift */ = {isa = PBXBuildFile; lastKnownFileType = sourcecode.swift; path = EscapeStore.swift; sourceTree = "<group>"; };
+		A10000000000000000000007 /* EscapeStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EscapeStore.swift; sourceTree = "<group>"; };
 		A10000000000000000000008 /* VaultTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VaultTheme.swift; sourceTree = "<group>"; };
 		A10000000000000000000009 /* PencilNotebookView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PencilNotebookView.swift; sourceTree = "<group>"; };
 		A1000000000000000000000A /* RoomWallCanvasView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoomWallCanvasView.swift; sourceTree = "<group>"; };
