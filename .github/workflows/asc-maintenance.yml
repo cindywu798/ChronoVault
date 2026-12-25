@@ -14,6 +14,7 @@ on:
           - check-xcode-cloud
           - list-builds
           - fix-testflight
+          - resend-invite
       bundle_id:
         description: 'Target Bundle ID under account'
         required: false
@@ -51,7 +52,98 @@ jobs:
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
         run: |
           TARGET_BUNDLE="${{ inputs.bundle_id }}"
-          if [ "${{ inputs.action }}" = "fix-testflight" ]; then
+          if [ "${{ inputs.action }}" = "resend-invite" ]; then
+            python3 - "$TARGET_BUNDLE" <<'PY'
+          import json, sys, urllib.parse
+          sys.path.insert(0, "scripts")
+          import asc_helper as asc
+
+          bundle_id = sys.argv[1]
+          app = asc.find_app(bundle_id)
+          assert app, f"App not found for {bundle_id}"
+          app_id = app["id"]
+          print(f"=== App: {app['attributes'].get('name')} ({bundle_id}, id={app_id}) ===")
+
+          # Check TreehouseEscape groups & testers for comparison
+          th = asc.find_app("com.cindy.TreehouseEscape")
+          if th:
+              for g in asc.api_request("GET", f"/v1/apps/{th['id']}/betaGroups").get("data", []):
+                  ts = asc.api_request("GET", f"/v1/betaGroups/{g['id']}/betaTesters").get("data", [])
+                  print(f"[TreehouseEscape] Group '{g['attributes'].get('name')}' internal={g['attributes'].get('isInternalGroup')} testers={[(t['id'], t['attributes'].get('email'), t['attributes'].get('state')) for t in ts]}")
+
+          # Inspect ChronoVault2 groups & testers
+          groups = asc.api_request("GET", f"/v1/apps/{app_id}/betaGroups").get("data", [])
+          for g in groups:
+              gid = g["id"]
+              ga = g["attributes"]
+              testers = asc.api_request("GET", f"/v1/betaGroups/{gid}/betaTesters").get("data", [])
+              print(f"[ChronoVault2] Group '{ga.get('name')}' (id={gid}) internal={ga.get('isInternalGroup')} allBuilds={ga.get('hasAccessToAllBuilds')} testers={[(t['id'], t['attributes'].get('email'), t['attributes'].get('state'), t['attributes'].get('inviteType')) for t in testers]}")
+              for t in testers:
+                  tid = t["id"]
+                  em = t["attributes"].get("email")
+                  print(f"  -> Sending betaTesterInvitation to {em} (tester_id={tid}) for app {app_id}...")
+                  try:
+                      inv = asc.api_request(
+                          "POST",
+                          "/v1/betaTesterInvitations",
+                          {
+                              "data": {
+                                  "type": "betaTesterInvitations",
+                                  "relationships": {
+                                      "app": {"data": {"type": "apps", "id": app_id}},
+                                      "betaTester": {"data": {"type": "betaTesters", "id": tid}},
+                                  },
+                              }
+                          },
+                      )
+                      print(f"  ✅ INVITATION SENT! id={inv.get('data', {}).get('id')}")
+                  except Exception as exc:
+                      print(f"  ⚠️ Direct betaTesterInvitations failed: {exc}")
+                      # Fallback: remove & re-add tester to internal group now that Build 2 is VALID, then re-send!
+                      try:
+                          asc.api_request("DELETE", f"/v1/betaGroups/{gid}/relationships/betaTesters", {"data": [{"type": "betaTesters", "id": tid}]})
+                          print(f"  -> Removed tester {tid} from group {gid}")
+                          re_t = asc.api_request(
+                              "POST",
+                              "/v1/betaTesters",
+                              {
+                                  "data": {
+                                      "type": "betaTesters",
+                                      "attributes": {
+                                          "email": em,
+                                          "firstName": t["attributes"].get("firstName") or "Cindy",
+                                          "lastName": t["attributes"].get("lastName") or "Tester",
+                                      },
+                                      "relationships": {
+                                          "betaGroups": {"data": [{"type": "betaGroups", "id": gid}]}
+                                      },
+                                  }
+                              },
+                          )
+                          new_tid = re_t["data"]["id"]
+                          print(f"  -> Re-added tester to group {gid}: new_id={new_tid}")
+                          inv2 = asc.api_request(
+                              "POST",
+                              "/v1/betaTesterInvitations",
+                              {
+                                  "data": {
+                                      "type": "betaTesterInvitations",
+                                      "relationships": {
+                                          "app": {"data": {"type": "apps", "id": app_id}},
+                                          "betaTester": {"data": {"type": "betaTesters", "id": new_tid}},
+                                      },
+                                  }
+                              },
+                          )
+                          print(f"  ✅ RE-INVITATION SENT! id={inv2.get('data', {}).get('id')}")
+                      except Exception as exc2:
+                          print(f"  ❌ Fallback re-invite failed: {exc2}")
+
+          # Also check app-level betaTesters directly
+          app_bts = asc.api_request("GET", f"/v1/betaTesters?filter[apps]={app_id}").get("data", [])
+          print(f"[ChronoVault2] All app betaTesters after invite: {[(t['id'], t['attributes'].get('email'), t['attributes'].get('state')) for t in app_bts]}")
+          PY
+          elif [ "${{ inputs.action }}" = "fix-testflight" ]; then
             python3 - "$TARGET_BUNDLE" <<'PY'
           import json, sys, urllib.parse
           sys.path.insert(0, "scripts")
