@@ -12,6 +12,10 @@ struct ContentView: View {
                 ChapterSelectView()
             case .playing:
                 GameScreenView()
+            case .vaultsMap:
+                HundredVaultsMapView()
+            case .vaultsPlaying:
+                HundredVaultsPlayView()
             }
         }
         .animation(.easeInOut(duration: 0.25), value: store.route)

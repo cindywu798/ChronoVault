@@ -84,9 +84,9 @@ struct TitleScreenView: View {
 
                     // Footer feature highlights
                     HStack(spacing: 24) {
-                        featureTag(icon: "cube.transparent", text: LText("3 Escape Chapters", "3 大主题密室"))
+                        featureTag(icon: "door.left.hand.open", text: LText("100 Vaults · 30 Venues", "100 门机关 · 30 场景"))
+                        featureTag(icon: "cube.transparent", text: LText("3 Estate Chapters", "3 大庄园剧情章"))
                         featureTag(icon: "pencil.and.outline", text: LText("Apple Pencil Notebook", "手写线索草稿本"))
-                        featureTag(icon: "sparkles", text: LText("100% Offline & Ad-Free", "纯离线无广告"))
                     }
                     .padding(.bottom, 24)
                 }
@@ -158,29 +158,29 @@ struct TitleScreenView: View {
                     )
                 )
 
-            Text(store.t("The Horologist's Study", "钟表师书房 · 温室 · 天球穹顶"))
+            Text(store.t("3 Estate Chapters + 100 Vaults Mode", "3 大庄园剧情章 + 100 门机关逃脱"))
                 .font(.system(size: 20, weight: .medium, design: .serif))
                 .italic()
                 .foregroundColor(VaultTheme.mutedBrassText)
 
             Text(store.t(
-                "Explore 4 panoramic walls per sanctuary, manipulate tactile brass contraptions, craft split relics, and sketch clues in your Apple Pencil Field Notebook.",
-                "在三座机关密室中环视四面墙体，操作精密黄铜装置，合成失落遗物，并用 iPad 手写草稿本记录你的推理线索。"
+                "Explore 4 panoramic walls across the Vance Estate, or conquer 100 escalating Prison-Break Vaults across 30 distinct dark-mystery rooms and 13 tactile adult mechanics.",
+                "既可环视四面墙体探索范斯庄园三部曲，也可挑战全新「百门机关密室」：30 套独立暗黑场景、13 种硬核成人机关、五大递进难度！"
             ))
             .font(.system(size: 15, design: .serif))
             .foregroundColor(VaultTheme.creamText.opacity(0.84))
             .multilineTextAlignment(alignment == .leading ? .leading : .center)
             .lineSpacing(5)
 
-            HStack(spacing: 14) {
+            HStack(spacing: 12) {
                 Button {
-                    store.route = .chapters
+                    store.route = .vaultsMap
                     HapticsManager.shared.brassTap()
                     SoundManager.shared.playBrassClick()
                 } label: {
                     HStack(spacing: 8) {
                         Image(systemName: "door.left.hand.open")
-                        Text(store.t("Enter the Estate", "踏入钟表庄园"))
+                        Text(store.t("100 Vaults Mode", "百门机关密室"))
                     }
                     .padding(.horizontal, 8)
                     .padding(.vertical, 4)
@@ -188,11 +188,16 @@ struct TitleScreenView: View {
                 .buttonStyle(BrassActionButtonStyle(prominent: true))
 
                 Button {
-                    store.openChapter(.study)
+                    store.route = .chapters
+                    HapticsManager.shared.brassTap()
+                    SoundManager.shared.playBrassClick()
                 } label: {
-                    Text(store.t("Quick Play · Ch. I", "直入第一章"))
-                        .padding(.horizontal, 6)
-                        .padding(.vertical, 4)
+                    HStack(spacing: 6) {
+                        Image(systemName: "building.columns.fill")
+                        Text(store.t("Estate Chapters", "庄园剧情篇"))
+                    }
+                    .padding(.horizontal, 6)
+                    .padding(.vertical, 4)
                 }
                 .buttonStyle(BrassActionButtonStyle(prominent: false))
             }
@@ -257,16 +262,34 @@ struct ChapterSelectView: View {
 
                         Spacer()
 
-                        Button {
-                            store.toggleLanguage()
-                        } label: {
-                            Text(store.language.shortLabel)
-                                .font(.system(size: 13, weight: .bold, design: .monospaced))
-                                .foregroundColor(VaultTheme.brassBright)
+                        HStack(spacing: 8) {
+                            Button {
+                                store.route = .vaultsMap
+                                HapticsManager.shared.brassTap()
+                                SoundManager.shared.playBrassClick()
+                            } label: {
+                                HStack(spacing: 5) {
+                                    Image(systemName: "door.left.hand.open")
+                                    Text(store.t("100 Vaults", "百门模式"))
+                                }
+                                .font(.system(size: 13, weight: .bold, design: .serif))
+                                .foregroundColor(VaultTheme.walnutDeep)
                                 .padding(.horizontal, 12)
                                 .padding(.vertical, 7)
-                                .background(Capsule().fill(VaultTheme.walnutMid))
-                                .overlay(Capsule().strokeBorder(VaultTheme.brassMid, lineWidth: 1))
+                                .background(Capsule().fill(VaultTheme.brassBright))
+                            }
+
+                            Button {
+                                store.toggleLanguage()
+                            } label: {
+                                Text(store.language.shortLabel)
+                                    .font(.system(size: 13, weight: .bold, design: .monospaced))
+                                    .foregroundColor(VaultTheme.brassBright)
+                                    .padding(.horizontal, 12)
+                                    .padding(.vertical, 7)
+                                    .background(Capsule().fill(VaultTheme.walnutMid))
+                                    .overlay(Capsule().strokeBorder(VaultTheme.brassMid, lineWidth: 1))
+                            }
                         }
                     }
                     .padding(.horizontal, 26)

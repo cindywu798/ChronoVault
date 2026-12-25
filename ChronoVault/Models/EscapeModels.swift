@@ -442,4 +442,6 @@ enum AppRoute: Equatable {
     case title
     case chapters
     case playing(ChapterID)
+    case vaultsMap
+    case vaultsPlaying(Int)
 }

@@ -3,11 +3,13 @@ import SwiftUI
 @main
 struct ChronoVaultApp: App {
     @StateObject private var store = EscapeStore()
+    @StateObject private var vaults = HundredVaultsStore()
 
     var body: some Scene {
         WindowGroup {
             ContentView()
                 .environmentObject(store)
+                .environmentObject(vaults)
                 .preferredColorScheme(.dark)
                 .onAppear {
                     #if DEBUG

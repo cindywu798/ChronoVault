@@ -257,6 +257,95 @@
     border: 1.5px solid var(--brass-dark); padding: 0; overflow: hidden;
   }
   .conduit-cell.lit { background: #262213; border: 2px solid var(--amber); box-shadow: 0 0 12px rgba(255,191,82,.35); }
+
+  /* === V100 STYLES === */
+  .v100-map { flex: 1; display: flex; flex-direction: column; padding: 12px 18px; overflow: hidden; background: linear-gradient(180deg, #140e0a, #1b120c); gap: 10px; }
+  .v100-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .v100-ch-strip { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 4px; flex-shrink: 0; }
+  .v100-ch-tab {
+    min-width: 112px; padding: 6px 10px; border-radius: 10px; text-align: left;
+    background: var(--walnut-mid); border: 1px solid rgba(199,148,66,.45); color: var(--cream);
+    display: flex; flex-direction: column; gap: 2px; flex-shrink: 0;
+  }
+  .v100-ch-tab.active { background: var(--brass-bright); color: var(--walnut-deep); border-color: #fff3cf; }
+  .v100-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; overflow-y: auto; flex: 1; align-content: start; padding-bottom: 12px; }
+  @media (max-width: 820px) { .v100-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .v100-card {
+    background: var(--walnut-mid); border: 1.4px solid rgba(199,148,66,.5); border-radius: 13px;
+    overflow: hidden; text-align: left; display: flex; flex-direction: column; transition: transform .13s;
+  }
+  .v100-card:hover { transform: translateY(-2px); border-color: var(--brass-bright); }
+  .v100-card.solved { border-color: var(--emerald); }
+  .v100-card.boss { border-color: var(--amber); border-width: 1.8px; }
+  .v100-card.locked { opacity: .55; }
+  .v100-thumb { position: relative; height: 90px; background: #0c0806; overflow: hidden; }
+  .v100-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .v100-thumb-badges { position: absolute; top: 5px; left: 5px; right: 5px; display: flex; align-items: center; gap: 4px; }
+  .v100-badge { font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 999px; background: var(--brass-bright); color: var(--walnut-deep); }
+  .v100-badge.boss { background: var(--crimson); color: var(--cream); }
+  .v100-badge.dual { background: #c77dff; color: #190d24; }
+
+  .v100-play { flex: 1; display: flex; flex-direction: column; min-height: 0; background: #070504; position: relative; }
+  .v100-stage-wrap { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 4px 10px; background: #050403; position: relative; overflow: hidden; }
+  .v100-stage { position: relative; aspect-ratio: 16 / 9; height: 100%; max-width: 100%; max-height: 100%; border-radius: 8px; overflow: hidden; box-shadow: 0 12px 34px rgba(0,0,0,.75); }
+  .v100-stage img.v100-bg { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .v100-spot {
+    position: absolute; transform: translate(-50%, -50%); border-radius: 12px;
+    border: 1.6px dashed rgba(240,199,112,.7); background: rgba(0,0,0,.08);
+    display: flex; align-items: flex-end; justify-content: center; cursor: pointer; transition: .15s;
+  }
+  .v100-spot:hover { background: rgba(255,191,82,.12); border-color: var(--amber); }
+  .v100-spot.done { border-style: solid; border-color: var(--emerald); }
+  .v100-spot.alert { box-shadow: 0 0 0 2px var(--amber), 0 0 18px rgba(255,191,82,.75); border-color: var(--amber); }
+  .v100-spot-lbl {
+    margin-bottom: -11px; white-space: nowrap; font-size: 11px; font-weight: 700; padding: 3px 9px;
+    border-radius: 999px; background: rgba(18,12,8,.94); border: 1px solid rgba(240,199,112,.75); color: var(--cream);
+  }
+  .v100-tool-btn {
+    position: absolute; transform: translate(-50%, -50%); z-index: 6;
+    padding: 5px 11px; border-radius: 999px; background: var(--amber); color: var(--walnut-deep);
+    border: 1.6px solid var(--cream); font-size: 11.5px; font-weight: 800; box-shadow: 0 0 16px rgba(255,191,82,.8);
+  }
+  .v100-satchel {
+    display: flex; align-items: center; gap: 8px; padding: 8px 14px; background: var(--walnut-mid);
+    border-top: 1.5px solid rgba(199,148,66,.45); flex-wrap: wrap; z-index: 8;
+  }
+  .v100-inv-chip {
+    display: inline-flex; align-items: center; gap: 5px; padding: 5px 11px; border-radius: 999px;
+    background: var(--velvet); border: 1.2px solid rgba(199,148,66,.65); font-size: 12px; font-weight: 700; color: var(--cream);
+  }
+  .v100-inv-chip.sel { background: var(--walnut-light); border-color: var(--amber); box-shadow: 0 0 10px rgba(255,191,82,.35); }
+  .v100-collect-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 9px 16px; background: #0e2820; border-bottom: 1.5px solid var(--emerald); flex-shrink: 0;
+  }
+  .v100-clue-strip {
+    background: linear-gradient(135deg, var(--parchment), var(--parchment-edge)); color: var(--ink);
+    border: 1.5px solid var(--brass-dark); border-radius: 10px; padding: 8px 12px; width: 100%;
+    text-align: center; font-size: 13px; font-weight: 700; white-space: pre-line; line-height: 1.45;
+  }
+  .v100-pipe-grid { display: grid; gap: 5px; }
+  .v100-pipe-cell { border-radius: 8px; background: var(--walnut-mid); border: 1.4px solid var(--brass-dark); padding: 0; overflow: hidden; }
+  .v100-pipe-cell.lit { background: #2c2311; border-color: var(--amber); box-shadow: 0 0 10px rgba(255,191,82,.35); }
+  .v100-gear-btn {
+    width: 78px; height: 92px; border-radius: 12px; background: var(--walnut-mid);
+    border: 1.6px solid var(--brass-mid); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  }
+  .v100-gear-btn.ok { border-color: var(--emerald); background: #10261d; }
+  .v100-maze-grid { display: grid; gap: 3px; }
+  .v100-maze-cell { border-radius: 5px; display: flex; align-items: center; justify-content: center; font-weight: 800; background: var(--velvet); border: 1px solid rgba(199,148,66,.35); }
+  .v100-maze-cell.wall { background: #3b2619; border-color: var(--brass-dark); color: #6e4b2c; }
+  .v100-maze-cell.player { background: var(--brass-bright); color: var(--walnut-deep); }
+  .v100-light-btn {
+    width: 68px; height: 82px; border-radius: 12px; background: var(--walnut-mid); border: 1.6px solid var(--brass-dark);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+  }
+  .v100-light-btn.on { background: var(--walnut-light); border-color: var(--amber); box-shadow: 0 0 12px rgba(255,191,82,.35); }
+  .v100-organ-pipe {
+    width: 46px; border-radius: 8px; background: linear-gradient(90deg, var(--brass-bright), var(--brass-mid), var(--brass-dark));
+    border: 1px solid rgba(255,244,210,.5); color: var(--walnut-deep); font-weight: 900; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 6px;
+  }
+
 </style>
 </head>
 <body>
@@ -1383,6 +1472,629 @@
     </div>`;
   }
 
+
+  // === 100 VAULTS ADULT ENGINE (1:1 PARITY WITH SWIFT) ===
+  const V100_CAT = {"chapters":[{"id":1,"title":["I · The Vance Manor Wing","一 · 范斯庄园西翼"],"sub":["Rooms 1–10 · ★ Initiate","第 1–10 关 · ★ 见习密探"],"accent":"#D4A24C"},{"id":2,"title":["II · Guilds of Foggy London","二 · 雾都秘密行会"],"sub":["Rooms 11–20 · ★ Initiate","第 11–20 关 · ★ 见习密探"],"accent":"#5FB487"},{"id":3,"title":["III · Forbidden Expeditions","三 · 禁域远征秘藏"],"sub":["Rooms 21–30 · ★★ Investigator","第 21–30 关 · ★★ 调查员"],"accent":"#6BB8E8"},{"id":4,"title":["IV · Alcatraz & Noir Files","四 · 铁牢与黑色档案"],"sub":["Rooms 31–40 · ★★ Investigator","第 31–40 关 · ★★ 调查员"],"accent":"#8AA8C7"},{"id":5,"title":["V · Subterranean Cipher Ring","五 · 地下密码掩体"],"sub":["Rooms 41–50 · ★★★ Cryptographer","第 41–50 关 · ★★★ 密码专家"],"accent":"#E6B450"},{"id":6,"title":["VI · Relics of the Nile","六 · 尼罗河法老秘陵"],"sub":["Rooms 51–60 · ★★★ Cryptographer","第 51–60 关 · ★★★ 密码专家"],"accent":"#DF9A4E"},{"id":7,"title":["VII · Abyssal Nautilus Deck","七 · 深渊鹦鹉螺舰桥"],"sub":["Rooms 61–70 · ★★★★ Infiltrator","第 61–70 关 · ★★★★ 潜行大师"],"accent":"#4ECDC4"},{"id":8,"title":["VIII · Obsidian Jungle Sanctum","八 · 黑曜石雨林神殿"],"sub":["Rooms 71–80 · ★★★★ Infiltrator","第 71–80 关 · ★★★★ 潜行大师"],"accent":"#7BC96F"},{"id":9,"title":["IX · Stormbound Sky Dreadnought","九 · 风暴飞艇舰长室"],"sub":["Rooms 81–90 · ★★★★★ Grandmaster","第 81–90 关 · ★★★★★ 宗师秘库"],"accent":"#C77DFF"},{"id":10,"title":["X · The Grand Chronosphere","十 · 终极永恒时计库"],"sub":["Rooms 91–100 · ★★★★★ Grandmaster","第 91–100 关 · ★★★★★ 宗师秘库"],"accent":"#F6C762"}],"scenes":[{"id":"v_study","img":"scenes/v_study.jpg","name":["Horologist's Study","钟表师书房"],"clueSpot":["Writing Desk","胡桃木书桌"],"safeSpot":["Clockwork Safe","机械密码柜"],"doorSpot":["Oak Study Door","橡木书房门"],"accent":"#D4A24C","clueRect":[0.2,0.72,0.28,0.24],"safeRect":[0.52,0.56,0.19,0.34],"doorRect":[0.8,0.53,0.18,0.52],"toolPos":[0.14,0.84]},{"id":"v_library","img":"scenes/v_library.jpg","name":["Candlelit Library","烛光古籍库"],"clueSpot":["Reading Table","丝绒阅览桌"],"safeSpot":["Lectern Strongbox","铁箍藏宝匣"],"doorSpot":["Arched Library Door","拱形藏书门"],"accent":"#C97B4B","clueRect":[0.14,0.8,0.24,0.22],"safeRect":[0.5,0.56,0.19,0.28],"doorRect":[0.77,0.54,0.18,0.48],"toolPos":[0.24,0.82]},{"id":"v_wine","img":"scenes/v_wine.jpg","name":["Estate Wine Cellar","地下石砌酒窖"],"clueSpot":["Oak Cask Table","橡木桶案台"],"safeSpot":["Iron Cellar Chest","铆钉铁箱"],"doorSpot":["Timber Cellar Door","铁钉酒窖门"],"accent":"#B85D43","clueRect":[0.14,0.76,0.24,0.3],"safeRect":[0.5,0.58,0.22,0.32],"doorRect":[0.82,0.55,0.16,0.52],"toolPos":[0.34,0.7]},{"id":"v_conservatory","img":"scenes/v_conservatory.jpg","name":["Moonlit Conservatory","月光玻璃温室"],"clueSpot":["Potting Bench","植物标本台"],"safeSpot":["Brass Reliquary","黄铜玻璃匣"],"doorSpot":["Wrought-Iron Gate","铁艺花窗门"],"accent":"#5FB487","clueRect":[0.18,0.72,0.26,0.26],"safeRect":[0.5,0.58,0.18,0.3],"doorRect":[0.86,0.55,0.16,0.54],"toolPos":[0.24,0.85]},{"id":"v_parlor","img":"scenes/v_parlor.jpg","name":["Victorian Parlor","壁炉会客厅"],"clueSpot":["Fireside Table","壁炉边几"],"safeSpot":["Rosewood Puzzle Box","紫檀机关箱"],"doorSpot":["Mahogany Parlor Door","红木客厅门"],"accent":"#C86464","clueRect":[0.14,0.76,0.24,0.26],"safeRect":[0.5,0.76,0.24,0.22],"doorRect":[0.86,0.52,0.16,0.56],"toolPos":[0.34,0.6]},{"id":"v_clockshop","img":"scenes/v_clockshop.jpg","name":["Watchmaker's Workshop","制表大师工坊"],"clueSpot":["Calipers Bench","精密制表台"],"safeSpot":["Clockwork Cabinet","齿轮机关柜"],"doorSpot":["Reinforced Shop Door","铁栓工坊门"],"accent":"#E0B054","clueRect":[0.14,0.76,0.24,0.26],"safeRect":[0.5,0.48,0.2,0.36],"doorRect":[0.86,0.54,0.16,0.56],"toolPos":[0.3,0.65]},{"id":"v_kitchen","img":"scenes/v_kitchen.jpg","name":["Estate Copper Scullery","庄园红铜厨房"],"clueSpot":["Butcher Block","橡木料理台"],"safeSpot":["Silverware Strongbox","银器保险箱"],"doorSpot":["Pantry Timber Door","石拱储藏门"],"accent":"#D4834C","clueRect":[0.12,0.74,0.22,0.28],"safeRect":[0.54,0.58,0.2,0.26],"doorRect":[0.87,0.56,0.14,0.48],"toolPos":[0.26,0.66]},{"id":"v_gallery","img":"scenes/v_gallery.jpg","name":["Aristocrat Gallery","贵族油画廊"],"clueSpot":["Marble Console","大理石玄关桌"],"safeSpot":["Gilded Collector Box","鎏金收藏匣"],"doorSpot":["Gilded Gallery Door","雕花画廊门"],"accent":"#B55464","clueRect":[0.16,0.7,0.22,0.28],"safeRect":[0.5,0.6,0.2,0.28],"doorRect":[0.86,0.56,0.16,0.56],"toolPos":[0.16,0.86]},{"id":"v_chapel","img":"scenes/v_chapel.jpg","name":["Gothic Manor Chapel","哥特石砌礼拜堂"],"clueSpot":["Stone Lectern","石雕经文台"],"safeSpot":["Bronze Reliquary","青铜圣物匣"],"doorSpot":["Ironbound Chapel Door","哥特尖拱门"],"accent":"#8E9AD4","clueRect":[0.18,0.6,0.16,0.26],"safeRect":[0.5,0.56,0.15,0.28],"doorRect":[0.85,0.54,0.15,0.54],"toolPos":[0.36,0.68]},{"id":"v_bank","img":"scenes/v_bank.jpg","name":["Grand Bank Treasury","皇家银行金库"],"clueSpot":["Bullion Counter","金条核算柜"],"safeSpot":["Octagonal Cipher Pedestal","八角密文台"],"doorSpot":["Circular Steel Vault","圆形钢铁金库门"],"accent":"#F6C762","clueRect":[0.19,0.66,0.3,0.26],"safeRect":[0.5,0.66,0.22,0.36],"doorRect":[0.8,0.52,0.26,0.54],"toolPos":[0.32,0.76]},{"id":"v_apothecary","img":"scenes/v_apothecary.jpg","name":["Alchemist's Apothecary","炼金药剂室"],"clueSpot":["Alembic Bench","蒸馏炼金台"],"safeSpot":["Apothecary Cipher Tower","炼金密码柱"],"doorSpot":["Studded Oak Door","黄铜药房门"],"accent":"#6CC484","clueRect":[0.14,0.72,0.24,0.28],"safeRect":[0.5,0.5,0.16,0.34],"doorRect":[0.88,0.56,0.16,0.54],"toolPos":[0.26,0.8]},{"id":"v_tailor","img":"scenes/v_tailor.jpg","name":["Savile Row Atelier","萨维尔高定裁缝室"],"clueSpot":["Cutting Table","红木裁剪台"],"safeSpot":["Leather Cipher Trunk","皮质密码箱"],"doorSpot":["Atelier Glass Door","玻璃镶板门"],"accent":"#7AA2D4","clueRect":[0.17,0.72,0.28,0.24],"safeRect":[0.5,0.74,0.26,0.26],"doorRect":[0.86,0.54,0.16,0.58],"toolPos":[0.34,0.68]},{"id":"v_printing","img":"scenes/v_printing.jpg","name":["Secret Printing Press","地下活字印刷所"],"clueSpot":["Compositor Bench","活字排版台"],"safeSpot":["Cast-Iron Strongbox","铸铁密码箱"],"doorSpot":["Riveted Press Door","钢铆作坊门"],"accent":"#C99B63","clueRect":[0.14,0.72,0.24,0.28],"safeRect":[0.5,0.66,0.22,0.24],"doorRect":[0.87,0.54,0.16,0.54],"toolPos":[0.32,0.7]},{"id":"v_detective","img":"scenes/v_detective.jpg","name":["Noir Detective Office","雨夜侦探事务所"],"clueSpot":["Detective Desk","侦探档案桌"],"safeSpot":["Evidence Safe","铁证保险柜"],"doorSpot":["Frosted Office Door","磨砂玻璃门"],"accent":"#6B9BB8","clueRect":[0.16,0.74,0.26,0.26],"safeRect":[0.55,0.48,0.16,0.3],"doorRect":[0.83,0.52,0.2,0.6],"toolPos":[0.38,0.72]},{"id":"v_theatre","img":"scenes/v_theatre.jpg","name":["Opera Backstage Vault","歌剧院后台秘室"],"clueSpot":["Masquerade Vanity","面具化妆台"],"safeSpot":["Illusionist Trunk","魔术机关箱"],"doorSpot":["Stage Steel Door","后台钢栓门"],"accent":"#D65A6A","clueRect":[0.16,0.68,0.24,0.3],"safeRect":[0.5,0.66,0.18,0.24],"doorRect":[0.87,0.54,0.16,0.54],"toolPos":[0.36,0.76]},{"id":"v_museum","img":"scenes/v_museum.jpg","name":["Antiquities Vault","博物馆文物秘库"],"clueSpot":["Curator's Desk","馆长鉴定桌"],"safeSpot":["Bronze Relic Box","青铜文物匣"],"doorSpot":["Gilded Security Door","鎏金青铜大门"],"accent":"#C8A85A","clueRect":[0.17,0.72,0.28,0.26],"safeRect":[0.5,0.68,0.18,0.26],"doorRect":[0.87,0.52,0.16,0.56],"toolPos":[0.24,0.84]},{"id":"v_boiler","img":"scenes/v_boiler.jpg","name":["Steam Boiler Vault","地下蒸汽锅炉房"],"clueSpot":["Pressure Bench","压力表工作台"],"safeSpot":["Valve Control Console","蒸汽阀控台"],"doorSpot":["Bulkhead Wheel Door","圆形手轮舱门"],"accent":"#E07E4A","clueRect":[0.14,0.72,0.26,0.28],"safeRect":[0.5,0.62,0.2,0.34],"doorRect":[0.81,0.55,0.22,0.44],"toolPos":[0.36,0.74]},{"id":"v_courtroom","img":"scenes/v_courtroom.jpg","name":["Old Bailey Chambers","伦敦法官内室"],"clueSpot":["Judge's Desk","法官法槌桌"],"safeSpot":["Legal Strongbox","律法档案箱"],"doorSpot":["Double Oak Doors","双开橡木法门"],"accent":"#B88B54","clueRect":[0.15,0.7,0.26,0.26],"safeRect":[0.54,0.64,0.2,0.26],"doorRect":[0.87,0.52,0.18,0.56],"toolPos":[0.32,0.72]},{"id":"v_train","img":"scenes/v_train.jpg","name":["Orient Express Sleeper","东方快车卧铺厢"],"clueSpot":["Carriage Table","车窗折叠桌"],"safeSpot":["Art-Deco Cipher Case","复古密码皮箱"],"doorSpot":["Vestibule Glass Door","彩玻车厢门"],"accent":"#D46B6B","clueRect":[0.26,0.7,0.26,0.22],"safeRect":[0.56,0.72,0.2,0.28],"doorRect":[0.84,0.52,0.2,0.62],"toolPos":[0.24,0.84]},{"id":"v_cathedral","img":"scenes/v_cathedral.jpg","name":["Cathedral Bell Crypt","大教堂钟楼地穴"],"clueSpot":["Astrolabe Lectern","星盘经文台"],"safeSpot":["Gilded Cipher Altar","八角鎏金祭坛"],"doorSpot":["Rose-Lock Crypt Gate","玫瑰锁石门"],"accent":"#9B8EE0","clueRect":[0.15,0.72,0.18,0.36],"safeRect":[0.44,0.7,0.2,0.24],"doorRect":[0.84,0.56,0.18,0.52],"toolPos":[0.3,0.78]},{"id":"v_submarine","img":"scenes/v_submarine.jpg","name":["Nautilus Brass Bridge","鹦鹉螺潜艇舰桥"],"clueSpot":["Navigation Chart Table","航海星图台"],"safeSpot":["Diving Helm Console","黄铜舵轮机关"],"doorSpot":["Pressure Hatch Door","深潜气密舱门"],"accent":"#4ECDC4","clueRect":[0.18,0.7,0.28,0.26],"safeRect":[0.5,0.64,0.18,0.36],"doorRect":[0.88,0.54,0.16,0.54],"toolPos":[0.34,0.6]},{"id":"v_airship","img":"scenes/v_airship.jpg","name":["Steampunk Airship Deck","蒸汽飞艇舰长舱"],"clueSpot":["Navigator's Desk","领航观测桌"],"safeSpot":["Compass Cipher Desk","罗盘密码台"],"doorSpot":["Riveted Airlock Door","飞艇气闸门"],"accent":"#7AA2F7","clueRect":[0.15,0.72,0.26,0.28],"safeRect":[0.53,0.66,0.2,0.3],"doorRect":[0.87,0.54,0.16,0.56],"toolPos":[0.3,0.64]},{"id":"v_lighthouse","img":"scenes/v_lighthouse.jpg","name":["Storm Cliff Lighthouse","风暴悬崖灯塔"],"clueSpot":["Maritime Log Desk","航海日志桌"],"safeSpot":["Signal Cipher Chest","信号密码铁箱"],"doorSpot":["Sea-Oak Tower Door","铁箍灯塔门"],"accent":"#6BB8E8","clueRect":[0.14,0.74,0.26,0.26],"safeRect":[0.55,0.68,0.18,0.26],"doorRect":[0.86,0.56,0.16,0.52],"toolPos":[0.3,0.7]},{"id":"v_egypt","img":"scenes/v_egypt.jpg","name":["Pharaoh Burial Vault","法老黄金墓室"],"clueSpot":["Expedition Altar","考古圣甲虫台"],"safeSpot":["Obsidian Sarcophagus Box","黑曜金饰秘匣"],"doorSpot":["Sandstone Seal Gate","砂岩轮锁墓门"],"accent":"#E8B94A","clueRect":[0.14,0.74,0.26,0.26],"safeRect":[0.55,0.64,0.22,0.28],"doorRect":[0.81,0.48,0.18,0.44],"toolPos":[0.26,0.68]},{"id":"v_mayan","img":"scenes/v_mayan.jpg","name":["Obsidian Jungle Temple","黑曜雨林神殿"],"clueSpot":["Explorer Stone Altar","探险石雕祭台"],"safeSpot":["Jade Sun-Disc Chest","翡翠日轮秘箱"],"doorSpot":["Concentric Temple Gate","同心石环神门"],"accent":"#5FD18C","clueRect":[0.2,0.72,0.28,0.26],"safeRect":[0.5,0.64,0.18,0.28],"doorRect":[0.82,0.52,0.2,0.54],"toolPos":[0.36,0.78]},{"id":"v_orient","img":"scenes/v_orient.jpg","name":["Imperial Jade Vault","古韵漆金茶阁"],"clueSpot":["Rosewood Tea Desk","红木香茗案"],"safeSpot":["Lacquer Jade Box","黑漆玉锁机关盒"],"doorSpot":["Circular Moon Gate","满月青铜环门"],"accent":"#D66E5A","clueRect":[0.19,0.78,0.3,0.24],"safeRect":[0.56,0.7,0.18,0.26],"doorRect":[0.82,0.56,0.24,0.46],"toolPos":[0.36,0.7]},{"id":"v_arctic","img":"scenes/v_arctic.jpg","name":["Polar Expedition Cabin","极光冰船舰长室"],"clueSpot":["Sextant Chart Desk","六分仪航海桌"],"safeSpot":["Expedition Cipher Chest","极地铁箍密码箱"],"doorSpot":["Frosted Hull Door","霜结船舱门"],"accent":"#6EE2D4","clueRect":[0.16,0.74,0.28,0.26],"safeRect":[0.56,0.68,0.22,0.32],"doorRect":[0.87,0.5,0.16,0.58],"toolPos":[0.34,0.68]},{"id":"v_prison","img":"scenes/v_prison.jpg","name":["Alcatraz Iron Cellblock","恶魔岛铁牢秘室"],"clueSpot":["Steel Cell Desk","铁壁囚室桌"],"safeSpot":["Warden's Lock Console","典狱长机关台"],"doorSpot":["Barred Steel Cell Door","重型铁栅囚门"],"accent":"#90A4AE","clueRect":[0.14,0.72,0.24,0.28],"safeRect":[0.5,0.62,0.2,0.32],"doorRect":[0.86,0.56,0.16,0.56],"toolPos":[0.26,0.62]},{"id":"v_bunker","img":"scenes/v_bunker.jpg","name":["Cold-War Cipher Bunker","冷战密电掩体"],"clueSpot":["Enigma Rotor Desk","转子密码机桌"],"safeSpot":["Analog Relay Console","模拟继电控台"],"doorSpot":["Circular Blast Door","圆形防爆巨门"],"accent":"#8BC34A","clueRect":[0.14,0.74,0.26,0.28],"safeRect":[0.57,0.7,0.24,0.32],"doorRect":[0.86,0.54,0.2,0.46],"toolPos":[0.34,0.72]},{"id":"v_observatory","img":"scenes/v_observatory.jpg","name":["Celestial Orrery Dome","星穹永恒天球台"],"clueSpot":["Astronomer's Desk","星象观测书桌"],"safeSpot":["Chronosphere Pedestal","永恒时计机关台"],"doorSpot":["Starlight Astrolabe Door","星光星盘秘门"],"accent":"#F6C762","clueRect":[0.16,0.78,0.28,0.26],"safeRect":[0.5,0.68,0.24,0.34],"doorRect":[0.86,0.54,0.18,0.52],"toolPos":[0.32,0.74]}],"matrix":[[0,1,2,3,4,5,6,7,8,9],[10,11,12,13,14,15,16,17,18,19],[20,21,29,23,24,25,26,27,28,22],[13,1,16,5,11,26,2,15,17,27],[12,18,0,14,25,6,10,3,7,28],[15,8,4,26,1,17,10,12,25,23],[16,22,5,18,13,2,11,26,0,20],[3,10,14,7,23,6,15,19,8,24],[5,16,18,13,22,1,12,20,11,21],[9,19,27,28,23,20,24,21,8,29]],"schedules":[["deductionPick","pipeConnect","algebraLock","mazeGrid","wordLock","sequenceLock","gearSync","balanceSum","organNotes","cipherLock"],["algebraLock","gearSync","lightsOut","deductionPick","runeSequence","pipeConnect","mirrorMatrix","mazeGrid","wordLock","sequenceLock"],["sequenceLock","mazeGrid","cipherLock","balanceSum","pipeConnect","organNotes","lightsOut","runeSequence","mirrorMatrix","algebraLock"],["wordLock","pipeConnect","deductionPick","gearSync","algebraLock","mazeGrid","lightsOut","balanceSum","runeSequence","cipherLock"],["cipherLock","lightsOut","sequenceLock","pipeConnect","mirrorMatrix","gearSync","deductionPick","organNotes","mazeGrid","wordLock"],["algebraLock","mazeGrid","runeSequence","balanceSum","gearSync","cipherLock","pipeConnect","lightsOut","organNotes","sequenceLock"],["sequenceLock","gearSync","cipherLock","pipeConnect","deductionPick","mirrorMatrix","mazeGrid","algebraLock","balanceSum","wordLock"],["wordLock","lightsOut","algebraLock","mazeGrid","organNotes","pipeConnect","runeSequence","cipherLock","gearSync","sequenceLock"],["deductionPick","algebraLock","pipeConnect","mirrorMatrix","cipherLock","gearSync","balanceSum","wordLock","mazeGrid","sequenceLock"],["organNotes","cipherLock","lightsOut","runeSequence","algebraLock","pipeConnect","balanceSum","sequenceLock","gearSync","wordLock"]],"tools":[{"name":["Brass Loupe","黄铜放大镜"],"icon":"🔍"},{"name":["UV Prism Lens","紫外棱镜片"],"icon":"💎"},{"name":["Cipher Caliper","密码游标尺"],"icon":"📐"},{"name":["Skeleton Pick","万能黄铜钩"],"icon":"🗝️"},{"name":["Wax Seal Knife","火漆拆信刀"],"icon":"🗡️"},{"name":["Magnetic Compass","精铜罗盘仪"],"icon":"🧭"},{"name":["Tuning Fork","黄铜定音叉"],"icon":"🎵"},{"name":["Oil Lantern","古董煤油灯"],"icon":"🏮"},{"name":["Brass Wrench","铸铜扳手"],"icon":"🔧"},{"name":["Decoding Stencil","镂空破译板"],"icon":"📏"}],"keys":[["Horologist's Vault Key","钟表师金库匙"],["Gilded Guild Key","行会鎏金秘匙"],["Expedition Seal Key","远征印章密钥"],["Warden's Master Key","典狱长总钥匙"],["Cipher Core Token","密电核心令牌"],["Pharaoh Scarab Key","法老圣甲虫匙"],["Nautilus Hatch Key","深潜舱门总匙"],["Obsidian Sun Key","黑曜日轮圣匙"],["Skyship Captain Key","飞艇舰长秘匙"],["Eternal Chronosphere Key","永恒时计总密钥"]],"banks":{"cipherLock":[{"kind":"cipherLock","title":["Roman Numeral Seal","罗马数字火漆锁"],"prompt":["Decode the 3 Roman numerals into digits.","将 3 组罗马数字译为密码滚轮数字。"],"clueBody":["Engraved ledger stamp:\nIV  ·  IX  ·  VI\n(Read Left → Right)","账册铜印铭文：\nIV  ·  IX  ·  VI\n（从左至右读取）"],"hintNudge":["IV = 4, IX = 9, VI = 6.","IV=4，IX=9，VI=6。"],"hintSolution":["Dial 4 - 9 - 6.","拨至 4 - 9 - 6。"],"digitsAnswer":[4,9,6]},{"kind":"cipherLock","title":["A1Z26 Alphabet Cipher","字母序数密码锁"],"prompt":["Convert each letter (A=1..I=9) into a digit.","按 A=1…I=9 将字母转换为滚轮数字。"],"clueBody":["Initials on the guild envelope:\nC  ·  G  ·  B  ·  H\n(A = 1, B = 2, C = 3...)","行会信封火漆缩写：\nC  ·  G  ·  B  ·  H\n（A=1, B=2, C=3…）"],"hintNudge":["C is 3rd, G is 7th, B is 2nd, H is 8th.","C第3、G第7、B第2、H第8。"],"hintSolution":["Dial 3 - 7 - 2 - 8.","拨至 3 - 7 - 2 - 8。"],"digitsAnswer":[3,7,2,8]},{"kind":"cipherLock","title":["Horologist's Clock Cipher","钟面镜像时刻锁"],"prompt":["Find the real time from a mirror clock reading.","推算镜中倒影座钟对应的真实时刻。"],"clueBody":["Mirror reflection shows 08:15.\nReal time = 12:00 − Mirror Time.\nEnter HHMM as 4 digits.","镜中座钟显示 08:15。\n真实时刻 = 12:00 − 镜中时刻。\n按 4 位 HHMM 输入。"],"hintNudge":["12:00 minus 08:15 equals 03:45.","12:00 减去 08:15 等于 03:45。"],"hintSolution":["Dial 0 - 3 - 4 - 5.","拨至 0 - 3 - 4 - 5。"],"digitsAnswer":[0,3,4,5]},{"kind":"cipherLock","title":["Caesar Shift (−2) Dials","凯撒左移 2 位密码"],"prompt":["Shift each cipher letter back by 2, then map A=1.","将每个密文字母向前退 2 位，再按 A=1 转为数字。"],"clueBody":["Intercepted noir cable:\nH  ·  D  ·  K  ·  F\nShift backward 2 letters (e.g. C→A=1).","截获密电：\nH  ·  D  ·  K  ·  F\n每字母前移 2 位后再换算 A=1。"],"hintNudge":["H→F(6), D→B(2), K→I(9), F→D(4).","H→F(6)，D→B(2)，K→I(9)，F→D(4)。"],"hintSolution":["Dial 6 - 2 - 9 - 4.","拨至 6 - 2 - 9 - 4。"],"digitsAnswer":[6,2,9,4]},{"kind":"cipherLock","title":["Morse Dot-Dash Count","莫尔斯电码脉冲锁"],"prompt":["Decode the 4 Morse digits into the lock.","将 4 组莫尔斯数字电码译入密码滚轮。"],"clueBody":["Bunker radio tape:\n··−−−  |  −−−−·  |  ····−  |  −····\n(Standard International Morse 0–9)","掩体电台纸带：\n··−−− | −−−−· | ····− | −····\n（标准莫尔斯数字：点开头数点，划开头 5+划数）"],"hintNudge":["··−−−=2, −−−−·=9, ····−=4, −····=6.","··−−−=2，−−−−·=9，····−=4，−····=6。"],"hintSolution":["Dial 2 - 9 - 4 - 6.","拨至 2 - 9 - 4 - 6。"],"digitsAnswer":[2,9,4,6]},{"kind":"cipherLock","title":["Atbash Mirror Cipher","阿特巴什倒序密码"],"prompt":["Invert Z=1, Y=2, X=3... to extract the 4 digits.","按倒序字母表 Z=1, Y=2, X=3… 破译 4 位密码。"],"clueBody":["Papyrus cipher cartouche:\nS  ·  V  ·  X  ·  R\nRule: Z=1, Y=2, X=3, W=4, V=5, U=6, T=7, S=8, R=9.","莎草纸倒序铭文：\nS  ·  V  ·  X  ·  R\n规则：Z=1, Y=2, X=3 … R=9。"],"hintNudge":["S=8, V=5, X=3, R=9.","S=8，V=5，X=3，R=9。"],"hintSolution":["Dial 8 - 5 - 3 - 9.","拨至 8 - 5 - 3 - 9。"],"digitsAnswer":[8,5,3,9]},{"kind":"cipherLock","title":["Compass Bearing Code","航海罗盘方位密码"],"prompt":["Divide each compass degree by 45° to get 0–7.","将 4 组罗盘方位角各除以 45° 得到密码。"],"clueBody":["Submarine helm log:\nSE (135°) · W (270°) · NE (45°) · NW (315°)\nCode = Bearing ÷ 45","潜艇航向日志：\n东南 135° · 西 270° · 东北 45° · 西北 315°\n每位密码 = 角度 ÷ 45。"],"hintNudge":["135/45=3, 270/45=6, 45/45=1, 315/45=7.","135÷45=3，270÷45=6，45÷45=1，315÷45=7。"],"hintSolution":["Dial 3 - 6 - 1 - 7.","拨至 3 - 6 - 1 - 7。"],"digitsAnswer":[3,6,1,7]},{"kind":"cipherLock","title":["Binary Bitstream Lock","四组二进制位码锁"],"prompt":["Convert each 4-bit binary nibble (8-4-2-1) to decimal.","将 4 组四位二进制（权重 8-4-2-1）转为十进制。"],"clueBody":["Punch-card strip:\n0111 · 0101 · 1001 · 0011\n(Weights from left: 8, 4, 2, 1)","穿孔纸带电码：\n0111 · 0101 · 1001 · 0011\n（从左到右位权为 8、4、2、1）"],"hintNudge":["0111=7, 0101=5, 1001=9, 0011=3.","0111=7，0101=5，1001=9，0011=3。"],"hintSolution":["Dial 7 - 5 - 9 - 3.","拨至 7 - 5 - 9 - 3。"],"digitsAnswer":[7,5,9,3]},{"kind":"cipherLock","title":["Polybius Tap Grid","波利比奥斯方阵锁"],"prompt":["Read Row & Col (1–5) for letters G and Q.","在 5×5 密码表（I/J合并）中查出 G 与 Q 的行列坐标。"],"clueBody":["5×5 Polybius (A–E row 1, F–K[I=J] row 2, L–P row 3, Q–U row 4):\nEnter (Row,Col) of G, then (Row,Col) of Q.","5×5 方阵（第1行A-E，第2行F-K含I/J合并，第3行L-P，第4行Q-U）：\n依次输入 G 与 Q 的（行,列）坐标。"],"hintNudge":["G is Row 2 Col 2 (2,2); Q is Row 4 Col 1 (4,1).","G 在第 2 行第 2 列；Q 在第 4 行第 1 列。"],"hintSolution":["Dial 2 - 2 - 4 - 1.","拨至 2 - 2 - 4 - 1。"],"digitsAnswer":[2,2,4,1]},{"kind":"cipherLock","title":["Chronosphere Modulo Key","宗师模运算密码锁"],"prompt":["Compute each expression mod 10 to unlock.","分别计算 4 组算式对 10 取余（个位数）。"],"clueBody":["Vance's Master Theorem:\n① 3⁴ mod 10\n② 7² mod 10\n③ 2⁵ mod 10\n④ (13 × 17) mod 10","范斯的终极数论手稿：\n① 3⁴ 的个位\n② 7² 的个位\n③ 2⁵ 的个位\n④ 13×17 的个位"],"hintNudge":["81→1, 49→9, 32→2, 221→1.","81取1，49取9，32取2，221取1。"],"hintSolution":["Dial 1 - 9 - 2 - 1.","拨至 1 - 9 - 2 - 1。"],"digitsAnswer":[1,9,2,1]}],"algebraLock":[{"kind":"algebraLock","title":["Brass Ledger Equations","账本联立方程锁"],"prompt":["Solve for ◆, ▲, ★ and dial them in order.","解出 ◆、▲、★ 三个未知数并按序拨动滚轮。"],"clueBody":["◆ + ◆ = 14\n◆ + ▲ = 12\n▲ × ★ = 15\nEnter: ◆ · ▲ · ★","◆ + ◆ = 14\n◆ + ▲ = 12\n▲ × ★ = 15\n按序输入：◆ · ▲ · ★"],"hintNudge":["◆=7, so ▲=12−7=5, and ★=15÷5=3.","◆=7，故 ▲=5，★=15÷5=3。"],"hintSolution":["Dial 7 - 5 - 3.","拨至 7 - 5 - 3。"],"digitsAnswer":[7,5,3]},{"kind":"algebraLock","title":["Guild Ratio Vault","行会比例方程锁"],"prompt":["Deduce A, B, C from the 3 brass equations.","联立三组黄铜方程求解 A、B、C。"],"clueBody":["A × 3 = 18\nA + B = 15\nB − C = 5\nEnter: A · B · C","A × 3 = 18\nA + B = 15\nB − C = 5\n按序输入：A · B · C"],"hintNudge":["A=6, B=9, C=4.","A=6，B=9，C=4。"],"hintSolution":["Dial 6 - 9 - 4.","拨至 6 - 9 - 4。"],"digitsAnswer":[6,9,4]},{"kind":"algebraLock","title":["Triangular Sum System","三角联立方程锁"],"prompt":["Solve the simultaneous 3-symbol system.","求解三元联立方程组。"],"clueBody":["X + Y = 11\nY + Z = 13\nX + Z = 10\nEnter: X · Y · Z","X + Y = 11\nY + Z = 13\nX + Z = 10\n按序输入：X · Y · Z"],"hintNudge":["Sum all three: 2(X+Y+Z)=34 ⇒ X+Y+Z=17. Subtract each!","三式相加得 X+Y+Z=17，分别相减即得解。"],"hintSolution":["X=4, Y=7, Z=6 → Dial 4 - 7 - 6.","X=4, Y=7, Z=6 → 拨至 4 - 7 - 6。"],"digitsAnswer":[4,7,6]},{"kind":"algebraLock","title":["Weighted Brass System","加权联立密码锁"],"prompt":["Solve the weighted equations for P, Q, R.","解出加权方程中的 P、Q、R。"],"clueBody":["2P + Q = 19\nP + Q = 11\nQ × R = 21\nEnter: P · Q · R","2P + Q = 19\nP + Q = 11\nQ × R = 21\n按序输入：P · Q · R"],"hintNudge":["Subtract row 2 from row 1: P=8, so Q=3, R=7.","一式减二式得 P=8，进而 Q=3，R=7。"],"hintSolution":["Dial 8 - 3 - 7.","拨至 8 - 3 - 7。"],"digitsAnswer":[8,3,7]},{"kind":"algebraLock","title":["Quadratic Relic Lock","平方数方程密码"],"prompt":["Solve for positive digits A, B, C.","求出正整数 A、B、C 并输入。"],"clueBody":["A² = 25\nA × B = 45\nB − C² = 5\nEnter: A · B · C","A² = 25\nA × B = 45\nB − C² = 5\n按序输入：A · B · C"],"hintNudge":["A=5, B=9, C²=4 ⇒ C=2.","A=5，B=9，C²=4 故 C=2。"],"hintSolution":["Dial 5 - 9 - 2.","拨至 5 - 9 - 2。"],"digitsAnswer":[5,9,2]},{"kind":"algebraLock","title":["Pharaoh's 4-Seal System","法老四元方程锁"],"prompt":["Solve for 4 single-digit values A, B, C, D.","求解四元密码 A、B、C、D。"],"clueBody":["A + B = 13   &   A − B = 3\nB × C = 35\nC + D = 16\nEnter: A · B · C · D","A + B = 13 且 A − B = 3\nB × C = 35\nC + D = 16\n按序输入：A · B · C · D"],"hintNudge":["A=8, B=5, C=7, D=9.","A=8，B=5，C=7，D=9。"],"hintSolution":["Dial 8 - 5 - 7 - 9.","拨至 8 - 5 - 7 - 9。"],"digitsAnswer":[8,5,7,9]},{"kind":"algebraLock","title":["Nautilus Depth Matrix","深潜四元联立锁"],"prompt":["Deduce digits A, B, C, D from 4 constraints.","联立 4 个约束条件解出 A、B、C、D。"],"clueBody":["3A − B = 19\nA + B = 9\nC = B × 3\nD = C + 2\nEnter: A · B · C · D","3A − B = 19\nA + B = 9\nC = B × 3\nD = C + 2\n按序输入：A · B · C · D"],"hintNudge":["Add rows 1+2: 4A=28 ⇒ A=7, B=2, C=6, D=8.","前两式相加得 4A=28 → A=7, B=2, C=6, D=8。"],"hintSolution":["Dial 7 - 2 - 6 - 8.","拨至 7 - 2 - 6 - 8。"],"digitsAnswer":[7,2,6,8]},{"kind":"algebraLock","title":["Temple Factor Cipher","神殿乘积方程锁"],"prompt":["Find distinct digits W, X, Y, Z.","求解互异的一位数 W、X、Y、Z。"],"clueBody":["W × X = 24  (W < X)\nX × Y = 48\nY + Z = 15\nW + X + Y + Z = 25\nEnter: W · X · Y · Z","W × X = 24（且 W < X）\nX × Y = 48\nY + Z = 15\n四数之和为 25，输入 W·X·Y·Z"],"hintNudge":["W+X = 25−15 = 10 & W×X = 24 ⇒ W=4, X=6, so Y=8, Z=7.","W+X=10 且 W×X=24 得 W=4, X=6，进而 Y=8, Z=7。"],"hintSolution":["Dial 4 - 6 - 8 - 7.","拨至 4 - 6 - 8 - 7。"],"digitsAnswer":[4,6,8,7]},{"kind":"algebraLock","title":["Airship Pressure System","飞艇压差四元锁"],"prompt":["Solve the 4-variable linear system.","求解四元线性方程组。"],"clueBody":["A + B + C = 16\nA + B = 10\nB + C = 9\nD = A − B + 5\nEnter: A · B · C · D","A + B + C = 16\nA + B = 10\nB + C = 9\nD = A − B + 5\n按序输入：A · B · C · D"],"hintNudge":["C=6, A=7, B=3, D=7−3+5=9.","C=6，A=7，B=3，D=9。"],"hintSolution":["Dial 7 - 3 - 6 - 9.","拨至 7 - 3 - 6 - 9。"],"digitsAnswer":[7,3,6,9]},{"kind":"algebraLock","title":["Grandmaster Diophantine","宗师不定方程锁"],"prompt":["Solve for unique single digits A, B, C, D.","联立方程求出唯一的一位数解 A、B、C、D。"],"clueBody":["2A + 3B = 25   (A > B)\nA − B = 5\nC² − A = 17\nD = (A × B) − 20\nEnter: A · B · C · D","2A + 3B = 25（A > B）\nA − B = 5\nC² − A = 17\nD = (A × B) − 20\n按序输入：A · B · C · D"],"hintNudge":["A=8, B=3 (16+9=25); C²=25 ⇒ C=5; D=24−20=4.","A=8, B=3；C²=25 得 C=5；D=24−20=4。"],"hintSolution":["Dial 8 - 3 - 5 - 4.","拨至 8 - 3 - 5 - 4。"],"digitsAnswer":[8,3,5,4]}],"sequenceLock":[{"kind":"sequenceLock","title":["Fibonacci Brass Reel","斐波那契数列锁"],"prompt":["Find the next 2-digit term in the series.","推算数列下一项（两位数）并拨动滚轮。"],"clueBody":["Engraved progression:\n3,  5,  8,  13,  21,  [ ?? ]","黄铜镌刻数列：\n3,  5,  8,  13,  21,  [ ?? ]"],"hintNudge":["Each term is the sum of the previous two: 13 + 21.","每项为前两项之和：13 + 21。"],"hintSolution":["Dial 3 - 4 (34).","拨至 3 - 4（34）。"],"digitsAnswer":[3,4]},{"kind":"sequenceLock","title":["Second-Difference Series","二阶等差数列锁"],"prompt":["Compute the missing 2-digit number.","分析相邻差值规律，求出缺失项。"],"clueBody":["Guild ledger sequence:\n4,  7,  12,  19,  28,  [ ?? ]","行会账簿数列：\n4,  7,  12,  19,  28,  [ ?? ]"],"hintNudge":["Differences increase by +2 each step: +3, +5, +7, +9, +11.","相邻差为 +3, +5, +7, +9, +11。"],"hintSolution":["28 + 11 = 39 → Dial 3 - 9.","28 + 11 = 39 → 拨至 3 - 9。"],"digitsAnswer":[3,9]},{"kind":"sequenceLock","title":["Doubling Offset Series","倍增偏移数列锁"],"prompt":["Predict the next 2-digit value.","推算递推数列的下一项。"],"clueBody":["Expedition log:\n2,  5,  11,  23,  47,  [ ?? ]","远征手札数列：\n2,  5,  11,  23,  47,  [ ?? ]"],"hintNudge":["Rule: multiply by 2 and add 1 (47 × 2 + 1).","规律：前项 × 2 + 1（47 × 2 + 1）。"],"hintSolution":["47 × 2 + 1 = 95 → Dial 9 - 5.","47×2+1=95 → 拨至 9 - 5。"],"digitsAnswer":[9,5]},{"kind":"sequenceLock","title":["Prime-Gap Progression","素数增量数列锁"],"prompt":["Find the next 2-digit term.","找出按素数递增的下一项。"],"clueBody":["Cellblock cipher scratch:\n5,  7,  10,  15,  22,  33,  [ ?? ]","囚室墙面刻痕：\n5,  7,  10,  15,  22,  33,  [ ?? ]"],"hintNudge":["Differences are consecutive primes: +2, +3, +5, +7, +11, +13.","差值依次为连续素数：+2, +3, +5, +7, +11, +13。"],"hintSolution":["33 + 13 = 46 → Dial 4 - 6.","33 + 13 = 46 → 拨至 4 - 6。"],"digitsAnswer":[4,6]},{"kind":"sequenceLock","title":["Cubic Offset Sequence","立方偏移数列锁"],"prompt":["Compute the 3-digit missing term.","推算缺失的三位数项。"],"clueBody":["Bunker math strip:\n2,  9,  28,  65,  [ ??? ]\n(Hint: compare with cubes 1³, 2³, 3³...)","掩体演算纸带：\n2,  9,  28,  65,  [ ??? ]\n（提示：对照立方数 1³, 2³, 3³…）"],"hintNudge":["Formula is n³ + 1. For n = 5: 5³ + 1 = 126.","通项为 n³ + 1，n=5 时为 125 + 1 = 126。"],"hintSolution":["Dial 1 - 2 - 6 (126).","拨至 1 - 2 - 6（126）。"],"digitsAnswer":[1,2,6]},{"kind":"sequenceLock","title":["Tribonacci Chamber","三项递推数列锁"],"prompt":["Find the 3-digit next number.","算出三项和递推数列的下一项（三位数）。"],"clueBody":["Pharaoh's step stones:\n2,  4,  7,  13,  24,  44,  81,  [ ??? ]","墓室阶梯数刻：\n2,  4,  7,  13,  24,  44,  81,  [ ??? ]"],"hintNudge":["Each term equals the sum of the previous THREE terms: 24 + 44 + 81.","每项为前三项之和：24 + 44 + 81。"],"hintSolution":["24 + 44 + 81 = 149 → Dial 1 - 4 - 9.","24+44+81=149 → 拨至 1 - 4 - 9。"],"digitsAnswer":[1,4,9]},{"kind":"sequenceLock","title":["Alternating Dual Stream","双轨交错数列锁"],"prompt":["Enter the next two terms [A][B] as 3 digits.","找出双轨交错数列的下一个三位数项。"],"clueBody":["Nautilus sonar pulses:\n3,  8,  18,  38,  78,  [ ??? ]","声纳脉冲读数：\n3,  8,  18,  38,  78,  [ ??? ]"],"hintNudge":["Rule: × 2 + 2 each step (78 × 2 + 2).","规律：前项 × 2 + 2（78 × 2 + 2）。"],"hintSolution":["78 × 2 + 2 = 158 → Dial 1 - 5 - 8.","78×2+2=158 → 拨至 1 - 5 - 8。"],"digitsAnswer":[1,5,8]},{"kind":"sequenceLock","title":["Factorial Minus Index","阶乘递推数列锁"],"prompt":["Decode the 3-digit master sequence term.","推算高阶乘积数列的下一项（三位数）。"],"clueBody":["Obsidian glyphs:\n1,  2,  6,  24,  120,  [ ??? ]","黑曜石阶梯铭文：\n1,  2,  6,  24,  120,  [ ??? ]"],"hintNudge":["Factorials: 1!, 2!, 3!, 4!, 5!, next is 6! = 120 × 6.","连续阶乘：1! 到 5!，下一项 6! = 120 × 6。"],"hintSolution":["6! = 720 → Dial 7 - 2 - 0.","6! = 720 → 拨至 7 - 2 - 0。"],"digitsAnswer":[7,2,0]},{"kind":"sequenceLock","title":["Prime-Square Series","素数平方数列锁"],"prompt":["Compute the next 3-digit vault number.","求出素数平方数列的下一项（三位数）。"],"clueBody":["Airship log:\n4,  9,  25,  49,  121,  169,  [ ??? ]","飞艇高度密表：\n4,  9,  25,  49,  121,  169,  [ ??? ]"],"hintNudge":["Squares of primes: 2², 3², 5², 7², 11², 13², next is 17².","连续素数的平方：2², 3², 5², 7², 11², 13²，下一项 17²。"],"hintSolution":["17² = 289 → Dial 2 - 8 - 9.","17² = 289 → 拨至 2 - 8 - 9。"],"digitsAnswer":[2,8,9]},{"kind":"sequenceLock","title":["Grandmaster Recurrence","宗师二阶倍增锁"],"prompt":["Deduce the final 3-digit Chronosphere term.","解出永恒时计的终极递推三位数。"],"clueBody":["Chronosphere ring:\n2,  6,  14,  30,  62,  126,  [ ??? ]\n(Notice: 2ⁿ − 2)","天球仪外环刻数：\n2,  6,  14,  30,  62,  126,  [ ??? ]\n（提示：每项均为 2ⁿ − 2）"],"hintNudge":["Rule: × 2 + 2 (126 × 2 + 2 = 254, or 2⁸ − 2).","规律：前项 × 2 + 2（126×2+2 = 254）。"],"hintSolution":["Dial 2 - 5 - 4 (254).","拨至 2 - 5 - 4（254）。"],"digitsAnswer":[2,5,4]}],"wordLock":[{"kind":"wordLock","title":["4-Ring Brass Cryptex","四环黄铜字母筒"],"prompt":["Rotate the 4 brass rings to spell the riddle's answer.","旋转 4 枚字母环，拼出谜语答案。"],"clueBody":["Riddle on the parchment:\n\"I have hands yet cannot clap, and a face that never sleeps.\"\n(4 letters — measured by every horologist)","羊皮纸谜语：\n“我有指针却不能鼓掌，永不眠息地流逝。”\n（4个英文字母：时间）"],"hintNudge":["What every clock measures: T _ M _.","所有钟表所计量的对象：T _ M _。"],"hintSolution":["Spell T - I - M - E.","拼出 T - I - M - E。"],"wordAnswer":"TIME"},{"kind":"wordLock","title":["Alchemist's Element Cryptex","炼金元素字母筒"],"prompt":["Spell the noble metal (symbol Au) in 4 letters.","用 4 个英文字母拼出元素符号为 Au 的贵金属。"],"clueBody":["Alchemy ledger:\nAtomic Number 79 · Symbol Au\nUnscramble: L - D - O - G","炼金手稿：\n原子序数 79 · 符号 Au\n重排字母：L - D - O - G"],"hintNudge":["Au is the chemical symbol for GOLD.","Au 对应的英文金属名称是 GOLD。"],"hintSolution":["Spell G - O - L - D.","拼出 G - O - L - D。"],"wordAnswer":"GOLD"},{"kind":"wordLock","title":["Acrostic Cryptex (5 Rings)","五环藏头诗密码筒"],"prompt":["Take the FIRST letter of each line to spell the word.","取每行首字母拼出 5 位密钥。"],"clueBody":["Vessels anchor at dawn,\nAcross unmapped tides,\nUnderneath iron clouds,\nLanterns pierce the mist,\nTreasures await the bold.","藏头诗线索（取各行首字母）：\nVessels anchor at dawn,\nAcross unmapped tides,\nUnderneath iron clouds,\nLanterns pierce the mist,\nTreasures await the bold."],"hintNudge":["First letters: V - A - U - L - T.","每行首字母依次为 V-A-U-L-T。"],"hintSolution":["Spell V - A - U - L - T.","拼出 V - A - U - L - T。"],"wordAnswer":"VAULT"},{"kind":"wordLock","title":["Optician's 5-Ring Cryptex","光学折射五环密码筒"],"prompt":["Unscramble the 5-letter optical instrument.","重排 5 个字母拼出能将白光分解为彩虹的光学器具。"],"clueBody":["Curator's clue:\n\"Splits pure sunlight into seven spectral hues.\"\nLetters: M - S - I - R - P","馆长线索：\n“将白光折射为七色彩虹的玻璃器具。”\n乱序字母：M - S - I - R - P"],"hintNudge":["Starts with P, ends with M: P R _ S M.","以 P 开头、M 结尾：棱镜（PRISM）。"],"hintSolution":["Spell P - R - I - S - M.","拼出 P - R - I - S - M。"],"wordAnswer":"PRISM"},{"kind":"wordLock","title":["Caesar (+1) Word Cryptex","凯撒移位五环密筒"],"prompt":["Shift EVERY letter BACK by 1 (B→A, C→B).","将每个密文字母在字母表中向前退 1 位（B→A）。"],"clueBody":["Encrypted bunker callsign:\nD - S - Z - Q - U\nDecode: shift every letter −1.","掩体加密呼号：\nD - S - Z - Q - U\n解密规则：每个字母向前退 1 位。"],"hintNudge":["D→C, S→R, Z→Y, Q→P, U→T.","D→C, S→R, Z→Y, Q→P, U→T。"],"hintSolution":["Spell C - R - Y - P - T.","拼出 C - R - Y - P - T。"],"wordAnswer":"CRYPT"},{"kind":"wordLock","title":["Antiquity 5-Ring Cryptex","文物五环字母筒"],"prompt":["Decode the reverse-spelled expedition word.","将倒写古语还原为 5 字母英文词（遗物）。"],"clueBody":["Mirrored inscription on sarcophagus:\nC - I - L - E - R\nRead from RIGHT to LEFT.","石棺镜像铭文：\nC - I - L - E - R\n从右向左逆序拼读。"],"hintNudge":["Reverse CILER → R E L I C.","倒读 CILER 即得 RELIC。"],"hintSolution":["Spell R - E - L - I - C.","拼出 R - E - L - I - C。"],"wordAnswer":"RELIC"},{"kind":"wordLock","title":["Horology 5-Ring Cryptex","钟表五环字母筒"],"prompt":["Decode the A1Z26 numeric code into 5 letters.","按 A=1…Z=26 将 5 个数字译为英文单词。"],"clueBody":["Submarine chronometer stamp:\n3 · 12 · 15 · 3 · 11\n(A=1, B=2, C=3 ... K=11, L=12 ... O=15)","潜艇时计编号：\n3 · 12 · 15 · 3 · 11\n（A=1, C=3, K=11, L=12, O=15）"],"hintNudge":["3=C, 12=L, 15=O, 3=C, 11=K.","3=C, 12=L, 15=O, 3=C, 11=K。"],"hintSolution":["Spell C - L - O - C - K.","拼出 C - L - O - C - K。"],"wordAnswer":"CLOCK"},{"kind":"wordLock","title":["Temple Caesar (−3) Cryptex","神殿凯撒左移 3 位密筒"],"prompt":["Shift each letter FORWARD by 3 (A→D) to decode.","将每个字母向后移 3 位（A→D）破译圣殿秘词。"],"clueBody":["Carved jade cipher:\nC - I - X - J - B\nShift each letter +3 (wrap Z→A).","玉碑铭文：\nC - I - X - J - B\n每字母后移 3 位（Z 后回绕至 A）。"],"hintNudge":["C+3=F, I+3=L, X+3=A, J+3=M, B+3=E.","C+3=F，I+3=L，X+3=A，J+3=M，B+3=E。"],"hintSolution":["Spell F - L - A - M - E.","拼出 F - L - A - M - E。"],"wordAnswer":"FLAME"},{"kind":"wordLock","title":["Skyship Anagram Cryptex","飞艇变位词五环筒"],"prompt":["Unscramble the 5-letter Greek finale symbol.","重排 5 个字母拼出希腊字母表最后一个字母。"],"clueBody":["Captain's log:\n\"The last letter of the Greek alphabet — the end of all journeys.\"\nLetters: G - A - M - E - O","舰长日志：\n“希腊字母表的最后一个字母，象征一切旅途的终点。”\n乱序字母：G - A - M - E - O"],"hintNudge":["Starts with O, ends with A: O M _ G A.","以 O 开头、A 结尾：OMEGA。"],"hintSolution":["Spell O - M - E - G - A.","拼出 O - M - E - G - A。"],"wordAnswer":"OMEGA"},{"kind":"wordLock","title":["Grand Chronosphere Cryptex","终极天球五环密码筒"],"prompt":["Take every SECOND letter from the cipher ribbon.","每隔一个字母抽取（第 1、3、5、7、9 位）拼出终极密词。"],"clueBody":["Starlight Cipher Ribbon:\nA q E x T m H k R\nRead positions 1, 3, 5, 7, 9 (uppercase).","星光秘带密文：\nA q E x T m H k R\n只读奇数位置的大写字母（第 1、3、5、7、9 位）。"],"hintNudge":["Uppercase letters: A - E - T - H - R.","大写字母依次为 A - E - T - H - R（以太）。"],"hintSolution":["Spell A - E - T - H - R.","拼出 A - E - T - H - R。"],"wordAnswer":"AETHR"}],"pipeConnect":[{"kind":"pipeConnect","title":["3×3 Brass Steam Conduit","3×3 黄铜蒸汽导管"],"prompt":["Rotate pipes to route golden steam from IN (top-left) to OUT (bottom-right).","旋转黄铜管道，将金色蒸汽从左上 IN 导通至右下 OUT。"],"clueBody":["Tap any pipe tile to rotate 90° clockwise.","点击任意管道即可顺时针旋转 90°。"],"hintNudge":["Start at top-left IN pointing left-to-right, step down through center.","从左上入口横向接入，经中央折向右下出口。"],"hintSolution":["Path: (1,1)→(1,2)→(2,2)→(2,3)→(3,3)→OUT.","路线：(1,1)→(1,2)→(2,2)→(2,3)→(3,3)→OUT。"],"pipe":{"n":3,"shapes":[0,1,0,1,1,1,1,2,1],"initRots":[2,1,3,2,3,3,3,2,1]}},{"kind":"pipeConnect","title":["3×3 Alchemy Siphon Grid","3×3 炼金虹吸管阵"],"prompt":["Connect IN (top-left) to OUT (bottom-right).","旋转导管，连通左上 IN 与右下 OUT。"],"clueBody":["Lit golden pipes show active pressure from IN.","亮起金光的管道代表已接通入口压力。"],"hintNudge":["Drop downward immediately at (1,1) toward (2,1).","入口 (1,1) 立即向下转至 (2,1)，再经中下导通。"],"hintSolution":["Path: (1,1)→(2,1)→(2,2)→(3,2)→(3,3)→OUT.","路线：(1,1)→(2,1)→(2,2)→(3,2)→(3,3)→OUT。"],"pipe":{"n":3,"shapes":[1,0,1,1,1,1,2,1,0],"initRots":[1,1,0,3,3,1,0,1,2]}},{"kind":"pipeConnect","title":["3×3 S-Bend Conduit","3×3 蛇形导能管道"],"prompt":["Route power along the winding S-curve to OUT.","绕行 S 形折返路径将能量导通至 OUT。"],"clueBody":["Go all the way across row 1 before winding back through the center.","先横向贯通第一行，再经中层折返至右下出口。"],"hintNudge":["Go right across row 1: (1,1)→(1,2)→(1,3), then down and left.","第一行全向右贯通，再向下左折后通向出口。"],"hintSolution":["Path: (1,1)→(1,2)→(1,3)→(2,3)→(2,2)→(3,2)→(3,3).","路线：(1,1)→(1,2)→(1,3)→(2,3)→(2,2)→(3,2)→(3,3)。"],"pipe":{"n":3,"shapes":[0,0,1,0,1,1,0,1,0],"initRots":[2,2,1,0,3,2,1,2,2]}},{"kind":"pipeConnect","title":["4×4 Vault Power Grid","4×4 金库高压管网"],"prompt":["Route 4×4 brass conduits from IN to OUT.","在 4×4 管网中将高压蒸汽从左上 IN 导通至右下 OUT。"],"clueBody":["Follow the staircase diagonal across the 4×4 panel.","沿阶梯状对角线连通 4×4 管阵。"],"hintNudge":["Step down-right in a staircase: (1,1)→(1,2)→(2,2)→(2,3)→(3,3)→(3,4)→(4,4).","呈阶梯状向右下方交替前进直至出口。"],"hintSolution":["Staircase: (1,1)-(1,2)-(2,2)-(2,3)-(3,3)-(3,4)-(4,4).","阶梯路线：(1,1)-(1,2)-(2,2)-(2,3)-(3,3)-(3,4)-(4,4)。"],"pipe":{"n":4,"shapes":[0,1,0,1,2,1,1,2,0,1,1,1,1,2,0,1],"initRots":[2,1,2,1,0,1,0,1,0,3,3,3,0,3,2,2]}},{"kind":"pipeConnect","title":["4×4 Bunker Coolant Loop","4×4 掩体冷却回路"],"prompt":["Connect the 4×4 looping conduit from IN to OUT.","连通 4×4 折返冷却管道至右下出口。"],"clueBody":["Descend column 1 first, loop upward through center, then exit bottom-right.","先沿第 1 列下行，再经中区折返至右下出口。"],"hintNudge":["Go down col 1 to (3,1), right to (3,2), up to (2,2)→(2,3)→(3,3)→(4,3)→(4,4).","沿第 1 列下至 (3,1)，经中区 (2,2)-(2,3) 折向右下。"],"hintSolution":["(1,1)→(2,1)→(3,1)→(3,2)→(2,2)→(2,3)→(3,3)→(4,3)→(4,4).","(1,1)→(2,1)→(3,1)→(3,2)→(2,2)→(2,3)→(3,3)→(4,3)→(4,4)。"],"pipe":{"n":4,"shapes":[1,0,1,2,0,1,1,0,1,1,0,1,2,0,1,0],"initRots":[1,0,3,2,1,3,1,2,2,2,1,2,1,0,2,2]}},{"kind":"pipeConnect","title":["4×4 Nile Sluice Matrix","4×4 尼罗河水闸管阵"],"prompt":["Route golden flow through the 4×4 temple sluice.","调整 4×4 石槽管阵将金流引入右下出口。"],"clueBody":["Cross row 1 to column 3, weave left at row 3, then sweep row 4 to OUT.","先走第一行至第 3 列，第三行左折后再贯通底行。"],"hintNudge":["(1,1)→(1,2)→(1,3)→(2,3)→(3,3)→(3,2)→(4,2)→(4,3)→(4,4).","(1,1)→(1,2)→(1,3)→(2,3)→(3,3)→(3,2)→(4,2)→(4,3)→(4,4)。"],"hintSolution":["Row 1 to col 3, down to (3,3), left to (3,2), down to row 4 & right.","第1行至第3列，下至(3,3)左折(3,2)，下至第4行向右。"],"pipe":{"n":4,"shapes":[0,0,1,0,1,2,0,1,2,1,1,2,0,1,0,0],"initRots":[2,2,1,3,2,1,1,3,2,2,1,3,2,2,2,2]}},{"kind":"pipeConnect","title":["4×4 Nautilus Hull Piping","4×4 潜艇耐压管路"],"prompt":["Route steam pressure around the upper bulkhead to OUT.","绕行顶部舱壁将压力导通至右下出口。"],"clueBody":["Dip to (2,1), climb back to row 1, then run straight down column 4.","下探 (2,1) 后折回第一行，再沿最右列直抵出口。"],"hintNudge":["(1,1)→(2,1)→(2,2)→(1,2)→(1,3)→(1,4)→(2,4)→(3,4)→(4,4).","(1,1)→(2,1)→(2,2)→(1,2)→(1,3)→(1,4)→(2,4)→(3,4)→(4,4)。"],"hintSolution":["Dip (2,1)→(2,2)→up to row 1→right to col 4→down to OUT.","下至(2,1)→(2,2)→回第一行→最右列直下至出口。"],"pipe":{"n":4,"shapes":[1,1,0,1,1,1,1,0,0,1,2,0,1,2,0,1],"initRots":[0,0,2,0,3,0,1,1,3,2,1,1,3,2,1,2]}},{"kind":"pipeConnect","title":["4×4 Labyrinth Conduit","4×4 迷宫蛇形管阵"],"prompt":["Master the 11-tile 4×4 conduit labyrinth.","贯通长达 11 格的 4×4 蛇形迷宫管路。"],"clueBody":["Run all the way down col 1 to bottom-left, climb back up col 2, then zig-zag to OUT.","沿第 1 列直达左下角，沿第 2 列爬升后再折向右下方。"],"hintNudge":["Col 1 down to (4,1), up col 2 to (2,2), then (2,3)→(3,3)→(3,4)→(4,4).","第1列下至(4,1)，第2列升至(2,2)，再折向右下。"],"hintSolution":["(1,1)→(4,1)→(4,2)→(2,2)→(2,3)→(3,3)→(3,4)→(4,4).","(1,1)→(4,1)→(4,2)→(2,2)→(2,3)→(3,3)→(3,4)→(4,4)。"],"pipe":{"n":4,"shapes":[1,0,1,2,0,1,1,0,0,0,1,1,1,1,1,1],"initRots":[1,3,2,1,1,3,1,1,1,1,1,0,3,0,2,3]}},{"kind":"pipeConnect","title":["5×5 Skyship Mainline","5×5 飞艇主动力管网"],"prompt":["Route 5×5 golden steam conduits from IN to OUT.","在 5×5 大型管网中将动力从左上导通至右下。"],"clueBody":["Follow the grand diagonal staircase across all 5 rows.","沿 5×5 大对角线阶梯逐级导通。"],"hintNudge":["(1,1)→(1,2)→(2,2)→(2,3)→(3,3)→(3,4)→(4,4)→(4,5)→(5,5).","沿主对角阶梯从 (1,1) 步步右下直至 (5,5)。"],"hintSolution":["Diagonal staircase (1,1)→(1,2)→(2,2)→(2,3)→(3,3)→(3,4)→(4,4)→(4,5)→(5,5).","对角阶梯贯通 (1,1)→(5,5)。"],"pipe":{"n":5,"shapes":[0,1,2,0,1,2,1,1,2,0,1,2,1,1,2,0,1,2,1,1,2,0,1,2,1],"initRots":[2,0,3,2,1,0,1,0,1,0,3,2,1,0,3,2,1,0,1,0,1,0,3,2,1]}},{"kind":"pipeConnect","title":["5×5 Chronosphere Conduit","5×5 终极天球导能网"],"prompt":["Route the grandmaster 13-tile 5×5 conduit network!","完成长达 13 格的宗师级 5×5 折返导能网！"],"clueBody":["Weave down the left side through row 4, rise through center (3,3), then descend to OUT.","左侧折返下行至第 4 行，穿越中心 (3,3) 后通向右下出口。"],"hintNudge":["(1,1)→(2,1)→(2,2)→(3,2)→(3,1)→(4,1)→(4,2)→(4,3)→(3,3)→(3,4)→(4,4)→(5,4)→(5,5).","经左翼S弯至(4,1)→(4,3)→(3,3)→(3,4)→(5,4)→(5,5)。"],"hintSolution":["S-loop left (1,1)→(2,2)→(3,1)→(4,1)→(4,3)→(3,3)→(3,4)→(5,4)→(5,5).","左侧折返经 (4,1)→(4,3)→(3,3)→(3,4)→(5,4)→(5,5)。"],"pipe":{"n":5,"shapes":[1,2,0,1,2,1,1,2,0,1,1,1,1,1,0,1,0,1,0,2,0,1,2,1,0],"initRots":[0,1,0,3,2,1,0,3,2,1,0,0,3,1,0,2,2,0,1,3,2,1,0,1,2]}}],"gearSync":[{"kind":"gearSync","title":["3-Gear Escapement Lock","三联黄铜擒纵齿轮"],"prompt":["Align ALL 3 golden arrows to UP (12 o'clock). Each gear also turns its next neighbor!","将全部 3 枚金色箭头转至正上方（12点）。每转动 1 枚齿轮会联动下一枚！"],"clueBody":["Coupling: Gear 1→(1,2) · Gear 2→(2,3) · Gear 3→(3,1)","联动规则：轮1→(1,2) · 轮2→(2,3) · 轮3→(3,1)"],"hintNudge":["Solved in just 2 taps — try Gear 1 and Gear 3.","仅需 2 次点击即可对齐——试试 1 号与 3 号齿轮。"],"hintSolution":["Tap Gear 1 once, then Gear 3 once.","依次点击：轮 1、轮 3。"],"gear":{"count":3,"initAngles":[2,3,3],"couplings":[[0,1],[1,2],[2,0]],"solutionClicks":[1,3]}},{"kind":"gearSync","title":["3-Gear Chronometer","三联精密时计轮"],"prompt":["Align all 3 brass gear arrows straight UP.","让全部 3 枚黄铜齿轮箭头指向上方。"],"clueBody":["Coupling: Gear 1→(1,2) · Gear 2→(2,3) · Gear 3→(3,1)","联动规则：轮1→(1,2) · 轮2→(2,3) · 轮3→(3,1)"],"hintNudge":["Requires 3 total turns focusing on Gears 2 and 3.","共需 3 步，重点转动 2 号与 3 号齿轮。"],"hintSolution":["Tap Gear 2, Gear 2, Gear 3.","依次点击：轮 2、轮 2、轮 3。"],"gear":{"count":3,"initAngles":[3,2,1],"couplings":[[0,1],[1,2],[2,0]],"solutionClicks":[2,2,3]}},{"kind":"gearSync","title":["3-Gear Mariner Train","三联航海齿轮阵"],"prompt":["Align all 3 arrows UP (12 o'clock).","将 3 枚齿轮箭头全部对准正上方。"],"clueBody":["Coupling: Gear 1→(1,2) · Gear 2→(2,3) · Gear 3→(3,1)","联动规则：轮1→(1,2) · 轮2→(2,3) · 轮3→(3,1)"],"hintNudge":["Solved in 4 taps — Gear 3 needs two clicks.","4 步可解，3 号齿轮需要转两次。"],"hintSolution":["Tap Gear 1, Gear 2, Gear 3, Gear 3.","依次点击：轮 1、轮 2、轮 3、轮 3。"],"gear":{"count":3,"initAngles":[1,2,1],"couplings":[[0,1],[1,2],[2,0]],"solutionClicks":[1,2,3,3]}},{"kind":"gearSync","title":["3-Gear Warden Clutch","三联典狱长棘轮"],"prompt":["Point all 3 coupled arrows straight UP.","将全部 3 枚联动齿轮指向上方。"],"clueBody":["Coupling: Gear 1→(1,2) · Gear 2→(2,3) · Gear 3→(3,1)","联动规则：轮1→(1,2) · 轮2→(2,3) · 轮3→(3,1)"],"hintNudge":["4 taps total: Gear 1 needs two turns.","共 4 步，1 号齿轮需转两次。"],"hintSolution":["Tap Gear 1, Gear 1, Gear 2, Gear 3.","依次点击：轮 1、轮 1、轮 2、轮 3。"],"gear":{"count":3,"initAngles":[1,1,2],"couplings":[[0,1],[1,2],[2,0]],"solutionClicks":[1,1,2,3]}},{"kind":"gearSync","title":["4-Gear Cipher Drive","四联加密传动轮"],"prompt":["Align ALL 4 coupled gears to UP (12 o'clock).","将全部 4 枚联动齿轮的箭头对齐正上方！"],"clueBody":["4-Gear Ring: 1→(1,2) · 2→(2,3) · 3→(3,4) · 4→(4,1)","四轮环形联动：1→(1,2) · 2→(2,3) · 3→(3,4) · 4→(4,1)"],"hintNudge":["Solved in 3 crisp taps (skip Gear 2).","只需 3 步（无需触碰 2 号齿轮）。"],"hintSolution":["Tap Gear 1, Gear 3, Gear 4.","依次点击：轮 1、轮 3、轮 4。"],"gear":{"count":4,"initAngles":[2,3,3,2],"couplings":[[0,1],[1,2],[2,3],[3,0]],"solutionClicks":[1,3,4]}},{"kind":"gearSync","title":["4-Gear Sarcophagus Lock","四联石棺联动轮"],"prompt":["Align all 4 golden gears straight UP.","让全部 4 枚黄金齿轮指向正上方。"],"clueBody":["4-Gear Ring: 1→(1,2) · 2→(2,3) · 3→(3,4) · 4→(4,1)","四轮环形联动：1→(1,2) · 2→(2,3) · 3→(3,4) · 4→(4,1)"],"hintNudge":["4 taps total — leave Gear 1 untouched.","共 4 步，不要点 1 号齿轮。"],"hintSolution":["Tap Gear 2, Gear 2, Gear 3, Gear 4.","依次点击：轮 2、轮 2、轮 3、轮 4。"],"gear":{"count":4,"initAngles":[3,2,1,2],"couplings":[[0,1],[1,2],[2,3],[3,0]],"solutionClicks":[2,2,3,4]}},{"kind":"gearSync","title":["4-Gear Turbine Train","四联深潜涡轮阵"],"prompt":["Synchronize all 4 coupled brass gears to UP.","将全部 4 枚涡轮齿轮对齐至正上方。"],"clueBody":["4-Gear Ring: 1→(1,2) · 2→(2,3) · 3→(3,4) · 4→(4,1)","四轮环形联动：1→(1,2) · 2→(2,3) · 3→(3,4) · 4→(4,1)"],"hintNudge":["5 taps total — every gear turns once, plus Gear 3 twice.","共 5 步，每轮各 1 次且 3 号轮多按 1 次。"],"hintSolution":["Tap Gear 1, 2, 3, 3, 4.","依次点击：轮 1、2、3、3、4。"],"gear":{"count":4,"initAngles":[2,2,1,1],"couplings":[[0,1],[1,2],[2,3],[3,0]],"solutionClicks":[1,2,3,3,4]}},{"kind":"gearSync","title":["4-Gear Obsidian Ring","四联黑曜石轮锁"],"prompt":["Point all 4 temple gear arrows UP.","将全部 4 枚神殿齿轮箭头转正向上。"],"clueBody":["4-Gear Ring: 1→(1,2) · 2→(2,3) · 3→(3,4) · 4→(4,1)","四轮环形联动：1→(1,2) · 2→(2,3) · 3→(3,4) · 4→(4,1)"],"hintNudge":["5 taps total — Gear 3 is untouched; Gears 1 & 4 turn twice.","共 5 步，3 号轮不碰，1 号与 4 号各转两次。"],"hintSolution":["Tap Gear 1, 1, 2, 4, 4.","依次点击：轮 1、1、2、4、4。"],"gear":{"count":4,"initAngles":[0,1,3,2],"couplings":[[0,1],[1,2],[2,3],[3,0]],"solutionClicks":[1,1,2,4,4]}},{"kind":"gearSync","title":["Triple-Mesh Skyship Gears","宗师三向啮合齿轮"],"prompt":["Master asymmetric coupling! Point all 4 gears UP.","破解非对称三向啮合联动，将 4 枚齿轮全部指向上方！"],"clueBody":["Asymmetric Mesh: 1→(1,2,3) · 2→(2,3) · 3→(3,4) · 4→(4,1,2)","非对称啮合：1→(1,2,3) · 2→(2,3) · 3→(3,4) · 4→(4,1,2)"],"hintNudge":["Surprisingly symmetrical solution: tap every gear exactly once!","意想不到的对称解：每枚齿轮恰好各点一次！"],"hintSolution":["Tap Gear 1, 2, 3, 4 once each.","依次点击：轮 1、2、3、4 各一次。"],"gear":{"count":4,"initAngles":[2,1,1,2],"couplings":[[0,1,2],[1,2],[2,3],[3,0,1]],"solutionClicks":[1,2,3,4]}},{"kind":"gearSync","title":["Chronosphere Master Gears","永恒时计宗师齿轮阵"],"prompt":["Align the final asymmetric 4-gear planetary drive!","校准终极非对称四联行星齿轮组！"],"clueBody":["Planetary Mesh: 1→(1,2,3) · 2→(2,3,4) · 3→(3,4) · 4→(4,1,2)","行星啮合：1→(1,2,3) · 2→(2,3,4) · 3→(3,4) · 4→(4,1,2)"],"hintNudge":["5 taps total — Gear 1 twice, plus 2, 3, 4 once each.","共 5 步：轮 1 两次，其余 2、3、4 各一次。"],"hintSolution":["Tap Gear 1, 1, 2, 3, 4.","依次点击：轮 1、1、2、3、4。"],"gear":{"count":4,"initAngles":[1,0,0,1],"couplings":[[0,1,2],[1,2,3],[2,3],[3,0,1]],"solutionClicks":[1,1,2,3,4]}}],"mazeGrid":[{"kind":"mazeGrid","title":["4×4 Vault Tumbler Maze","4×4 锁芯潜行迷阵"],"prompt":["Guide the brass pin to the keyhole exit using arrows.","用方向键引导黄铜探针穿越障碍抵达终点锁孔。"],"clueBody":["Avoid dark iron blocks and reach the golden target.","避开铸铁阻块，直抵金色锁孔。"],"hintNudge":["Head straight down the left edge first.","先沿最左侧直下，再沿底行右行。"],"hintSolution":["Route: ↓ ↓ ↓ → → →","路线：↓ ↓ ↓ → → →"],"maze":{"n":4,"start":0,"goal":15,"relic":null,"walls":[3,5,7,9],"sol":"DDDRRR"}},{"kind":"mazeGrid","title":["4×4 Guild Corridor Grid","4×4 暗道锁芯迷阵"],"prompt":["Steer the brass pin cleanly to the target.","操控黄铜探针穿过曲折通道抵达目标。"],"clueBody":["Only one corridor opens to the lower-right lock.","仅有一条暗道通向右下锁芯。"],"hintNudge":["Drop 2 steps down, slide right 2 steps, then down-right.","先下 2 格，右移 2 格，再下右抵达。"],"hintSolution":["Route: ↓ ↓ → → ↓ →","路线：↓ ↓ → → ↓ →"],"maze":{"n":4,"start":0,"goal":15,"relic":null,"walls":[1,5,7,11,12,13],"sol":"DDRRDR"}},{"kind":"mazeGrid","title":["5×5 Relic Keycard Maze","5×5 秘钥潜行迷阵"],"prompt":["Collect the golden ★ Key Relic first, THEN reach the vault exit!","先拾取金色 ★ 秘钥芯片，再抵达右下出口！"],"clueBody":["Exit door stays sealed until the ★ Relic is collected.","未拾取 ★ 秘钥前终点锁孔处于封锁状态。"],"hintNudge":["Weave up to top-right ★ first, then loop back to bottom row.","先绕行至右上角拾取 ★，再折返底行通往出口。"],"hintSolution":["Go ↓ ↓ → → ↑ → ↑ → (grab ★), backtrack to row 5 → → → →.","先 ↓ ↓ → → ↑ → ↑ → 拿到 ★，再沿左侧下至底行全右。"],"maze":{"n":5,"start":0,"goal":24,"relic":4,"walls":[2,6,9,13,16,17,18],"sol":"DDRRURURLDLDLLDDRRRR"}},{"kind":"mazeGrid","title":["5×5 Cellblock Security Grid","5×5 典狱红外潜行阵"],"prompt":["Grab the ★ Keycard on the left flank before exiting!","先绕至左翼拾取 ★ 门禁卡，再冲向出口！"],"clueBody":["Sweep right across row 1, drop to row 3, collect ★ at left, then sweep row 5.","横穿第 1 行下探第 3 行向左拿到 ★，再沿底行出逃。"],"hintNudge":["Start → → → ↓ ↓ ← ← ← to grab ★.","先 → → → ↓ ↓ ← ← ← 拿到 ★。"],"hintSolution":["Route: → → → ↓ ↓ ← ← ← ↓ ↓ → → → →","路线：→ → → ↓ ↓ ← ← ← ↓ ↓ → → → →"],"maze":{"n":5,"start":0,"goal":24,"relic":10,"walls":[4,5,6,7,9,14,16,17,18],"sol":"RRRDDLLLDDRRRR"}},{"kind":"mazeGrid","title":["5×5 Bunker Laser Vault","5×5 掩体激光迷宫"],"prompt":["Claim the ★ Cipher Key on the right wall, then reach OUT!","先穿过中区拿到右侧 ★ 密电钥，再经中央缺口通往出口！"],"clueBody":["Only column 3 pierces row 4's reinforced wall.","第 4 行防爆墙仅有第 3 列留有通道。"],"hintNudge":["Reach ★ at row 3 col 5 via the top bridge, then backtrack to col 3.","从上方通道绕到右侧拿到 ★，再退回第 3 列向下。"],"hintSolution":["↓↓→→↑↑→→↓↓ (★) ↑↑←←↓↓↓↓→→.","↓↓→→↑↑→→↓↓ 拿 ★，再 ↑↑←←↓↓↓↓→→。"],"maze":{"n":5,"start":0,"goal":24,"relic":14,"walls":[1,6,8,13,15,16,18,19],"sol":"DDRRUURRDDUULLDDDDRR"}},{"kind":"mazeGrid","title":["5×5 Tomb Chamber Maze","5×5 墓室秘道迷阵"],"prompt":["Secure the top-right ★ Scarab, then descend the right shaft!","拿到右上角 ★ 圣甲虫后，沿最右竖井直抵出口！"],"clueBody":["A clean 12-step path connects Start → ★ → Exit.","存在一条 12 步精炼路径连接起点、★ 与出口。"],"hintNudge":["Go → → ↓ ↓ → → ↑ ↑ to claim ★, then straight down!","按 → → ↓ ↓ → → ↑ ↑ 取得 ★，再直下 4 步！"],"hintSolution":["Route: → → ↓ ↓ → → ↑ ↑ ↓ ↓ ↓ ↓","路线：→ → ↓ ↓ → → ↑ ↑ ↓ ↓ ↓ ↓"],"maze":{"n":5,"start":0,"goal":24,"relic":4,"walls":[3,6,8,11,16,17,18,23],"sol":"RRDDRRUUDDDD"}},{"kind":"mazeGrid","title":["6×6 Nautilus Bulkhead Maze","6×6 潜艇舱壁潜行阵"],"prompt":["Navigate the 6×6 hull, grab ★ at right, then exit!","在 6×6 舱壁迷阵中先取右侧 ★ 令牌，再抵达出口！"],"clueBody":["Thread the central shaft, loop up the right side for ★, then drop to exit.","穿过中轴竖井，绕向右翼取 ★ 后直下出口。"],"hintNudge":["Start ↓ ↓ → → → ↓ ↓ ↓ → → ↑ ↑ (★).","先 ↓ ↓ → → → ↓ ↓ ↓ → → ↑ ↑ 取得 ★。"],"hintSolution":["Route: ↓↓→→→↓↓↓→→↑↑↑↓↓↓","路线：↓↓→→→↓↓↓→→↑↑↑↓↓↓"],"maze":{"n":6,"start":0,"goal":35,"relic":17,"walls":[2,7,9,10,16,18,19,20,22,24,28,32],"sol":"DDRRRDDDRRUUUDDD"}},{"kind":"mazeGrid","title":["6×6 Obsidian Catacomb","6×6 黑曜地宫迷阵"],"prompt":["Traverse the 6×6 catacomb, claim ★, then escape!","穿越 6×6 黑曜地宫，取得 ★ 后逃离出口！"],"clueBody":["Drop down the far-left corridor first.","先沿最左通道直下 4 格再切入中腹。"],"hintNudge":["Start ↓↓↓↓ →→ ↓ →→ ↑→↑↑ (★), then ↓↓↓.","先 ↓↓↓↓ →→ ↓ →→ ↑→↑↑ 拿 ★，再 ↓↓↓。"],"hintSolution":["Route: ↓↓↓↓→→↓→→↑→↑↑↓↓↓","路线：↓↓↓↓→→↓→→↑→↑↑↓↓↓"],"maze":{"n":6,"start":0,"goal":35,"relic":17,"walls":[4,7,8,10,13,16,19,21,22,27,30,31],"sol":"DDDDRRDRRURUUDDD"}},{"kind":"mazeGrid","title":["6×6 Skyship Relay Grid","6×6 飞艇高压潜行阵"],"prompt":["Grab ★ inside the right chamber, then drop to the exit!","潜入右舱夺取 ★ 核心，再降落至右下出口！"],"clueBody":["Watch the narrow breach at row 5 column 5.","唯一通向底行出口的缺口位于第 5 行第 5 列。"],"hintNudge":["↓↓→→↓↓→→↑↑→ (★) ←↓↓↓→.","按 ↓↓→→↓↓→→↑↑→ 拿 ★，再 ←↓↓↓→。"],"hintSolution":["Route: ↓↓→→↓↓→→↑↑→←↓↓↓→","路线：↓↓→→↓↓→→↑↑→←↓↓↓→"],"maze":{"n":6,"start":0,"goal":35,"relic":17,"walls":[1,7,9,10,11,15,18,19,21,23,29,30,31,32,33],"sol":"DDRRDDRRUURLDDDR"}},{"kind":"mazeGrid","title":["6×6 Grandmaster Labyrinth","6×6 宗师终极迷阵"],"prompt":["Claim the top-right ★ Starlight Key and descend to OUT!","夺取右上角 ★ 星光核心并直抵终极出口！"],"clueBody":["Master 6×6 path: weave to top-right ★, backtrack 1 cell, then plunge straight down!","绕至右上角拿到 ★ 后左退一格，直下到底再右移出关！"],"hintNudge":["Start →→↓↓→→↑↑→ (★) ←↓↓↓↓↓→.","先 →→↓↓→→↑↑→ 拿到 ★，再 ←↓↓↓↓↓→。"],"hintSolution":["Route: →→↓↓→→↑↑→←↓↓↓↓↓→","路线：→→↓↓→→↑↑→←↓↓↓↓↓→"],"maze":{"n":6,"start":0,"goal":35,"relic":5,"walls":[3,7,9,11,13,17,19,20,21,23,29,31,32,33],"sol":"RRDDRRUURLDDDDDR"}}],"lightsOut":[{"kind":"lightsOut","title":["4-Relay Logic Panel","四联逻辑继电器"],"prompt":["Flip the 4 brass breakers to satisfy ALL 3 logic clues.","拨动 4 枚黄铜继电器，使全部 3 条逻辑条件成立。"],"clueBody":["Circuit Logic Rules:\n• Exactly TWO breakers are ON.\n• Breaker I and Breaker IV have the SAME state.\n• Breaker II is OFF, and Breaker III is OFF.","电路逻辑规则：\n• 恰好有 2 个继电器处于开启。\n• 1 号与 4 号状态相同。\n• 2 号关闭，且 3 号关闭。"],"hintNudge":["If II & III are OFF and exactly 2 are ON, turn ON I and IV!","2、3 关闭且恰好开 2 个，故开启 1 号与 4 号。"],"hintSolution":["Set: I = ON, II = OFF, III = OFF, IV = ON.","设为：I 开、II 关、III 关、IV 开。"],"lights":{"count":4,"coupled":false,"initStates":[false,false,false,false],"couplings":[],"targetStates":[true,false,false,true],"labels":["I","II","III","IV"]}},{"kind":"lightsOut","title":["Guild Breaker Deduction","行会继电推理板"],"prompt":["Set the 4 relays using the deductive rules.","根据推理规则设定 4 枚继电器开关。"],"clueBody":["Logic Rules:\n• Exactly THREE relays are ON.\n• Relay I and Relay III are BOTH ON.\n• Relay IV is OFF.","推理规则：\n• 恰好 3 枚继电器开启。\n• I 号与 III 号同时开启。\n• IV 号关闭。"],"hintNudge":["Since IV is OFF and 3 must be ON, I, II, III are ON.","IV 关且需 3 枚开启，故 I、II、III 全开。"],"hintSolution":["Set: I = ON, II = ON, III = ON, IV = OFF.","设为：I 开、II 开、III 开、IV 关。"],"lights":{"count":4,"coupled":false,"initStates":[false,false,false,false],"couplings":[],"targetStates":[true,true,true,false],"labels":["I","II","III","IV"]}},{"kind":"lightsOut","title":["4-Switch Coupled Relays","四联耦合点灯板"],"prompt":["Light ALL 4 amber relays! Each switch also flips its adjacent neighbor(s).","点亮全部 4 盏琥珀继电灯！每按 1 个开关会同时翻转相邻灯！"],"clueBody":["Coupled Chain: I↔(I,II) · II↔(I,II,III) · III↔(II,III,IV) · IV↔(III,IV)","链式联动：I↔(I,II) · II↔(I,II,III) · III↔(II,III,IV) · IV↔(III,IV)"],"hintNudge":["Only 2 switches are needed!","仅需按下 2 个开关即可全亮！"],"hintSolution":["Toggle Switch I and Switch III.","依次按下开关 I 与开关 III。"],"lights":{"count":4,"coupled":true,"initStates":[false,true,false,false],"couplings":[[0,1],[0,1,2],[1,2,3],[2,3]],"targetStates":[true,true,true,true],"labels":["I","II","III","IV"]}},{"kind":"lightsOut","title":["4-Switch Cellblock Grid","四联牢房联动闸"],"prompt":["Energize ALL 4 coupled relays to green/gold.","点亮全部 4 枚联动继电器。"],"clueBody":["Each toggle flips itself and immediate neighbors.","每次切换会同时翻转自身与左右邻灯。"],"hintNudge":["2 toggles solve it — look at the even switches.","只需 2 次操作——试试偶数号开关。"],"hintSolution":["Toggle Switch II and Switch IV.","依次按下开关 II 与开关 IV。"],"lights":{"count":4,"coupled":true,"initStates":[false,false,true,false],"couplings":[[0,1],[0,1,2],[1,2,3],[2,3]],"targetStates":[true,true,true,true],"labels":["I","II","III","IV"]}},{"kind":"lightsOut","title":["4-Switch Bunker Relays","四联掩体耦合闸"],"prompt":["Turn ALL 4 coupled relays ON.","使全部 4 枚耦合继电器同时点亮。"],"clueBody":["Only Relay IV starts dark — find the 3-toggle sequence to light all 4!","只有 IV 号灯熄灭——找出 3 步联动组合点亮全部！"],"hintNudge":["Toggle every switch EXCEPT Switch III.","按下除 III 号以外的其余 3 个开关。"],"hintSolution":["Toggle Switch I, II, and IV.","依次按下开关 I、II、IV。"],"lights":{"count":4,"coupled":true,"initStates":[true,true,true,false],"couplings":[[0,1],[0,1,2],[1,2,3],[2,3]],"targetStates":[true,true,true,true],"labels":["I","II","III","IV"]}},{"kind":"lightsOut","title":["5-Switch Temple Relays","五联神殿联动灯"],"prompt":["Light ALL 5 coupled lamps! Each toggle flips itself + adjacent lamps.","点亮全部 5 盏联动灯！每次点击翻转自身及左右邻灯。"],"clueBody":["5-Lamp Chain: toggling any switch flips itself and neighbors.","五灯链式联动，令全部 5 盏同时点亮。"],"hintNudge":["Try the 3 odd-numbered switches.","试试 3 个奇数编号的开关。"],"hintSolution":["Toggle Switch I, III, and V.","依次按下开关 I、III、V。"],"lights":{"count":5,"coupled":true,"initStates":[false,true,false,true,false],"couplings":[[0,1],[0,1,2],[1,2,3],[2,3,4],[3,4]],"targetStates":[true,true,true,true,true],"labels":["I","II","III","IV","V"]}},{"kind":"lightsOut","title":["5-Switch Hull Circuit","五联潜艇继电排"],"prompt":["Power ALL 5 coupled switches ON.","点亮全部 5 枚船体联动继电器。"],"clueBody":["Flips self and left/right neighbors.","每键翻转自身与相邻开关。"],"hintNudge":["3 toggles needed — start with II and III.","需要 3 步——先按 II 与 III。"],"hintSolution":["Toggle Switch II, III, and V.","依次按下开关 II、III、V。"],"lights":{"count":5,"coupled":true,"initStates":[false,true,true,true,false],"couplings":[[0,1],[0,1,2],[1,2,3],[2,3,4],[3,4]],"targetStates":[true,true,true,true,true],"labels":["I","II","III","IV","V"]}},{"kind":"lightsOut","title":["5-Switch Obsidian Relays","五联黑曜联动板"],"prompt":["Energize ALL 5 coupled relays.","让 5 枚黑曜联动继电器全部通电。"],"clueBody":["Symmetric starting state, asymmetric 3-toggle fix!","对称初始态，需 3 步非对称解法！"],"hintNudge":["Toggle I, III, and IV.","按下 I、III、IV 三枚开关。"],"hintSolution":["Toggle Switch I, III, and IV.","依次按下开关 I、III、IV。"],"lights":{"count":5,"coupled":true,"initStates":[false,true,true,true,false],"couplings":[[0,1],[0,1,2],[1,2,3],[2,3,4],[3,4]],"targetStates":[true,true,true,true,true],"labels":["I","II","III","IV","V"]}},{"kind":"lightsOut","title":["5-Switch Cyclic Ring","宗师五联环形点灯"],"prompt":["CYCLIC RING! Switch I wraps to V, and V wraps to I. Light all 5!","环形闭环联动！I 号与 V 号首尾相连。点亮全部 5 盏！"],"clueBody":["Circular coupling: every switch flips itself + both ring neighbors.","环形耦合：每个开关翻转自身与环上左右两灯。"],"hintNudge":["3 toggles solve the ring — try I, II, and IV.","3 步可解环形阵——试试 I、II、IV。"],"hintSolution":["Toggle Switch I, II, and IV.","依次按下开关 I、II、IV。"],"lights":{"count":5,"coupled":true,"initStates":[true,true,true,false,true],"couplings":[[4,0,1],[0,1,2],[1,2,3],[2,3,4],[3,4,0]],"targetStates":[true,true,true,true,true],"labels":["I","II","III","IV","V"]}},{"kind":"lightsOut","title":["Grandmaster Star Ring","永恒星环耦合继电"],"prompt":["CYCLIC 5-LAMP RING! Ignite all 5 starlight relays.","环形 5 灯耦合！点燃全部 5 枚星光继电器。"],"clueBody":["I and V are linked across the ring seam.","I 号与 V 号首尾相接，共需 4 步破解。"],"hintNudge":["Toggle every switch EXCEPT Switch IV.","按下除 IV 号以外的其余 4 个开关！"],"hintSolution":["Toggle Switch I, II, III, and V.","依次按下开关 I、II、III、V。"],"lights":{"count":5,"coupled":true,"initStates":[false,false,true,true,true],"couplings":[[4,0,1],[0,1,2],[1,2,3],[2,3,4],[3,4,0]],"targetStates":[true,true,true,true,true],"labels":["I","II","III","IV","V"]}}],"runeSequence":[{"kind":"runeSequence","title":["4-Seal Alchemical Lock","四印炼金符文锁"],"prompt":["Press the 4 brass glyphs in the exact order shown.","按手札所示顺序依次按压 4 枚炼金符文。"],"clueBody":["Alchemist's sequence:\n☽  →  ☀  →  ♄  →  ★","炼金手札刻序：\n☽  →  ☀  →  ♄  →  ★"],"hintNudge":["Follow left to right: Moon, Sun, Saturn, Star.","从左到右：月、日、土星、星辰。"],"hintSolution":["Tap ☽ → ☀ → ♄ → ★.","依次点击 ☽ → ☀ → ♄ → ★。"],"runeSymbols":["☽","☀","★","♄"],"runeAnswer":[0,1,3,2]},{"kind":"runeSequence","title":["Elemental Seal (Reverse)","逆序元素符文锁"],"prompt":["Tap the 4 glyphs in REVERSE order of the scroll!","按卷轴铭文的【逆序】点击 4 枚符文！"],"clueBody":["Scroll reads:  🜂  ·  🜄  ·  🜁  ·  🜃\nWarning: Enter BACKWARDS (Right → Left)!","卷轴铭文：🜂 · 🜄 · 🜁 · 🜃\n警示：必须【从右向左倒序】输入！"],"hintNudge":["Start from the rightmost glyph 🜃 and walk left.","从最右侧的 🜃 开始向左倒序点击。"],"hintSolution":["Tap 🜃 → 🜁 → 🜄 → 🜂.","依次点击 🜃 → 🜁 → 🜄 → 🜂。"],"runeSymbols":["🜂","🜄","🜁","🜃"],"runeAnswer":[3,2,1,0]},{"kind":"runeSequence","title":["5-Rune Zodiac Order","五印星象符文锁"],"prompt":["Press the 5 glyphs in the deduced order.","按星象顺序依次按下 5 枚符文。"],"clueBody":["Chronicle engraving:\n① ✦  ② ☽  ③ ❖  ④ ☀  ⑤ ✦","典籍铭刻顺序：\n① ✦  ② ☽  ③ ❖  ④ ☀  ⑤ ✦"],"hintNudge":["Notice ✦ appears at both start and end.","注意 ✦ 在开头与结尾各按一次。"],"hintSolution":["Tap ✦ → ☽ → ❖ → ☀ → ✦.","依次点击 ✦ → ☽ → ❖ → ☀ → ✦。"],"runeSymbols":["✦","☽","☀","❖"],"runeAnswer":[0,1,3,2,0]},{"kind":"runeSequence","title":["Reverse 5-Seal Cipher","五印逆行符文锁"],"prompt":["Read the 5-glyph ribbon BACKWARDS!","将 5 枚符文丝带【倒序】输入！"],"clueBody":["Ribbon: ♠ · ♦ · ♣ · ♥ · ♦\nRule: Mirror / Reverse right-to-left.","丝带刻纹：♠ · ♦ · ♣ · ♥ · ♦\n规则：从右向左倒序按压。"],"hintNudge":["Start with ♦, then ♥, ♣, ♦, ♠.","顺序反转：♦ → ♥ → ♣ → ♦ → ♠。"],"hintSolution":["Tap ♦ → ♥ → ♣ → ♦ → ♠.","依次点击 ♦ → ♥ → ♣ → ♦ → ♠。"],"runeSymbols":["♠","♥","♣","♦"],"runeAnswer":[3,1,2,3,0]},{"kind":"runeSequence","title":["Odd-Then-Even Runes","奇偶分序五符锁"],"prompt":["Press positions 1, 3, 5 first, then positions 2, 4!","先按第 1、3、5 位符文，再按第 2、4 位！"],"clueBody":["Cipher Strip:\n[1] ☽  [2] ★  [3] ☀  [4] ♄  [5] ❖\nRule: Odd slots (1,3,5) → Even slots (2,4).","密文刻带：\n[1] ☽  [2] ★  [3] ☀  [4] ♄  [5] ❖\n规则：先奇数位（1,3,5），后偶数位（2,4）。"],"hintNudge":["Odds: ☽, ☀, ❖. Evens: ★, ♄.","奇数位：☽ ☀ ❖；偶数位：★ ♄。"],"hintSolution":["Tap ☽ → ☀ → ❖ → ★ → ♄.","依次点击 ☽ → ☀ → ❖ → ★ → ♄。"],"runeSymbols":["☽","☀","★","♄","❖"],"runeAnswer":[0,1,4,2,3]},{"kind":"runeSequence","title":["Pharaoh's 5-Glyph Seal","法老五符递减序"],"prompt":["Press symbols from HIGHEST count to LOWEST count!","按各符号出现次数【从多到少】依次按下！"],"clueBody":["Wall cartouche counts:\n☥ × 5  ·  ☽ × 2  ·  ☀ × 4  ·  ★ × 1  ·  ❖ × 3\nPress from MOST (5) down to LEAST (1).","石壁图腾数量：\n☥×5 · ☽×2 · ☀×4 · ★×1 · ❖×3\n按数量从多到少（5→1）按压！"],"hintNudge":["5(☥) → 4(☀) → 3(❖) → 2(☽) → 1(★).","5(☥) → 4(☀) → 3(❖) → 2(☽) → 1(★)。"],"hintSolution":["Tap ☥ → ☀ → ❖ → ☽ → ★.","依次点击 ☥ → ☀ → ❖ → ☽ → ★。"],"runeSymbols":["☥","☽","☀","★","❖"],"runeAnswer":[0,2,4,1,3]},{"kind":"runeSequence","title":["6-Rune Alternating Seal","六印奇偶交替符锁"],"prompt":["Enter EVEN slots (2,4,6) first, then ODD slots (1,3,5)!","先输入偶数位（2,4,6），再输入奇数位（1,3,5）！"],"clueBody":["[1] ⚓ [2] ✦ [3] ☽ [4] ☀ [5] ❖ [6] ⚓\nRule: Even (2,4,6) → Odd (1,3,5).","[1] ⚓ [2] ✦ [3] ☽ [4] ☀ [5] ❖ [6] ⚓\n规则：先偶数位 (2,4,6)，后奇数位 (1,3,5)。"],"hintNudge":["Evens: ✦, ☀, ⚓. Odds: ⚓, ☽, ❖.","偶数位：✦ ☀ ⚓；奇数位：⚓ ☽ ❖。"],"hintSolution":["Tap ✦ → ☀ → ⚓ → ⚓ → ☽ → ❖.","依次点击 ✦ → ☀ → ⚓ → ⚓ → ☽ → ❖。"],"runeSymbols":["⚓","✦","☽","☀","❖"],"runeAnswer":[1,3,0,0,2,4]},{"kind":"runeSequence","title":["6-Rune Mirror Fold","六印折叠回文符锁"],"prompt":["Pair outside-in: 1, 6, 2, 5, 3, 4!","由外向内对称交替按压：第 1、6、2、5、3、4 位！"],"clueBody":["[1] ❖ [2] ☽ [3] ★ [4] ☀ [5] ♄ [6] ✦\nOrder: 1 → 6 → 2 → 5 → 3 → 4.","[1] ❖ [2] ☽ [3] ★ [4] ☀ [5] ♄ [6] ✦\n顺序：1 → 6 → 2 → 5 → 3 → 4。"],"hintNudge":["1(❖), 6(✦), 2(☽), 5(♄), 3(★), 4(☀).","1(❖)、6(✦)、2(☽)、5(♄)、3(★)、4(☀)。"],"hintSolution":["Tap ❖ → ✦ → ☽ → ♄ → ★ → ☀.","依次点击 ❖ → ✦ → ☽ → ♄ → ★ → ☀。"],"runeSymbols":["❖","☽","★","☀","♄","✦"],"runeAnswer":[0,5,1,4,2,3]},{"kind":"runeSequence","title":["6-Rune Reverse-Pairs","六印双字倒置符锁"],"prompt":["Swap every adjacent pair: (2,1), (4,3), (6,5)!","每相邻两位互换顺序：按 2,1,4,3,6,5 点击！"],"clueBody":["Log: [1] ☀ [2] ☽ | [3] ★ [4] ❖ | [5] ♄ [6] ✦\nSwap each pair!","日志：[1]☀ [2]☽ | [3]★ [4]❖ | [5]♄ [6]✦\n每组两两互换！"],"hintNudge":["Pairs swapped: (☽,☀), (❖,★), (✦,♄).","互换后：☽ ☀、❖ ★、✦ ♄。"],"hintSolution":["Tap ☽ → ☀ → ❖ → ★ → ✦ → ♄.","依次点击 ☽ → ☀ → ❖ → ★ → ✦ → ♄。"],"runeSymbols":["☀","☽","★","❖","♄","✦"],"runeAnswer":[1,0,3,2,5,4]},{"kind":"runeSequence","title":["Grandmaster 6-Seal Orbit","宗师六星逆轨符锁"],"prompt":["Read BACKWARDS, skipping none: 6→5→4→3→2→1, but swap first & last!","将 6 枚符文倒序后，再互换首尾两枚！"],"clueBody":["Original: [1] ✦ [2] ☽ [3] ☀ [4] ♄ [5] ★ [6] ❖\nStep 1: Reverse (❖★♄☀☽✦)\nStep 2: Swap 1st & 6th!","原序：[1]✦ [2]☽ [3]☀ [4]♄ [5]★ [6]❖\n第一步倒序：❖★♄☀☽✦\n第二步互换首尾！"],"hintNudge":["Swapping ❖ and ✦ gives: ✦ → ★ → ♄ → ☀ → ☽ → ❖.","互换首尾后：✦ → ★ → ♄ → ☀ → ☽ → ❖。"],"hintSolution":["Tap ✦ → ★ → ♄ → ☀ → ☽ → ❖.","依次点击 ✦ → ★ → ♄ → ☀ → ☽ → ❖。"],"runeSymbols":["✦","☽","☀","♄","★","❖"],"runeAnswer":[0,4,3,2,1,5]}],"balanceSum":[{"kind":"balanceSum","title":["Apothecary Brass Scale","药剂室黄铜天平"],"prompt":["Place brass weights on the pan to reach EXACTLY 19g.","选择黄铜砝码使天平总重精准达到 19g。"],"clueBody":["Target counterweight: 19g.","目标配重：19g。"],"hintNudge":["Combine the smallest and largest weights.","组合最小与最大两枚砝码。"],"hintSolution":["Select 4g + 15g = 19g.","选中 4g + 15g = 19g。"],"weights":[4,7,11,15],"weightTarget":19,"weightReq":null,"weightUnit":"g"},{"kind":"balanceSum","title":["Guild Bullion Scale","行会金条天平"],"prompt":["Balance the brass pan at EXACTLY 27 oz.","配平黄铜秤盘至精准 27 oz。"],"clueBody":["Target bullion mass: 27 oz.","目标金条重量：27 oz。"],"hintNudge":["Two weights sum cleanly to 27.","两枚砝码之和恰好为 27。"],"hintSolution":["Select 8 oz + 19 oz = 27 oz.","选中 8 + 19 = 27 oz。"],"weights":[5,8,13,19],"weightTarget":27,"weightReq":null,"weightUnit":"oz"},{"kind":"balanceSum","title":["Expedition Counterweight","远征配重天平"],"prompt":["Load weights summing to EXACTLY 37g.","组合砝码使总重精准等于 37g。"],"clueBody":["5 calibrated brass weights available. Target: 37g.","共有 5 枚校准砝码，目标 37g。"],"hintNudge":["Try pairing 14g and 23g.","试试 14g 与 23g。"],"hintSolution":["Select 14g + 23g = 37g (or 6+14+17).","选中 14g + 23g = 37g（或 6+14+17）。"],"weights":[6,9,14,17,23],"weightTarget":37,"weightReq":null,"weightUnit":"g"},{"kind":"balanceSum","title":["Exact-3 Precision Scale","三砝码精密天平"],"prompt":["Use EXACTLY 3 weights to hit 45g!","必须恰好使用【3 枚】砝码配平至 45g！"],"clueBody":["Constraint: Total = 45g AND Count = 3 weights.","双重限制：总重 45g 且恰好选用 3 枚砝码。"],"hintNudge":["Skip 29g — look at 7, 16, and 22.","避开 29g，试试 7、16、22。"],"hintSolution":["Select 7g + 16g + 22g = 45g (3 weights).","选中 7 + 16 + 22 = 45g（共 3 枚）。"],"weights":[7,11,16,22,29],"weightTarget":45,"weightReq":3,"weightUnit":"g"},{"kind":"balanceSum","title":["Bunker Pressure Weights","掩体三联配平秤"],"prompt":["Use EXACTLY 3 weights to equalize 52 PSI!","恰好选用【3 枚】配重块调至 52 PSI！"],"clueBody":["Constraint: Sum = 52 PSI with exactly 3 weights.","必须恰好 3 枚之和为 52 PSI。"],"hintNudge":["Include 31 PSI, then find two summing to 21.","先选 31，再找两枚之和为 21。"],"hintSolution":["Select 8 + 13 + 31 = 52 PSI.","选中 8 + 13 + 31 = 52 PSI。"],"weights":[8,13,17,24,31],"weightTarget":52,"weightReq":3,"weightUnit":"PSI"},{"kind":"balanceSum","title":["Anubis Heart Scale","阿努比斯精准天平"],"prompt":["Place EXACTLY 3 weights totaling 63g!","恰好放置【3 枚】砝码使总重达到 63g！"],"clueBody":["Constraint: Sum = 63g using exactly 3 weights.","双重约束：恰好 3 枚且合计 63g。"],"hintNudge":["35g plus two weights totaling 28g.","35g 加上两枚合计 28g 的砝码。"],"hintSolution":["Select 9g + 19g + 35g = 63g.","选中 9 + 19 + 35 = 63g。"],"weights":[9,14,19,27,35],"weightTarget":63,"weightReq":3,"weightUnit":"g"},{"kind":"balanceSum","title":["6-Weight Ballast Scale","六砝码深潜压载秤"],"prompt":["Choose EXACTLY 3 of 6 weights to hit 78 kg!","从 6 枚压载块中恰好选【3 枚】配平至 78 kg！"],"clueBody":["Constraint: Exactly 3 weights totaling 78 kg.","恰好选用 3 枚，总重 78 kg。"],"hintNudge":["Include 37 kg, then find two summing to 41 kg.","先选 37 kg，再找两枚之和为 41 kg。"],"hintSolution":["Select 18 + 23 + 37 = 78 kg (or 12 + 29 + 37).","选中 18 + 23 + 37 = 78 kg（或 12 + 29 + 37）。"],"weights":[5,12,18,23,29,37],"weightTarget":78,"weightReq":3,"weightUnit":"kg"},{"kind":"balanceSum","title":["Obsidian Relic Scale","黑曜圣物精密秤"],"prompt":["Select EXACTLY 3 of 6 weights totaling 79g!","从 6 枚砝码中恰好选【3 枚】等于 79g！"],"clueBody":["Unique 3-weight solution among 6 weights!","6 枚砝码中存在唯一的三砝码解！"],"hintNudge":["Include 41g, then two weights summing to 38g.","选 41g，再找两枚之和为 38g。"],"hintSolution":["Select 13g + 25g + 41g = 79g.","选中 13 + 25 + 41 = 79g。"],"weights":[6,13,19,25,34,41],"weightTarget":79,"weightReq":3,"weightUnit":"g"},{"kind":"balanceSum","title":["Skyship Trim Counterbalance","飞艇三联配平阀"],"prompt":["Choose EXACTLY 3 of 6 weights totaling 90 oz!","恰好选【3 枚】配重块精准调至 90 oz！"],"clueBody":["Target 90 oz using exactly 3 calibrated brass weights.","恰好 3 枚之和等于 90 oz。"],"hintNudge":["Include 47 oz, then pick two summing to 43 oz.","含 47 oz，再找两枚之和为 43 oz。"],"hintSolution":["Select 15 + 28 + 47 = 90 oz (or 7 + 36 + 47).","选中 15 + 28 + 47 = 90 oz（或 7 + 36 + 47）。"],"weights":[7,15,22,28,36,47],"weightTarget":90,"weightReq":3,"weightUnit":"oz"},{"kind":"balanceSum","title":["Grandmaster Bullion Balance","宗师黄金天平"],"prompt":["Find the UNIQUE 3-weight triad summing to 106g!","找出唯一的【3 枚】砝码组合使其精准等于 106g！"],"clueBody":["Master Vault Scale: Exact 3 weights = 106g.","宗师级配平：恰好 3 枚合计 106g。"],"hintNudge":["53g is half of 106g — find two remaining weights that also total 53g!","53g 正好是 106g 的一半——再找两枚之和为 53g！"],"hintSolution":["Select 11g + 42g + 53g = 106g.","选中 11 + 42 + 53 = 106g。"],"weights":[11,17,23,31,42,53],"weightTarget":106,"weightReq":3,"weightUnit":"g"}],"organNotes":[{"kind":"organNotes","title":["4-Note Chamber Organ","四音室内管风琴"],"prompt":["Play the 4-pipe harmony on the brass organ.","在五管黄铜风琴上奏出指定四音旋律。"],"clueBody":["Sheet score: Pipe III → I → V → II","乐谱音序：管 III → I → V → II"],"hintNudge":["Pipes 3, 1, 5, 2.","按顺序弹奏 3、1、5、2 号音管。"],"hintSolution":["Play III → I → V → II.","依次按 III → I → V → II。"],"organAnswer":[2,0,4,1]},{"kind":"organNotes","title":["Opera Chord (4 Notes)","歌剧四音和弦"],"prompt":["Sound the 4 pipes indicated by the libretto.","按歌剧乐谱奏响 4 枚风琴管。"],"clueBody":["Libretto cue: V → II → IV → I","乐谱提示：V → II → IV → I"],"hintNudge":["Start on the highest pipe V.","从最高的 V 号音管起音。"],"hintSolution":["Play V → II → IV → I.","依次按 V → II → IV → I。"],"organAnswer":[4,1,3,0]},{"kind":"organNotes","title":["Reverse Echo Organ (4)","逆行回声管风琴"],"prompt":["Play the engraved melody BACKWARDS!","将乐谱上的 4 音旋律【倒序】奏出！"],"clueBody":["Score: II → V → I → IV\nWarning: Play in REVERSE (Right → Left)!","谱面：II → V → I → IV\n警示：必须【从右向左倒奏】！"],"hintNudge":["Reversed: IV → I → V → II.","倒序为：IV → I → V → II。"],"hintSolution":["Play IV → I → V → II.","依次按 IV → I → V → II。"],"organAnswer":[3,0,4,1]},{"kind":"organNotes","title":["5-Note Noir Nocturne","五音雨夜夜曲琴"],"prompt":["Play the 5-note harmonic sequence.","奏响 5 音夜曲风琴序列。"],"clueBody":["Nocturne phrase: I → IV → II → V → III","夜曲乐句：I → IV → II → V → III"],"hintNudge":["Alternating leaps: 1, 4, 2, 5, 3.","跳跃音阶：1、4、2、5、3。"],"hintSolution":["Play I → IV → II → V → III.","依次按 I → IV → II → V → III。"],"organAnswer":[0,3,1,4,2]},{"kind":"organNotes","title":["5-Note Reverse Fugue","五音逆行赋格风琴"],"prompt":["Invert the 5-note bunker signal (play BACKWARDS)!","将 5 音掩体乐句【倒序】演奏！"],"clueBody":["Signal: III → V → II → I → IV\nRule: Play Right → Left!","信号乐谱：III → V → II → I → IV\n规则：从右向左倒序弹奏！"],"hintNudge":["Reversed: IV → I → II → V → III.","倒序为：IV → I → II → V → III。"],"hintSolution":["Play IV → I → II → V → III.","依次按 IV → I → II → V → III。"],"organAnswer":[3,0,1,4,2]},{"kind":"organNotes","title":["5-Note Mirror Pitch","五音音高镜像风琴"],"prompt":["Mirror EVERY pipe: I↔V, II↔IV, III stays III!","将每枚音管镜像翻转（I↔V，II↔IV，III不变）后奏出！"],"clueBody":["Original score: I → II → III → V → II\nMirror Rule: 6 − Pipe (I→V, II→IV, III→III).","原谱：I → II → III → V → II\n镜像规则：6 − 管号（I↔V, II↔IV, III不变）。"],"hintNudge":["I→V, II→IV, III→III, V→I, II→IV.","镜像转换：V → IV → III → I → IV。"],"hintSolution":["Play V → IV → III → I → IV.","依次按 V → IV → III → I → IV。"],"organAnswer":[4,3,2,0,3]},{"kind":"organNotes","title":["6-Note Sonar Chime","六音声纳共鸣风琴"],"prompt":["Play the 6-pipe resonance motif.","奏响 6 音深海共鸣旋律。"],"clueBody":["Motif: II → IV → I → V → III → II","共鸣乐句：II → IV → I → V → III → II"],"hintNudge":["Starts and ends on Pipe II.","以 II 号管起音并收尾。"],"hintSolution":["Play II → IV → I → V → III → II.","依次按 II → IV → I → V → III → II。"],"organAnswer":[1,3,0,4,2,1]},{"kind":"organNotes","title":["6-Note Reverse Echo","六音神殿逆行回声"],"prompt":["Play the 6-note temple hymn BACKWARDS!","将 6 音圣殿圣歌【倒序】奏响！"],"clueBody":["Hymn: V → I → III → IV → II → V\nRule: Play Right → Left!","圣歌：V → I → III → IV → II → V\n规则：从右向左倒奏！"],"hintNudge":["Reversed: V → II → IV → III → I → V.","倒序：V → II → IV → III → I → V。"],"hintSolution":["Play V → II → IV → III → I → V.","依次按 V → II → IV → III → I → V。"],"organAnswer":[4,1,3,2,0,4]},{"kind":"organNotes","title":["6-Note Shift (+1) Organ","六音升调移位风琴"],"prompt":["Shift EVERY pipe UP by +1 (V wraps to I)!","将乐谱每枚音管升 1 格（V 回绕为 I）后奏出！"],"clueBody":["Score: I → IV → V → II → III → V\nTranspose: +1 pipe (I→II, ..., V→I).","原谱：I → IV → V → II → III → V\n升调规则：每管 +1（V→I）。"],"hintNudge":["I→II, IV→V, V→I, II→III, III→IV, V→I.","移调后：II → V → I → III → IV → I。"],"hintSolution":["Play II → V → I → III → IV → I.","依次按 II → V → I → III → IV → I。"],"organAnswer":[1,4,0,2,3,0]},{"kind":"organNotes","title":["Grandmaster 6-Pipe Canon","宗师六音倒影卡农"],"prompt":["Play the 6-note score BACKWARDS AND MIRRORED (I↔V, II↔IV)!","将 6 音乐谱【先倒序，再镜像 I↔V, II↔IV】后奏出！"],"clueBody":["Score: I → III → V → II → IV → I\nStep 1 Reverse: I, IV, II, V, III, I\nStep 2 Mirror (6−n): V, II, IV, I, III, V!","原谱：I → III → V → II → IV → I\n倒序再镜像（I↔V, II↔IV, III不变）！"],"hintNudge":["Final transposed canon: V → II → IV → I → III → V.","最终音序：V → II → IV → I → III → V。"],"hintSolution":["Play V → II → IV → I → III → V.","依次按 V → II → IV → I → III → V。"],"organAnswer":[4,1,3,0,2,4]}],"deductionPick":[{"kind":"deductionPick","title":["Prime Number Filter","素数甄别锁"],"prompt":["Select ALL 3 PRIME numbers among the 6 brass plates.","从 6 枚黄铜铭牌中选出全部 3 个【素数】。"],"clueBody":["A prime has no divisors other than 1 and itself.","素数仅能被 1 和自身整除。"],"hintNudge":["Watch out: 21 = 3×7, 27 = 3×9, 39 = 3×13.","注意排除：21=3×7，27=3×9，39=3×13。"],"hintSolution":["Select 19, 29, and 37.","选中 19、29、37。"],"pickOptions":[["19","19"],["21","21"],["27","27"],["29","29"],["37","37"],["39","39"]],"pickAnswer":[0,3,4]},{"kind":"deductionPick","title":["Divisibility by 9 Filter","九倍整除甄别锁"],"prompt":["Select ALL 3 numbers divisible by 9.","选出全部 3 个能被【9 整除】的数字。"],"clueBody":["Rule of 9: a number is divisible by 9 iff its digit sum is a multiple of 9.","整除规律：各位数字之和为 9 的倍数即可被 9 整除。"],"hintNudge":["Check digit sums: 1+6+2=9, 2+4+3=9, 5+1+3=9.","各位和为 9 的是 162、243、513。"],"hintSolution":["Select 162, 243, and 513.","选中 162、243、513。"],"pickOptions":[["162","162"],["214","214"],["243","243"],["319","319"],["513","513"],["622","622"]],"pickAnswer":[0,2,4]},{"kind":"deductionPick","title":["Perfect Squares Filter","完全平方数甄别锁"],"prompt":["Select ALL 3 PERFECT SQUARES (n²).","选出全部 3 个【完全平方数】。"],"clueBody":["Check squares between 10² and 20².","在 10² 到 20² 之间甄别完全平方数。"],"hintNudge":["13²=169, 15²=225, 17²=289.","13²=169，15²=225，17²=289。"],"hintSolution":["Select 169, 225, and 289.","选中 169、225、289。"],"pickOptions":[["148","148"],["169","169"],["192","192"],["225","225"],["264","264"],["289","289"]],"pickAnswer":[1,3,5]},{"kind":"deductionPick","title":["Roman Numerals > 50","罗马数字阈值甄别"],"prompt":["Select ALL 3 Roman numerals GREATER than 50.","选出全部 3 个【大于 50】的罗马数字。"],"clueBody":["Reminder: X=10, L=50, C=100.","提示：X=10，L=50，C=100。"],"hintNudge":["XLIV=44, XLIX=49, XXXIX=39; LXII=62, LXXV=75, XC=90.","大于 50 的为 LXII(62)、LXXV(75)、XC(90)。"],"hintSolution":["Select LXII, LXXV, and XC.","选中 LXII、LXXV、XC。"],"pickOptions":[["XLIV","XLIV"],["LXII","LXII"],["XLIX","XLIX"],["LXXV","LXXV"],["XXXIX","XXXIX"],["XC","XC"]],"pickAnswer":[1,3,5]},{"kind":"deductionPick","title":["Noble Gases Selector","稀有气体元素盘"],"prompt":["Select ALL 3 NOBLE GASES on the alchemical plaque.","选出炼金牌上的全部 3 种【稀有气体元素】。"],"clueBody":["Group 18 inert gases of the periodic table.","元素周期表第 18 族惰性气体。"],"hintNudge":["Neon (Ne), Argon (Ar), Xenon (Xe).","氖（Ne）、氩（Ar）、氙（Xe）。"],"hintSolution":["Select Ne, Ar, and Xe.","选中 Ne、Ar、Xe。"],"pickOptions":[["Ne · Neon","Ne · 氖"],["Cl · Chlorine","Cl · 氯"],["Ar · Argon","Ar · 氩"],["Hg · Mercury","Hg · 汞"],["Xe · Xenon","Xe · 氙"],["Br · Bromine","Br · 溴"]],"pickAnswer":[0,2,4]},{"kind":"deductionPick","title":["Fibonacci Members Filter","斐波那契数甄别盘"],"prompt":["Select ALL 3 numbers belonging to the Fibonacci sequence.","选出全部 3 个属于【斐波那契数列】的数。"],"clueBody":["1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144...","数列：…21, 34, 55, 89, 144…"],"hintNudge":["34, 89, and 144 are Fibonacci terms.","34、89、144 属于斐波那契数列。"],"hintSolution":["Select 34, 89, and 144.","选中 34、89、144。"],"pickOptions":[["34","34"],["48","48"],["76","76"],["89","89"],["120","120"],["144","144"]],"pickAnswer":[0,3,5]},{"kind":"deductionPick","title":["Dual-Condition Modulo Filter","双条件同余甄别盘"],"prompt":["Select ALL 3 numbers where (n mod 4 = 1) AND (n is ODD & > 30).","选出全部 3 个满足【除以 4 余 1】且【大于 30】的数！"],"clueBody":["Test each candidate: divide by 4, remainder must be 1, and value > 30.","同时满足：数值 > 30 且除以 4 余数为 1。"],"hintNudge":["37=4×9+1, 45=4×11+1, 53=4×13+1.","37、45、53 均大于 30 且模 4 余 1。"],"hintSolution":["Select 37, 45, and 53.","选中 37、45、53。"],"pickOptions":[["29","29"],["37","37"],["43","43"],["45","45"],["51","51"],["53","53"]],"pickAnswer":[1,3,5]},{"kind":"deductionPick","title":["Powers of Two Filter","二次幂数甄别盘"],"prompt":["Select ALL 4 EXACT POWERS OF 2 (2ⁿ).","选出全部【4 个】精准的 2 的整数次幂（2ⁿ）！"],"clueBody":["Check 2⁵, 2⁶, 2⁷, 2⁸, 2⁹, 2¹⁰.","核对 32, 64, 128, 256, 512, 1024。"],"hintNudge":["64, 128, 256, and 512 are exact powers of 2.","64、128、256、512 均为 2 的幂次。"],"hintSolution":["Select 64, 128, 256, and 512.","选中 64、128、256、512。"],"pickOptions":[["64","64"],["96","96"],["128","128"],["256","256"],["384","384"],["512","512"]],"pickAnswer":[0,2,3,5]},{"kind":"deductionPick","title":["Multi-Rule Logic Filter","复合数论四选盘"],"prompt":["Select ALL 4 numbers divisible by 3 OR 5, but NOT by 2!","选出全部【4 个】能被 3 或 5 整除、但【不能被 2 整除】的数！"],"clueBody":["Must be ODD, and a multiple of 3 or 5.","必须为奇数，且是 3 或 5 的倍数。"],"hintNudge":["Exclude 30 (even) and 47 (prime).","排除偶数 30 和素数 47，其余 4 个全选！"],"hintSolution":["Select 15, 21, 35, and 55.","选中 15、21、35、55。"],"pickOptions":[["15","15"],["21","21"],["30","30"],["35","35"],["47","47"],["55","55"]],"pickAnswer":[0,1,3,5]},{"kind":"deductionPick","title":["Grandmaster Prime Triad","宗师大素数甄别盘"],"prompt":["Select ALL 3 PRIMES hidden among tricky composites!","在易混淆合数中揪出全部 3 个真正的【大素数】！"],"clueBody":["Watch for sneaky factors like 7, 11, and 13 (e.g. 91 = 7×13!).","小心 7、11、13 的隐蔽乘积（如 91 = 7×13）！"],"hintNudge":["91=7×13, 119=7×17, 143=11×13! The primes are 89, 101, 137.","91=7×13，119=7×17，143=11×13！真素数为 89、101、137。"],"hintSolution":["Select 89, 101, and 137.","选中 89、101、137。"],"pickOptions":[["89","89"],["91","91"],["101","101"],["119","119"],["137","137"],["143","143"]],"pickAnswer":[0,2,4]}],"mirrorMatrix":[{"kind":"mirrorMatrix","title":["3-Row Mirror Stained Glass","三行彩窗水平镜像"],"prompt":["Complete the RIGHT pane as an exact horizontal MIRROR of the left.","按左右轴对称镜像补全右侧彩窗图案。"],"clueBody":["Each row on the right mirrors the glowing symbol on the left.","右侧每行与左侧高光符文呈左右镜像对称。"],"hintNudge":["Row 1: ☽, Row 2: ☀, Row 3: ★.","第1行 ☽，第2行 ☀，第3行 ★。"],"hintSolution":["Set right cells to ☽, ☀, ★.","右侧依次设为 ☽、☀、★。"],"matrixLeftRows":[["☽","·","·"],["·","☀","·"],["·","·","★"]],"matrixAnswer":[0,1,2],"matrixTag":["↔ HORIZONTAL MIRROR","↔ 左右镜像"]},{"kind":"mirrorMatrix","title":["3-Row Guild Crest Mirror","三行行会徽章镜像"],"prompt":["Match each row's mirrored crest on the right.","补全右侧与左侧一一镜像对应的徽章。"],"clueBody":["Cycle each right slot until it matches its row's symbol.","点击右侧槽位循环切换，使其与同排符文对称。"],"hintNudge":["Row 1: ★, Row 2: ☽, Row 3: ❖.","第1行 ★，第2行 ☽，第3行 ❖。"],"hintSolution":["Set right cells to ★, ☽, ❖.","右侧依次设为 ★、☽、❖。"],"matrixLeftRows":[["·","★","·"],["☽","·","·"],["·","·","❖"]],"matrixAnswer":[2,0,3],"matrixTag":["↔ HORIZONTAL MIRROR","↔ 左右镜像"]},{"kind":"mirrorMatrix","title":["3-Row Upside-Down Glass","三行上下颠倒彩窗"],"prompt":["FLIP VERTICALLY! Row 1 mirrors Row 3, and Row 3 mirrors Row 1!","上下翻转镜像！右侧第 1 行对应左侧第 3 行，依次倒置！"],"clueBody":["Vertical Inversion: Top↔Bottom!","垂直倒影：第 1 行与第 3 行互换！"],"hintNudge":["Read left column bottom-to-top: ❖, ☽, ☀.","将左侧从下往上读：❖、☽、☀。"],"hintSolution":["Set right cells top-to-bottom: ❖, ☽, ☀.","右侧由上至下设为：❖、☽、☀。"],"matrixLeftRows":[["☀","·","·"],["·","☽","·"],["·","·","❖"]],"matrixAnswer":[3,0,1],"matrixTag":["↕ VERTICAL FLIP","↕ 上下颠倒"]},{"kind":"mirrorMatrix","title":["4-Row Vertical Inversion","四行垂直倒影彩窗"],"prompt":["FLIP UPSIDE-DOWN! Fill all 4 right slots from bottom to top of the left.","上下彻底倒置！将左侧 4 行从底向上填入右侧！"],"clueBody":["Row 1←Left 4, Row 2←Left 3, Row 3←Left 2, Row 4←Left 1.","右1←左4，右2←左3，右3←左2，右4←左1。"],"hintNudge":["Bottom-to-top of left: ★, ☽, ❖, ☀.","左侧自下而上依次为：★、☽、❖、☀。"],"hintSolution":["Set right cells: ★, ☽, ❖, ☀.","右侧依次设为：★、☽、❖、☀。"],"matrixLeftRows":[["☀","·","·"],["·","❖","·"],["·","·","☽"],["★","·","·"]],"matrixAnswer":[2,0,3,1],"matrixTag":["↕ 4-ROW FLIP","↕ 四行倒置"]},{"kind":"mirrorMatrix","title":["4-Row Bunker Flip Matrix","四行掩体倒影矩阵"],"prompt":["Invert the 4-row optical signal vertically!","将 4 行光学符号矩阵垂直翻转输入！"],"clueBody":["Bottom-to-top inversion across 4 rows.","四行上下倒序映射。"],"hintNudge":["Read left bottom-up: ☽, ★, ☀, ❖.","左侧自底向上：☽、★、☀、❖。"],"hintSolution":["Set right cells: ☽, ★, ☀, ❖.","右侧依次设为：☽、★、☀、❖。"],"matrixLeftRows":[["·","❖","·"],["☀","·","·"],["·","·","★"],["·","☽","·"]],"matrixAnswer":[0,2,1,3],"matrixTag":["↕ 4-ROW FLIP","↕ 四行倒置"]},{"kind":"mirrorMatrix","title":["4-Row Cycle-Down Shift","四行顺位下移矩阵"],"prompt":["SHIFT DOWN BY 1 ROW! Bottom row wraps to top!","全部向下顺移 1 行（底行回绕至顶行）！"],"clueBody":["Rule: Right[1]=Left[4], Right[2]=Left[1], Right[3]=Left[2], Right[4]=Left[3].","下移 1 行：右1=左4，右2=左1，右3=左2，右4=左3。"],"hintNudge":["Wrap bottom ★ to top, then shift ☽, ☀, ❖ down.","底行 ★ 移到顶行，其余顺延下移。"],"hintSolution":["Set right cells: ★, ☽, ☀, ❖.","右侧依次设为：★、☽、☀、❖。"],"matrixLeftRows":[["☽","·","·"],["·","☀","·"],["·","·","❖"],["★","·","·"]],"matrixAnswer":[2,0,1,3],"matrixTag":["↓ CYCLE SHIFT +1","↓ 顺位下移 1 行"]},{"kind":"mirrorMatrix","title":["4-Row Cycle-Up Shift","四行顺位上移矩阵"],"prompt":["SHIFT UP BY 1 ROW! Top row wraps to bottom!","全部向上顺移 1 行（顶行回绕至底行）！"],"clueBody":["Rule: Right[1]=Left[2], Right[2]=Left[3], Right[3]=Left[4], Right[4]=Left[1].","上移 1 行：右1=左2，右2=左3，右3=左4，右4=左1。"],"hintNudge":["Left top ❖ moves to bottom: ☀, ★, ☽, ❖.","顶行 ❖ 移到底行：☀、★、☽、❖。"],"hintSolution":["Set right cells: ☀, ★, ☽, ❖.","右侧依次设为：☀、★、☽、❖。"],"matrixLeftRows":[["·","❖","·"],["☀","·","·"],["·","·","★"],["☽","·","·"]],"matrixAnswer":[1,2,0,3],"matrixTag":["↑ CYCLE SHIFT −1","↑ 顺位上移 1 行"]},{"kind":"mirrorMatrix","title":["4-Row Pair-Swap Matrix","四行成对互换矩阵"],"prompt":["SWAP PAIRS: swap (Row 1 ↔ Row 2) AND (Row 3 ↔ Row 4)!","成对互换：第 1、2 行互换，第 3、4 行互换！"],"clueBody":["Rule: Right order is Left[2], Left[1], Left[4], Left[3].","规则：右侧顺序为 左2、左1、左4、左3。"],"hintNudge":["(☽,☀)→(☀,☽) and (★,❖)→(❖,★).","前两行互换得 ☀,☽；后两行互换得 ❖,★。"],"hintSolution":["Set right cells: ☀, ☽, ❖, ★.","右侧依次设为：☀、☽、❖、★。"],"matrixLeftRows":[["☽","·","·"],["·","☀","·"],["·","·","★"],["❖","·","·"]],"matrixAnswer":[1,0,3,2],"matrixTag":["⇅ PAIR SWAP","⇅ 成对互换"]},{"kind":"mirrorMatrix","title":["4-Row Half-Swap Matrix","四行半区对调矩阵"],"prompt":["SWAP HALVES: move bottom half (3,4) to top, and top half (1,2) to bottom!","上下半区对调：将后两行 (3,4) 移至上方，前两行 (1,2) 移至下方！"],"clueBody":["Rule: Right order is Left[3], Left[4], Left[1], Left[2].","规则：右侧顺序为 左3、左4、左1、左2。"],"hintNudge":["Left 3,4 are ❖,☽; Left 1,2 are ★,☀.","左3、4为 ❖,☽；左1、2为 ★,☀。"],"hintSolution":["Set right cells: ❖, ☽, ★, ☀.","右侧依次设为：❖、☽、★、☀。"],"matrixLeftRows":[["★","·","·"],["·","☀","·"],["·","·","❖"],["·","☽","·"]],"matrixAnswer":[3,0,2,1],"matrixTag":["⇵ HALF SWAP","⇵ 上下半区对调"]},{"kind":"mirrorMatrix","title":["Grandmaster Flip + Shift","宗师倒置再移位阵"],"prompt":["First FLIP upside-down (4,3,2,1), then SHIFT DOWN by 1 (1,4,3,2)!","先上下倒置（4,3,2,1），再向下顺移 1 行（即 1,4,3,2）！"],"clueBody":["Combined Transform: Right = Left[1], Left[4], Left[3], Left[2].","复合变换：先倒序再下移 1 格 = 左1、左4、左3、左2。"],"hintNudge":["Left[1]=☀, Left[4]=☽, Left[3]=★, Left[2]=❖.","左1=☀、左4=☽、左3=★、左2=❖。"],"hintSolution":["Set right cells: ☀, ☽, ★, ❖.","右侧依次设为：☀、☽、★、❖。"],"matrixLeftRows":[["☀","·","·"],["·","❖","·"],["·","·","★"],["☽","·","·"]],"matrixAnswer":[1,0,2,3],"matrixTag":["↕+↓ FLIP & SHIFT","↕+↓ 倒置再下移"]}]}};
+  const V100_TIERS = [
+    null,
+    { id:1, badge:['★ Initiate','★ 见习密探'], color:'#5FB487' },
+    { id:2, badge:['★★ Investigator','★★ 调查员'], color:'#6BB8E8' },
+    { id:3, badge:['★★★ Cryptographer','★★★ 密码专家'], color:'#E6B450' },
+    { id:4, badge:['★★★★ Infiltrator','★★★★ 潜行大师'], color:'#E07A5F' },
+    { id:5, badge:['★★★★★ Grandmaster','★★★★★ 宗师秘库'], color:'#C77DFF' }
+  ];
+  const V100_KIND_META = {
+    cipherLock:    { icon:'🔐', label:['Cipher Dials','密码滚轮'] },
+    algebraLock:   { icon:'📐', label:['Vault Algebra','代数方程锁'] },
+    sequenceLock:  { icon:'📈', label:['Series Matrix','数列推演锁'] },
+    wordLock:      { icon:'🔤', label:['Brass Cryptex','黄铜字母筒'] },
+    pipeConnect:   { icon:'🔧', label:['Conduit Circuit','蒸汽导能管'] },
+    gearSync:      { icon:'⚙️', label:['Coupled Gears','联动齿轮阵'] },
+    mazeGrid:      { icon:'🧭', label:['Security Maze','潜行网格阵'] },
+    lightsOut:     { icon:'⚡', label:['Relay Breakers','联动继电器'] },
+    runeSequence:  { icon:'✨', label:['Alchemical Runes','炼金符文序'] },
+    balanceSum:    { icon:'⚖️', label:['Bullion Scale','精密配平秤'] },
+    organNotes:    { icon:'🎹', label:['Pipe Organ','五管管风琴'] },
+    deductionPick: { icon:'☑️', label:['Logic Filter','逻辑甄别盘'] },
+    mirrorMatrix:  { icon:'🪞', label:['Glass Cipher','彩窗映射阵'] }
+  };
+  const V100_MATRIX_SYMS = ['☽','☀','★','❖'];
+  const V100_ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+
+  function v100TierFor(num) { return V100_TIERS[Math.min(5, Math.floor((num - 1) / 20) + 1)]; }
+  function v100BuildRoom(num) {
+    const chIdx = Math.floor((num - 1) / 10);
+    const slot = (num - 1) % 10;
+    const isBoss = (slot === 9);
+    const tier = v100TierFor(num);
+    const scene = V100_CAT.scenes[V100_CAT.matrix[chIdx][slot]];
+    const primaryKind = V100_CAT.schedules[chIdx][slot];
+    const isDual = isBoss || (tier.id === 4 && (slot === 2 || slot === 7)) || (tier.id === 5 && (slot === 1 || slot === 4 || slot === 7));
+    let flow = 'clueSynthesis';
+    if (isDual) flow = 'dualLockCraft';
+    else if (['pipeConnect','gearSync','mazeGrid','balanceSum'].includes(primaryKind) || (primaryKind === 'lightsOut' && chIdx >= 2)) flow = 'directMechanism';
+    else if (slot % 2 === 0) flow = 'toolClueSafe';
+
+    const primary = V100_CAT.banks[primaryKind][chIdx];
+    let secondary = null;
+    if (flow === 'dualLockCraft') {
+      const tacs = ['pipeConnect','gearSync','mazeGrid','lightsOut'];
+      const secKind = tacs[(chIdx + slot) % tacs.length];
+      let secCh = (chIdx + (isBoss ? 0 : 1)) % 10;
+      if (secKind === 'lightsOut' && secCh < 2) secCh += 2;
+      secondary = V100_CAT.banks[secKind][secCh];
+    }
+    const tool = V100_CAT.tools[(num - 1) % V100_CAT.tools.length];
+    const keyName = V100_CAT.keys[chIdx];
+    return {
+      number: num, chapter: chIdx + 1, slot, isBoss, tier, flow, scene, tool, keyName,
+      title: isBoss ? [`Vault #${num} · Boss: ${scene.name[0]}`, `第 ${num} 室 · 首领：${scene.name[1]}`]
+                    : [`Vault #${num} · ${scene.name[0]}`, `第 ${num} 室 · ${scene.name[1]}`],
+      primary, secondary
+    };
+  }
+  const V100_ROOMS = Array.from({length:100}, (_,i) => v100BuildRoom(i + 1));
+
+  function v100PipeOpenings(shape, rot) {
+    const r = ((rot % 4) + 4) % 4;
+    const base = shape === 0 ? (1|4) : (shape === 1 ? (1|2) : (1|2|8));
+    let res = 0;
+    for (let b=0; b<4; b++) if (base & (1<<b)) res |= (1 << ((b + r) % 4));
+    return res;
+  }
+  function v100SimPipe(pipe, rots) {
+    const n = pipe.n;
+    const lit = new Set(); const q = [];
+    if (v100PipeOpenings(pipe.shapes[0], rots[0]) & 8) { lit.add(0); q.push(0); }
+    const dirs = [[1,-1,0,4],[2,0,1,8],[4,1,0,1],[8,0,-1,2]];
+    while (q.length) {
+      const cur = q.shift(), r = Math.floor(cur / n), c = cur % n;
+      const o = v100PipeOpenings(pipe.shapes[cur], rots[cur]);
+      for (const [bit, dr, dc, opp] of dirs) {
+        if (o & bit) {
+          const nr = r + dr, nc = c + dc;
+          if (nr>=0 && nr<n && nc>=0 && nc<n) {
+            const ni = nr*n + nc;
+            if (!lit.has(ni) && (v100PipeOpenings(pipe.shapes[ni], rots[ni]) & opp)) { lit.add(ni); q.push(ni); }
+          }
+        }
+      }
+    }
+    const goal = n*n - 1;
+    return { lit, solved: lit.has(goal) && !!(v100PipeOpenings(pipe.shapes[goal], rots[goal]) & 2) };
+  }
+
+  const v100 = {
+    completed: new Set(JSON.parse(localStorage.getItem('ChronoVault.v100.done') || '[]')),
+    unlockAll: localStorage.getItem('ChronoVault.v100.all') === '1',
+    selectedCh: 1,
+    roomNum: 1,
+    modal: null, // 'clue' | 'mechA' | 'safe' | 'door' | 'hint'
+    inv: [],
+    selItem: null,
+    toolFound: false, clueUnlocked: false, mechASolved: false, halfATaken: false,
+    primarySolved: false, primaryLootTaken: false, escaped: false,
+    glint: false, hintTier: 1,
+    digits: [], wordIdx: [], runeIn: [], organIn: [], pickedW: new Set(), pickedC: new Set(), matrixR: [],
+    pipeRots: [], gearAng: [], mazePos: 0, mazeRelic: true, lights: []
+  };
+  function v100Save() {
+    try {
+      localStorage.setItem('ChronoVault.v100.done', JSON.stringify([...v100.completed]));
+      localStorage.setItem('ChronoVault.v100.all', v100.unlockAll ? '1' : '0');
+    } catch(e) {}
+  }
+  function v100Room() { return V100_ROOMS[v100.roomNum - 1]; }
+  function v100Unlocked(num) {
+    if (v100.unlockAll || v100.completed.has(num)) return true;
+    let mx = 0; v100.completed.forEach(n => { if (n > mx) mx = n; });
+    return num <= Math.min(100, mx + 1);
+  }
+  function v100InitBuf(p) {
+    if (['cipherLock','algebraLock','sequenceLock'].includes(p.kind)) v100.digits = Array(p.digitsAnswer.length).fill(0);
+    else if (p.kind === 'wordLock') v100.wordIdx = Array(p.wordAnswer.length).fill(0);
+    else if (p.kind === 'runeSequence') v100.runeIn = [];
+    else if (p.kind === 'organNotes') v100.organIn = [];
+    else if (p.kind === 'balanceSum') v100.pickedW = new Set();
+    else if (p.kind === 'deductionPick') v100.pickedC = new Set();
+    else if (p.kind === 'mirrorMatrix') v100.matrixR = Array(p.matrixAnswer.length).fill(0);
+    else if (p.kind === 'pipeConnect') v100.pipeRots = [...p.pipe.initRots];
+    else if (p.kind === 'gearSync') v100.gearAng = [...p.gear.initAngles];
+    else if (p.kind === 'mazeGrid') { v100.mazePos = p.maze.start; v100.mazeRelic = (p.maze.relic === null); }
+    else if (p.kind === 'lightsOut') v100.lights = [...p.lights.initStates];
+  }
+  function v100Load(num) {
+    v100.roomNum = Math.max(1, Math.min(100, num));
+    v100.selectedCh = Math.floor((v100.roomNum - 1) / 10) + 1;
+    const spec = v100Room();
+    v100.modal = null; v100.inv = []; v100.selItem = null;
+    v100.toolFound = (spec.flow !== 'toolClueSafe');
+    v100.clueUnlocked = (spec.flow !== 'toolClueSafe');
+    v100.mechASolved = (spec.flow !== 'dualLockCraft');
+    v100.halfATaken = (spec.flow !== 'dualLockCraft');
+    v100.primarySolved = false; v100.primaryLootTaken = false; v100.escaped = false;
+    v100.hintTier = 1;
+    v100InitBuf(spec.primary);
+    if (spec.secondary) v100InitBuf(spec.secondary);
+  }
+  function v100MarkSolved(isSec) {
+    if (isSec) {
+      if (v100.mechASolved) return;
+      v100.mechASolved = true; sfx.unlock();
+      notify(L('Mechanism A Unlocked! Claim Key Bow (A) above!','机关 A 已破解！点击上方按钮拾取秘钥柄 (A)！'), true);
+    } else {
+      if (v100.primarySolved) return;
+      v100.primarySolved = true; sfx.unlock();
+      notify(L('Vault Lock Disengaged! Claim your key above!','密码锁已开启！点击上方按钮拾取钥匙！'), true);
+    }
+  }
+  function v100PipeSVG(openings, lit, solved) {
+    const col = solved ? '#59d18f' : (lit ? '#ffbf52' : '#9c7738');
+    const hub = lit ? '#fff5d6' : '#e8be6c';
+    return `<svg viewBox="0 0 60 60" style="width:100%;height:100%;display:block;">
+      ${(openings&1)?`<line x1="30" y1="30" x2="30" y2="0" stroke="${col}" stroke-width="11" stroke-linecap="round"/>`:''}
+      ${(openings&2)?`<line x1="30" y1="30" x2="60" y2="30" stroke="${col}" stroke-width="11" stroke-linecap="round"/>`:''}
+      ${(openings&4)?`<line x1="30" y1="30" x2="30" y2="60" stroke="${col}" stroke-width="11" stroke-linecap="round"/>`:''}
+      ${(openings&8)?`<line x1="30" y1="30" x2="0" y2="30" stroke="${col}" stroke-width="11" stroke-linecap="round"/>`:''}
+      <circle cx="30" cy="30" r="7.5" fill="${hub}"/>
+    </svg>`;
+  }
+
+  function renderV100Map() {
+    const ch = V100_CAT.chapters[v100.selectedCh - 1];
+    const rooms = V100_ROOMS.slice((ch.id - 1)*10, ch.id*10);
+    const tier = v100TierFor((ch.id - 1)*10 + 1);
+    return `<div class="v100-map">
+      <div class="v100-head">
+        <button class="btn-wood" data-act="goTitle">← ${L('Title','主页')}</button>
+        <div>
+          <div class="mono" style="font-size:10.5px;letter-spacing:1.5px;color:var(--brass-bright);">${L('100 VAULTS · PRISON BREAK','百门机关密室 · 100 VAULTS')}</div>
+          <strong style="font-size:15px;">${v100.completed.size} / 100 ${L('Vaults Escaped','间密室已逃离')}</strong>
+        </div>
+        <div style="flex:1;"></div>
+        <button class="btn-wood ${v100.unlockAll?'active':''}" data-act="v100:toggleAll">${v100.unlockAll ? L('🔓 All 100 Open','🔓 全100关已开') : L('🔒 Sequential','🔒 顺序解锁')}</button>
+        <button class="btn-wood" data-act="goChapters">🏛️ ${L('Estate Story','庄园剧情')}</button>
+        <button class="pill" data-act="toggleLang">${state.lang==='en'?'EN':'中文'}</button>
+      </div>
+      <div class="v100-ch-strip">
+        ${V100_CAT.chapters.map(c => {
+          let done = 0; for (let r=(c.id-1)*10+1; r<=c.id*10; r++) if (v100.completed.has(r)) done++;
+          const ct = v100TierFor((c.id-1)*10+1);
+          return `<button class="v100-ch-tab ${v100.selectedCh===c.id?'active':''}" data-act="v100:ch:${c.id}">
+            <div class="mono" style="display:flex;justify-content:space-between;font-size:11px;font-weight:800;"><span>${L('Ch.'+c.id,'第'+c.id+'章')}</span><span>${done}/10</span></div>
+            <div style="font-size:10px;opacity:.9;white-space:nowrap;">${t(ct.badge)}</div>
+          </button>`;
+        }).join('')}
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <div><strong style="font-size:17px;">${t(ch.title)}</strong> <span style="font-size:12px;color:var(--muted);margin-left:8px;">${t(ch.sub)}</span></div>
+        <span class="mono" style="font-size:11.5px;font-weight:800;padding:4px 10px;border-radius:999px;background:${tier.color}28;color:${tier.color};border:1px solid ${tier.color}88;">${t(tier.badge)}</span>
+      </div>
+      <div class="v100-grid">
+        ${rooms.map(rm => {
+          const unl = v100Unlocked(rm.number), sol = v100.completed.has(rm.number);
+          const km = V100_KIND_META[rm.primary.kind];
+          return `<button class="v100-card ${sol?'solved':''} ${rm.isBoss?'boss':''} ${unl?'':'locked'}" data-act="v100:play:${rm.number}">
+            <div class="v100-thumb">
+              <img src="${rm.scene.img}" alt="${rm.scene.name[0]}" />
+              <div class="v100-thumb-badges">
+                <span class="v100-badge mono">#${String(rm.number).padStart(2,'0')}</span>
+                ${rm.isBoss ? `<span class="v100-badge boss mono">BOSS</span>` : (rm.flow==='dualLockCraft' ? `<span class="v100-badge dual mono">2×LOCK</span>` : '')}
+                <span style="flex:1;"></span>
+                ${sol ? '✅' : (unl ? '' : '🔒')}
+              </div>
+            </div>
+            <div style="padding:7px 9px;display:flex;flex-direction:column;gap:2px;">
+              <strong style="font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${t(rm.scene.name)}</strong>
+              <span style="font-size:10.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${km.icon} ${t(km.label)}</span>
+            </div>
+          </button>`;
+        }).join('')}
+      </div>
+      ${state.banner ? `<div class="toast-banner ${state.bannerPositive?'positive':''}">${state.banner}</div>` : ''}
+    </div>`;
+  }
+
+  function renderV100PuzzleBody(p, isSec) {
+    const spec = v100Room();
+    const solved = isSec ? v100.mechASolved : v100.primarySolved;
+    const showClue = isSec || spec.flow !== 'toolClueSafe' || v100.clueUnlocked;
+    let html = `<div style="font-size:13px;text-align:center;color:var(--cream);">${t(p.prompt)}</div>`;
+    if (showClue && ['cipherLock','algebraLock','sequenceLock','wordLock','runeSequence','organNotes','lightsOut'].includes(p.kind)) {
+      html += `<div class="v100-clue-strip mono">${t(p.clueBody)}</div>`;
+    } else if (!showClue) {
+      html += `<div style="font-size:12px;color:var(--amber);background:var(--walnut-mid);padding:6px 10px;border-radius:8px;">${L(`Tip: Decode the left Clue Station with ${spec.tool.name[0]} first!`,`提示：先用「${spec.tool.name[1]}」破译左侧档案显现完整线索！`)}</div>`;
+    }
+
+    if (['cipherLock','algebraLock','sequenceLock'].includes(p.kind)) {
+      html += `<div class="roller-row">${v100.digits.map((d,i)=>`<div class="roller-col">
+        <button class="btn-wood" style="width:50px;padding:4px;" data-act="v100:dig:${i}:1">▲</button>
+        <div class="roller-digit mono ${solved?'solved':''}">${d}</div>
+        <button class="btn-wood" style="width:50px;padding:4px;" data-act="v100:dig:${i}:-1">▼</button>
+      </div>`).join('')}</div>`;
+    } else if (p.kind === 'wordLock') {
+      html += `<div class="roller-row" style="gap:8px;">${v100.wordIdx.map((li,i)=>`<div class="roller-col">
+        <button class="btn-wood" style="width:46px;padding:4px;" data-act="v100:wrd:${i}:1">▲</button>
+        <div class="roller-digit mono ${solved?'solved':''}" style="width:50px;height:56px;font-size:26px;">${V100_ALPHABET[li]}</div>
+        <button class="btn-wood" style="width:46px;padding:4px;" data-act="v100:wrd:${i}:-1">▼</button>
+      </div>`).join('')}</div>`;
+    } else if (p.kind === 'pipeConnect') {
+      const sim = v100SimPipe(p.pipe, v100.pipeRots);
+      const n = p.pipe.n, sz = n===3 ? 68 : (n===4 ? 54 : 44);
+      html += `<div style="display:flex;justify-content:space-between;width:${n*(sz+5)}px;font-size:11px;" class="mono">
+        <span style="color:var(--amber);">▶ IN</span>
+        <span style="color:${solved?'var(--emerald)':'var(--muted)'};">${solved?L('FLOW ACTIVE','全线导通'):L('Tap to rotate','点击旋转 90°')}</span>
+        <span style="color:${solved?'var(--emerald)':'var(--muted)'};">OUT ▶</span>
+      </div>
+      <div class="v100-pipe-grid" style="grid-template-columns:repeat(${n},${sz}px);">
+        ${p.pipe.shapes.map((sh,i)=>`<button class="v100-pipe-cell ${sim.lit.has(i)?'lit':''}" style="width:${sz}px;height:${sz}px;" data-act="v100:pipe:${i}:${isSec?1:0}">${v100PipeSVG(v100PipeOpenings(sh, v100.pipeRots[i]), sim.lit.has(i), solved)}</button>`).join('')}
+      </div>`;
+    } else if (p.kind === 'gearSync') {
+      html += `<div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+        ${v100.gearAng.map((a,i)=>`<button class="v100-gear-btn ${a===0?'ok':''}" data-act="v100:gear:${i}:${isSec?1:0}">
+          <div style="font-size:28px;transform:rotate(${a*90}deg);transition:transform .16s;color:${a===0?'var(--emerald)':'var(--amber)'};">⬆️</div>
+          <span class="mono" style="font-size:11px;">${L('Gear '+(i+1),'齿轮 '+(i+1))}</span>
+        </button>`).join('')}
+      </div>
+      <div style="display:flex;gap:10px;align-items:center;font-size:11px;color:var(--muted);" class="mono">
+        <span>${t(p.clueBody)}</span>
+        <button class="btn-wood" style="padding:4px 10px;font-size:11px;" data-act="v100:gearRst:${isSec?1:0}">${L('Reset','重置')}</button>
+      </div>`;
+    } else if (p.kind === 'mazeGrid') {
+      const m = p.maze, n = m.n, sz = n===4 ? 44 : (n===5 ? 38 : 32);
+      html += `<div style="display:flex;gap:18px;align-items:center;">
+        <div class="v100-maze-grid" style="grid-template-columns:repeat(${n},${sz}px);">
+          ${Array.from({length:n*n}, (_,i) => {
+            const isW = m.walls.includes(i), isP = v100.mazePos===i, isG = m.goal===i, isR = m.relic===i && !v100.mazeRelic;
+            const sym = isP ? '🚶' : (isR ? '★' : (isG ? (v100.mazeRelic?'🔑':'🔒') : (isW?'×':'')));
+            return `<div class="v100-maze-cell ${isW?'wall':''} ${isP?'player':''}" style="width:${sz}px;height:${sz}px;font-size:${Math.round(sz*0.48)}px;color:${isR?'var(--amber)':''};">${sym}</div>`;
+          }).join('')}
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:6px;">
+          ${m.relic!==null ? `<span class="mono" style="font-size:11px;color:${v100.mazeRelic?'var(--emerald)':'var(--amber)'};">${v100.mazeRelic?L('★ Ready','★ 已拾取'):L('Find ★ First','先取 ★')}</span>` : ''}
+          <button class="btn-wood" style="width:44px;" data-act="v100:mv:-1:0:${isSec?1:0}">▲</button>
+          <div style="display:flex;gap:6px;">
+            <button class="btn-wood" style="width:44px;" data-act="v100:mv:0:-1:${isSec?1:0}">◀</button>
+            <button class="btn-wood" style="width:44px;" data-act="v100:mvRst:${isSec?1:0}">↺</button>
+            <button class="btn-wood" style="width:44px;" data-act="v100:mv:0:1:${isSec?1:0}">▶</button>
+          </div>
+          <button class="btn-wood" style="width:44px;" data-act="v100:mv:1:0:${isSec?1:0}">▼</button>
+        </div>
+      </div>`;
+    } else if (p.kind === 'lightsOut') {
+      html += `<div style="display:flex;gap:9px;justify-content:center;flex-wrap:wrap;">
+        ${v100.lights.map((on,i)=>`<button class="v100-light-btn ${on?'on':''}" data-act="v100:lt:${i}:${isSec?1:0}">
+          <span style="width:20px;height:20px;border-radius:50%;background:${on?(solved?'var(--emerald)':'var(--amber)'):'#160f0b'};border:1.5px solid var(--brass-bright);box-shadow:${on?'0 0 10px var(--amber)':'none'};"></span>
+          <strong style="font-size:15px;">${p.lights.labels[i]}</strong>
+          <span class="mono" style="font-size:10px;color:${on?'var(--emerald)':'var(--muted)'};">${on?'ON':'OFF'}</span>
+        </button>`).join('')}
+      </div>
+      <button class="btn-wood" style="padding:5px 12px;font-size:12px;" data-act="v100:ltRst:${isSec?1:0}">${L('Reset Breakers','重置继电器')}</button>`;
+    } else if (p.kind === 'runeSequence') {
+      html += `<div style="display:flex;gap:7px;">${p.runeAnswer.map((_,s)=>`<div style="width:36px;height:36px;border-radius:8px;background:var(--walnut-mid);border:1.4px solid ${s<v100.runeIn.length?'var(--emerald)':'var(--brass-dark)'};display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--emerald);">${s<v100.runeIn.length?p.runeSymbols[v100.runeIn[s]]:'·'}</div>`).join('')}</div>
+      <div style="display:flex;gap:9px;flex-wrap:wrap;justify-content:center;">${p.runeSymbols.map((sym,i)=>`<button class="btn-wood" style="width:54px;height:54px;font-size:24px;color:var(--brass-bright);" data-act="v100:rune:${i}">${sym}</button>`).join('')}</div>`;
+    } else if (p.kind === 'balanceSum') {
+      let sum = 0; v100.pickedW.forEach(i => sum += p.weights[i]);
+      html += `<div style="display:flex;gap:16px;align-items:center;background:var(--walnut-mid);padding:8px 16px;border-radius:11px;border:1.4px solid ${solved?'var(--emerald)':'var(--brass-mid)'};" class="mono">
+        <div><div style="font-size:10px;color:var(--muted);">${L('PAN','当前')}</div><strong style="font-size:22px;color:${solved?'var(--emerald)':'var(--brass-bright)'};">${sum}${p.weightUnit}</strong></div>
+        <div style="font-size:22px;color:var(--brass-dark);">/</div>
+        <div><div style="font-size:10px;color:var(--muted);">${L('TARGET','目标')}</div><strong style="font-size:22px;color:var(--amber);">${p.weightTarget}${p.weightUnit}</strong></div>
+        ${p.weightReq ? `<div><div style="font-size:10px;color:var(--muted);">${L('COUNT','数量')}</div><strong style="font-size:18px;color:${v100.pickedW.size===p.weightReq?'var(--emerald)':'var(--cream)'};">${v100.pickedW.size}/${p.weightReq}</strong></div>` : ''}
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">${p.weights.map((w,i)=>`<button class="btn-wood ${v100.pickedW.has(i)?'active':''}" style="min-width:68px;padding:10px 8px;font-weight:800;" data-act="v100:wt:${i}">⚖️ ${w}${p.weightUnit}</button>`).join('')}</div>`;
+    } else if (p.kind === 'organNotes') {
+      const roman = ['I','II','III','IV','V'], hs = [104,92,80,68,56];
+      html += `<div style="display:flex;gap:6px;">${p.organAnswer.map((_,s)=>`<span style="width:13px;height:13px;border-radius:50%;background:${s<v100.organIn.length?'var(--emerald)':'var(--walnut-light)'};border:1px solid var(--brass-mid);"></span>`).join('')}</div>
+      <div style="display:flex;gap:10px;align-items:flex-end;">${roman.map((r,i)=>`<button class="v100-organ-pipe" style="height:${hs[i]}px;" data-act="v100:org:${i}">${r}</button>`).join('')}</div>`;
+    } else if (p.kind === 'deductionPick') {
+      html += `<div style="display:grid;grid-template-columns:repeat(3,minmax(120px,1fr));gap:9px;width:100%;">
+        ${p.pickOptions.map((opt,i)=>`<button class="btn-wood ${v100.pickedC.has(i)?'active':''}" style="padding:11px 8px;font-weight:800;" data-act="v100:pick:${i}">${v100.pickedC.has(i)?'✓ ':'○ '}${t(opt)}</button>`).join('')}
+      </div>`;
+    } else if (p.kind === 'mirrorMatrix') {
+      html += `<span class="pill mono">${t(p.matrixTag)}</span>
+      <div style="display:flex;flex-direction:column;gap:6px;">
+        ${p.matrixLeftRows.map((row,r)=>`<div style="display:flex;align-items:center;gap:12px;">
+          <div style="display:flex;gap:4px;">${row.map(c=>`<div style="width:36px;height:36px;border-radius:7px;background:var(--walnut-mid);display:flex;align-items:center;justify-content:center;font-size:17px;color:${c==='·'?'var(--brass-dark)':'var(--brass-bright)'};">${c}</div>`).join('')}</div>
+          <span style="color:var(--muted);">→</span>
+          <button class="btn-wood" style="width:62px;height:36px;font-size:20px;color:${solved?'var(--emerald)':'var(--amber)'};" data-act="v100:mat:${r}">${V100_MATRIX_SYMS[v100.matrixR[r]]}</button>
+        </div>`).join('')}
+      </div>`;
+    }
+    return html;
+  }
+
+  function renderV100Modal() {
+    if (!v100.modal) return '';
+    const spec = v100Room();
+    let title = '', body = '', collectBar = '';
+
+    if (v100.modal === 'clue') {
+      title = t(spec.scene.clueSpot);
+      if (!v100.clueUnlocked) {
+        body = `<div style="font-size:40px;">📜</div>
+          <p style="margin:0;text-align:center;">${L(`This sealed dossier requires ${spec.tool.name[0]} to inspect.`,`这份密封档案需要使用「${spec.tool.name[1]}」破译。`)}</p>
+          <button class="btn-brass" data-act="v100:useTool">${v100.inv.includes('tool') ? L(`Use ${spec.tool.name[0]}`,`使用「${spec.tool.name[1]}」破译`) : L(`Find ${spec.tool.name[0]} First`,`先在房间内寻找道具`)}</button>`;
+      } else {
+        body = `<div class="parchment-card" style="padding:16px;"><div class="mono" style="font-size:11px;opacity:.75;margin-bottom:6px;">${L('DECODED FIELD DOSSIER','已破译的密室档案')}</div><div style="white-space:pre-line;font-weight:700;font-size:14.5px;">${t(spec.primary.clueBody)}</div></div>
+          <button class="btn-brass" data-act="v100:openSafe">${L('Open Vault Mechanism →','前往破解中央机关 →')}</button>`;
+      }
+    } else if (v100.modal === 'mechA' && spec.secondary) {
+      title = `${L('Mechanism A','机关 A')} · ${t(spec.secondary.title)}`;
+      if (v100.mechASolved && !v100.halfATaken) {
+        collectBar = `<div class="v100-collect-bar"><strong style="color:var(--emerald);">🔑 ${L('Mechanism A Unlocked!','机关 A 已破解！')}</strong><button class="btn-brass" style="background:var(--emerald);border-color:#d8ffea;" data-act="v100:takeA">${L('Collect Key Bow (A)','立即拾取秘钥柄 (A)')}</button></div>`;
+      }
+      body = renderV100PuzzleBody(spec.secondary, true);
+    } else if (v100.modal === 'safe') {
+      title = t(spec.primary.title);
+      if (v100.primarySolved && !v100.primaryLootTaken) {
+        const btnLbl = spec.flow === 'dualLockCraft' ? L('Collect Key Blade (B)','立即拾取秘钥齿 (B)') : L(`Collect ${spec.keyName[0]}`,`立即拾取「${spec.keyName[1]}」`);
+        collectBar = `<div class="v100-collect-bar"><strong style="color:var(--emerald);">🔑 ${L('Vault Lock Disengaged!','密码机关已开启！')}</strong><button class="btn-brass" style="background:var(--emerald);border-color:#d8ffea;" data-act="v100:takeB">${btnLbl}</button></div>`;
+      }
+      body = renderV100PuzzleBody(spec.primary, false);
+    } else if (v100.modal === 'door') {
+      title = t(spec.scene.doorSpot);
+      const hasK = v100.inv.includes('masterKey');
+      const canForge = v100.inv.includes('keyHalfA') && v100.inv.includes('keyHalfB');
+      body = `<div style="font-size:44px;">${hasK?'🔓':'🚪'}</div>
+        <p style="margin:0;text-align:center;">${hasK ? L(`${spec.keyName[0]} fits the heavy brass lock!`,`「${spec.keyName[1]}」完美契合厚重黄铜锁孔！`) : L(`Heavy deadbolts bar the way. Obtain ${spec.keyName[0]} first.`,`大门紧锁，请先破解室内机关获取「${spec.keyName[1]}」。`)}</p>
+        ${canForge ? `<button class="btn-brass" style="background:var(--emerald);" data-act="v100:forge">⚒️ ${L('Forge Master Key (A + B)','合成总钥匙 (A + B)')}</button>`
+                    : `<button class="btn-brass" data-act="v100:escape">${hasK ? L('Turn Key & Escape Vault','转动钥匙 · 逃离密室') : L('Test Locked Door','尝试推门')}</button>`}`;
+    } else if (v100.modal === 'hint') {
+      title = L('Detective Field Hints','侦探阶梯提示');
+      const focSec = spec.flow === 'dualLockCraft' && !v100.mechASolved;
+      const p = focSec ? spec.secondary : spec.primary;
+      const t1 = v100.inv.includes('masterKey') ? L('Tap the right Vault Door to escape!','点击右侧密室大门逃离！')
+               : (v100.inv.includes('keyHalfA') && v100.inv.includes('keyHalfB')) ? L('Click Forge Master Key (A + B) in the bottom bar!','点击底部绿色按钮合成总钥匙 (A + B)！')
+               : (spec.flow==='toolClueSafe' && !v100.toolFound) ? L(`Pick up the glowing ${spec.tool.name[0]} in the scene first.`,`先在画面中拾取发光的「${spec.tool.name[1]}」。`)
+               : (spec.flow==='toolClueSafe' && !v100.clueUnlocked) ? L('Inspect the left clue station with your tool.','点击左侧线索台使用道具破译。')
+               : focSec ? L('Crack Mechanism A (left) first for Key Bow (A).','先破解左侧机关 A 取得秘钥柄 (A)。')
+               : L('Solve the central vault mechanism to claim the key.','破解中央密码机关夺取钥匙。');
+      body = `<div style="width:100%;display:flex;flex-direction:column;gap:10px;">
+        <div style="padding:11px;border-radius:10px;background:var(--walnut-mid);border:1px solid var(--brass-mid);"><div class="mono" style="font-size:10.5px;color:var(--brass-bright);">${L('TIER 1 · NEXT STEP','一层 · 当前方向')}</div><div style="font-size:13.5px;margin-top:4px;">${t1}</div></div>
+        ${v100.hintTier>=2 ? `<div style="padding:11px;border-radius:10px;background:var(--walnut-mid);border:1px solid var(--brass-mid);"><div class="mono" style="font-size:10.5px;color:var(--brass-bright);">${L('TIER 2 · DEDUCTION','二层 · 推理思路')}</div><div style="font-size:13.5px;margin-top:4px;">${t(p.hintNudge)}</div></div>` : ''}
+        ${v100.hintTier>=3 ? `<div style="padding:11px;border-radius:10px;background:var(--walnut-mid);border:1px solid var(--emerald);"><div class="mono" style="font-size:10.5px;color:var(--emerald);">${L('TIER 3 · SOLUTION','三层 · 完整答案')}</div><div style="font-size:13.5px;margin-top:4px;">${t(p.hintSolution)}</div></div>` : ''}
+        ${v100.hintTier<3 ? `<button class="btn-brass" data-act="v100:nextHint">${v100.hintTier===1?L('Reveal Tier 2 Clue','展开二层提示'):L('Reveal Tier 3 Answer','查看三层解答')}</button>` : ''}
+      </div>`;
+    }
+
+    return `<div class="modal-backdrop" data-act="v100:closeModal">
+      <div class="modal-card" style="max-width:630px;max-height:92vh;">
+        <div class="modal-head" style="padding:10px 16px;">
+          <strong style="font-size:15.5px;color:var(--brass-bright);">${title}</strong>
+          <button class="btn-wood" style="padding:4px 10px;" data-act="v100:closeModal">✕</button>
+        </div>
+        ${collectBar}
+        <div class="modal-body" style="padding:14px 18px;gap:11px;">${body}</div>
+      </div>
+    </div>`;
+  }
+
+  function renderV100Play() {
+    const spec = v100Room();
+    const canForge = v100.inv.includes('keyHalfA') && v100.inv.includes('keyHalfB');
+    const hasMaster = v100.inv.includes('masterKey');
+    const kmP = V100_KIND_META[spec.primary.kind];
+    const kmS = spec.secondary ? V100_KIND_META[spec.secondary.kind] : null;
+    const [cx1,cy1,w1,h1] = spec.scene.clueRect;
+    const [cx2,cy2,w2,h2] = spec.scene.safeRect;
+    const [cx3,cy3,w3,h3] = spec.scene.doorRect;
+    const [tx,ty] = spec.scene.toolPos;
+
+    const vic = v100.escaped ? `<div class="modal-backdrop"><div class="modal-card" style="max-width:450px;text-align:center;"><div class="modal-body" style="padding:26px;">
+      <div style="font-size:48px;">${spec.isBoss?'👑':'🔑✨'}</div>
+      <strong style="font-size:22px;color:var(--emerald);">${spec.isBoss?L('BOSS VAULT BREACHED!','首领金库突破成功！'):L(`VAULT #${spec.number} ESCAPED!`,`成功逃离第 ${spec.number} 室！`)}</strong>
+      <div style="color:var(--muted);font-size:13.5px;">${t(spec.scene.name)} · ${v100.completed.size} / 100</div>
+      <div style="display:flex;gap:10px;margin-top:8px;">
+        ${spec.number<100 ? `<button class="btn-brass" data-act="v100:play:${spec.number+1}">${L(`Next Vault #${spec.number+1} →`,`进入第 ${spec.number+1} 室 →`)}</button>` : ''}
+        <button class="btn-wood" data-act="v100:openMap">${L('100 Vaults Map','返回百门地图')}</button>
+      </div>
+    </div></div></div>` : '';
+
+    return `<div class="v100-play">
+      <div class="top-hud" style="padding:6px 12px;">
+        <button class="btn-wood" style="padding:5px 10px;font-size:12px;" data-act="v100:openMap">⊞ ${L('100 Vaults','百门列表')}</button>
+        <strong style="font-size:14px;">${t(spec.title)}</strong>
+        <span class="mono" style="font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:999px;background:${spec.tier.color}28;color:${spec.tier.color};">${t(spec.tier.badge)}</span>
+        <div style="flex:1;"></div>
+        <button class="btn-wood ${v100.glint?'active':''}" style="padding:5px 9px;font-size:12px;" data-act="v100:glint">✨</button>
+        <button class="btn-wood" style="padding:5px 10px;font-size:12px;color:var(--amber);" data-act="v100:openHint">💡 ${L('Hint','提示')}</button>
+        <button class="btn-wood" style="padding:5px 9px;font-size:12px;" data-act="v100:reset">↺</button>
+        <button class="pill" data-act="toggleLang">${state.lang==='en'?'EN':'中文'}</button>
+      </div>
+      <div class="v100-stage-wrap">
+        <div class="v100-stage">
+          <img class="v100-bg" src="${spec.scene.img}" alt="${spec.scene.name[0]}" />
+          ${(spec.flow==='toolClueSafe' && !v100.toolFound) ? `<button class="v100-tool-btn" style="left:${tx*100}%;top:${ty*100}%;" data-act="v100:pickTool">${spec.tool.icon} ${t(spec.tool.name)}</button>` : ''}
+          ${spec.flow!=='directMechanism' ? `<button class="v100-spot ${(spec.flow==='dualLockCraft'?v100.halfATaken:v100.clueUnlocked)?'done':''} ${v100.glint?'alert':''}" style="left:${cx1*100}%;top:${cy1*100}%;width:${w1*100}%;height:${h1*100}%;" data-act="v100:openLeft">
+            <span class="v100-spot-lbl">${spec.flow==='dualLockCraft' ? `${v100.halfATaken?'✓ ':kmS.icon+' '}${L('Mech A · '+kmS.label[0],'机关 A · '+kmS.label[1])}` : `${v100.clueUnlocked?'✓ ':'📜 '}${t(spec.scene.clueSpot)}`}</span>
+          </button>` : ''}
+          <button class="v100-spot ${v100.primaryLootTaken?'done':''} ${v100.glint?'alert':''}" style="left:${cx2*100}%;top:${cy2*100}%;width:${w2*100}%;height:${h2*100}%;" data-act="v100:openSafe">
+            <span class="v100-spot-lbl">${v100.primaryLootTaken?'✓ ':kmP.icon+' '}${spec.flow==='dualLockCraft' ? L('Mech B · '+kmP.label[0],'机关 B · '+kmP.label[1]) : `${t(spec.scene.safeSpot)} · ${t(kmP.label)}`}</span>
+          </button>
+          <button class="v100-spot ${hasMaster?'done alert':(v100.glint?'alert':'')}" style="left:${cx3*100}%;top:${cy3*100}%;width:${w3*100}%;height:${h3*100}%;" data-act="v100:openDoor">
+            <span class="v100-spot-lbl">${hasMaster ? L('🔓 Unlock & Escape!','🔓 用钥匙逃离！') : '🔒 '+t(spec.scene.doorSpot)}</span>
+          </button>
+        </div>
+        ${state.banner ? `<div class="toast-banner ${state.bannerPositive?'positive':''}">${state.banner}</div>` : ''}
+      </div>
+      <div class="v100-satchel">
+        <span class="mono" style="font-size:11px;font-weight:800;color:var(--muted);">💼 ${L('SATCHEL','随身背包')}</span>
+        ${v100.inv.length === 0 ? `<span style="font-size:12px;color:var(--muted);">${L('Tap glowing mechanisms in the room.','点击画面中的机关与线索开始探索。')}</span>`
+          : v100.inv.map(it => {
+              const lbl = it==='tool' ? `${spec.tool.icon} ${t(spec.tool.name)}` : (it==='keyHalfA' ? `🔑 ${L('Key Bow (A)','秘钥柄 (A)')}` : (it==='keyHalfB' ? `🔧 ${L('Key Blade (B)','秘钥齿 (B)')}` : `🗝️ ${t(spec.keyName)}`));
+              return `<button class="v100-inv-chip ${v100.selItem===it?'sel':''}" data-act="v100:sel:${it}">${lbl}</button>`;
+            }).join('')}
+        <div style="flex:1;"></div>
+        ${canForge ? `<button class="btn-brass" style="background:var(--emerald);border-color:#d8ffea;padding:6px 14px;" data-act="v100:forge">⚒️ ${L('Forge Master Key (A + B)','合成总钥匙 (A + B)')}</button>` : ''}
+        ${hasMaster ? `<button class="btn-brass" style="padding:6px 14px;" data-act="v100:escape">🔑 ${L('Unlock Exit Door','开启密室逃脱')}</button>` : ''}
+      </div>
+      ${renderV100Modal()}
+      ${vic}
+    </div>`;
+  }
+
+  function handleV100Action(cmd, el, e) {
+    const p = cmd.split(':'); // ['v100', sub, ...]
+    const sub = p[1], spec = v100Room();
+    if (sub === 'openMap') { state.route = 'vaultsMap'; v100.modal = null; v100.escaped = false; sfx.click(); return render(); }
+    if (sub === 'ch') { v100.selectedCh = Number(p[2]); sfx.click(); return render(); }
+    if (sub === 'toggleAll') { v100.unlockAll = !v100.unlockAll; v100Save(); sfx.click(); notify(v100.unlockAll?L('All 100 Vaults unlocked!','全 100 室已开启自由探索！'):L('Sequential mode restored.','已恢复顺序解锁模式。'), true); return render(); }
+    if (sub === 'play') {
+      const num = Number(p[2]);
+      if (!v100Unlocked(num)) { sfx.error(); notify(L(`Escape Vault #${num-1} first, or toggle 'All 100 Open' above!`,`请先通关第 ${num-1} 室，或点击上方一键全开！`)); return render(); }
+      v100Load(num); state.route = 'vaultsPlaying'; sfx.click(); notify(t(v100Room().title)); return render();
+    }
+    if (sub === 'reset') { v100Load(v100.roomNum); sfx.gear(); notify(L('Vault reset.','本室机关已重置。')); return render(); }
+    if (sub === 'glint') { v100.glint = true; sfx.click(); render(); setTimeout(()=>{v100.glint=false; render();}, 2200); return; }
+    if (sub === 'closeModal') { if (el.classList.contains('modal-backdrop') && e.target !== el) return; v100.modal = null; sfx.click(); return render(); }
+    if (sub === 'openLeft') { v100.modal = (spec.flow==='dualLockCraft') ? 'mechA' : 'clue'; sfx.click(); return render(); }
+    if (sub === 'openSafe') { v100.modal = 'safe'; sfx.click(); return render(); }
+    if (sub === 'openDoor') { v100.modal = 'door'; sfx.click(); return render(); }
+    if (sub === 'openHint') { v100.hintTier = 1; v100.modal = 'hint'; sfx.click(); return render(); }
+    if (sub === 'nextHint') { v100.hintTier = Math.min(3, v100.hintTier + 1); sfx.click(); return render(); }
+    if (sub === 'sel') { v100.selItem = (v100.selItem===p[2]) ? null : p[2]; sfx.click(); return render(); }
+    if (sub === 'pickTool') {
+      if (!v100.toolFound) { v100.toolFound = true; v100.inv.push('tool'); v100.selItem = 'tool'; sfx.pickup(); notify(L(`Acquired ${spec.tool.name[0]}!`,`获得「${spec.tool.name[1]}」！`), true); }
+      return render();
+    }
+    if (sub === 'useTool') {
+      if (v100.inv.includes('tool')) { v100.inv = v100.inv.filter(x=>x!=='tool'); if (v100.selItem==='tool') v100.selItem=null; v100.clueUnlocked = true; sfx.unlock(); notify(L('Sealed dossier decoded!','加密档案已破译显现！'), true); }
+      else { sfx.error(); notify(L(`Find ${spec.tool.name[0]} in the room first!`,`请先在房间中找到「${spec.tool.name[1]}」！`)); }
+      return render();
+    }
+    if (sub === 'takeA') {
+      if (v100.mechASolved && !v100.halfATaken) { v100.halfATaken = true; v100.inv.push('keyHalfA'); v100.selItem='keyHalfA'; v100.modal = null; sfx.pickup(); notify(L('Collected Relic Key Bow (A)!','获得「秘钥柄部 (A)」！'), true); }
+      return render();
+    }
+    if (sub === 'takeB') {
+      if (v100.primarySolved && !v100.primaryLootTaken) {
+        v100.primaryLootTaken = true; v100.modal = null; sfx.pickup();
+        if (spec.flow==='dualLockCraft') { v100.inv.push('keyHalfB'); v100.selItem='keyHalfB'; notify(L('Collected Key Blade (B)! Combine A + B!','获得「秘钥齿部 (B)」！请合成总钥匙！'), true); }
+        else { v100.inv.push('masterKey'); v100.selItem='masterKey'; notify(L(`Acquired ${spec.keyName[0]}!`,`获得「${spec.keyName[1]}」！`), true); }
+      }
+      return render();
+    }
+    if (sub === 'forge') {
+      if (v100.inv.includes('keyHalfA') && v100.inv.includes('keyHalfB')) {
+        v100.inv = v100.inv.filter(x=>x!=='keyHalfA' && x!=='keyHalfB');
+        v100.inv.push('masterKey'); v100.selItem='masterKey'; sfx.craft();
+        notify(L(`Forged ${spec.keyName[0]}! Unlock the Vault Door!`,`成功锻造「${spec.keyName[1]}」！快去开启密室大门！`), true);
+      }
+      return render();
+    }
+    if (sub === 'escape') {
+      if (v100.inv.includes('masterKey')) {
+        v100.inv = v100.inv.filter(x=>x!=='masterKey'); v100.selItem = null; v100.modal = null;
+        v100.escaped = true; v100.completed.add(spec.number); v100Save(); sfx.escape();
+      } else { sfx.error(); notify(L('Obtain the Master Key first!','请先获取开门总钥匙！')); }
+      return render();
+    }
+    // Mechanics
+    if (sub === 'dig') {
+      if (v100.primarySolved) return;
+      const i = Number(p[2]), d = Number(p[3]);
+      v100.digits[i] = (v100.digits[i] + d + 10) % 10; sfx.tick();
+      if (v100.digits.join(',') === spec.primary.digitsAnswer.join(',')) v100MarkSolved(false);
+      return render();
+    }
+    if (sub === 'wrd') {
+      if (v100.primarySolved) return;
+      const i = Number(p[2]), d = Number(p[3]);
+      v100.wordIdx[i] = (v100.wordIdx[i] + d + 26) % 26; sfx.tick();
+      if (v100.wordIdx.map(x=>V100_ALPHABET[x]).join('') === spec.primary.wordAnswer) v100MarkSolved(false);
+      return render();
+    }
+    if (sub === 'pipe') {
+      const i = Number(p[2]), isSec = p[3]==='1';
+      if (isSec ? v100.mechASolved : v100.primarySolved) return;
+      const pz = isSec ? spec.secondary : spec.primary;
+      v100.pipeRots[i] = (v100.pipeRots[i] + 1) % 4; sfx.gear();
+      if (v100SimPipe(pz.pipe, v100.pipeRots).solved) v100MarkSolved(isSec);
+      return render();
+    }
+    if (sub === 'gear') {
+      const i = Number(p[2]), isSec = p[3]==='1';
+      if (isSec ? v100.mechASolved : v100.primarySolved) return;
+      const pz = isSec ? spec.secondary : spec.primary;
+      for (const t of pz.gear.couplings[i]) v100.gearAng[t] = (v100.gearAng[t] + 1) % 4;
+      sfx.gear();
+      if (v100.gearAng.every(x=>x===0)) v100MarkSolved(isSec);
+      return render();
+    }
+    if (sub === 'gearRst') { const isSec = p[2]==='1'; v100.gearAng = [...(isSec?spec.secondary:spec.primary).gear.initAngles]; sfx.click(); return render(); }
+    if (sub === 'mv') {
+      const dr = Number(p[2]), dc = Number(p[3]), isSec = p[4]==='1';
+      if (isSec ? v100.mechASolved : v100.primarySolved) return;
+      const m = (isSec ? spec.secondary : spec.primary).maze;
+      const r = Math.floor(v100.mazePos / m.n), c = v100.mazePos % m.n;
+      const nr = r + dr, nc = c + dc;
+      if (nr<0 || nr>=m.n || nc<0 || nc>=m.n) { sfx.error(); return; }
+      const nx = nr*m.n + nc;
+      if (m.walls.includes(nx)) { sfx.error(); return; }
+      v100.mazePos = nx; sfx.tick();
+      if (m.relic !== null && nx === m.relic && !v100.mazeRelic) { v100.mazeRelic = true; sfx.pickup(); notify(L('★ Key Relic collected! Reach exit!','★ 秘钥芯片已拾取！前往出口！'), true); }
+      if (nx === m.goal) {
+        if (v100.mazeRelic) v100MarkSolved(isSec);
+        else { sfx.error(); notify(L('Collect golden ★ Relic first!','请先拾取金色 ★ 秘钥芯片！')); }
+      }
+      return render();
+    }
+    if (sub === 'mvRst') { const m = (p[2]==='1'?spec.secondary:spec.primary).maze; v100.mazePos = m.start; v100.mazeRelic = (m.relic===null); sfx.click(); return render(); }
+    if (sub === 'lt') {
+      const i = Number(p[2]), isSec = p[3]==='1';
+      if (isSec ? v100.mechASolved : v100.primarySolved) return;
+      const lt = (isSec ? spec.secondary : spec.primary).lights;
+      if (lt.coupled) for (const t of lt.couplings[i]) v100.lights[t] = !v100.lights[t];
+      else v100.lights[i] = !v100.lights[i];
+      sfx.click();
+      const won = lt.coupled ? v100.lights.every(Boolean) : v100.lights.every((v,k)=>v===lt.targetStates[k]);
+      if (won) v100MarkSolved(isSec);
+      return render();
+    }
+    if (sub === 'ltRst') { v100.lights = [...(p[2]==='1'?spec.secondary:spec.primary).lights.initStates]; sfx.click(); return render(); }
+    if (sub === 'rune') {
+      if (v100.primarySolved) return;
+      const i = Number(p[2]), tgt = spec.primary.runeAnswer;
+      if (i === tgt[v100.runeIn.length]) { v100.runeIn.push(i); sfx.click(); if (v100.runeIn.length===tgt.length) v100MarkSolved(false); }
+      else { v100.runeIn = []; sfx.error(); notify(L('Wrong rune sequence — reset.','符文顺序有误，已重置。')); }
+      return render();
+    }
+    if (sub === 'wt') {
+      if (v100.primarySolved) return;
+      const i = Number(p[2]);
+      if (v100.pickedW.has(i)) v100.pickedW.delete(i); else v100.pickedW.add(i);
+      sfx.click();
+      let sum = 0; v100.pickedW.forEach(k => sum += spec.primary.weights[k]);
+      const cntOk = !spec.primary.weightReq || v100.pickedW.size === spec.primary.weightReq;
+      if (sum === spec.primary.weightTarget && cntOk) v100MarkSolved(false);
+      return render();
+    }
+    if (sub === 'org') {
+      const i = Number(p[2]); sfx.pipe(i);
+      if (v100.primarySolved) return;
+      const tgt = spec.primary.organAnswer;
+      if (i === tgt[v100.organIn.length]) { v100.organIn.push(i); if (v100.organIn.length===tgt.length) v100MarkSolved(false); }
+      else { v100.organIn = []; sfx.error(); notify(L('Discordant note — reset.','音律不谐，已重置。')); }
+      return render();
+    }
+    if (sub === 'pick') {
+      if (v100.primarySolved) return;
+      const i = Number(p[2]);
+      if (v100.pickedC.has(i)) v100.pickedC.delete(i); else v100.pickedC.add(i);
+      sfx.click();
+      const tgt = spec.primary.pickAnswer;
+      if (v100.pickedC.size === tgt.length && tgt.every(k => v100.pickedC.has(k))) v100MarkSolved(false);
+      return render();
+    }
+    if (sub === 'mat') {
+      if (v100.primarySolved) return;
+      const r = Number(p[2]);
+      v100.matrixR[r] = (v100.matrixR[r] + 1) % 4; sfx.tick();
+      if (v100.matrixR.join(',') === spec.primary.matrixAnswer.join(',')) v100MarkSolved(false);
+      return render();
+    }
+  }
+
   // === MAIN RENDER ===
   function render() {
     const app = document.getElementById('app');
@@ -1398,18 +2110,19 @@
           <div style="max-width:470px;display:flex;flex-direction:column;gap:14px;">
             <span class="mono" style="font-size:11px;letter-spacing:2.5px;color:var(--brass-bright);">${L('VICTORIAN ESCAPE MYSTERY','维多利亚机械密室逃脱')}</span>
             <h1 style="margin:0;font-size:44px;color:var(--brass-bright);line-height:1.1;">${L('ChronoVault','时计秘室 · ChronoVault')}</h1>
-            <div style="font-size:19px;font-style:italic;color:var(--muted);">${L('The Horologist\'s Study','钟表师书房 · 温室 · 天球穹顶')}</div>
-            <p style="margin:0;line-height:1.6;color:rgba(245,235,214,.85);font-size:15px;">${L('Explore 4 panoramic walls per sanctuary, manipulate tactile brass contraptions, craft split relics, and sketch clues in your Field Notebook.','在三座机关密室中环视四面墙体，操作精密黄铜装置，合成失落遗物，并在手写草稿本中记录推理线索。')}</p>
+            <div style="font-size:19px;font-style:italic;color:var(--muted);">${L('3 Estate Chapters + 100 Vaults Mode','3 大庄园剧情章 + 100 门机关逃脱')}</div>
+            <p style="margin:0;line-height:1.6;color:rgba(245,235,214,.85);font-size:15px;">${L('Explore 4 panoramic walls across the Vance Estate, or conquer 100 escalating Prison-Break Vaults across 30 distinct dark-mystery rooms and 13 tactile adult mechanics.','既可环视四面墙体探索范斯庄园三部曲，也可挑战全新「百门机关密室」：30 套独立暗黑场景、13 种硬核成人机关、五大递进难度！')}</p>
             <div style="display:flex;gap:12px;margin-top:6px;flex-wrap:wrap;">
-              <button class="btn-brass" data-act="goChapters">🚪 ${L('Enter the Estate','踏入钟表庄园')}</button>
+              <button class="btn-brass" data-act="v100:openMap">🚪 ${L('100 Vaults Mode','百门机关密室')}</button>
+              <button class="btn-wood" data-act="goChapters">🏛️ ${L('Estate Chapters','庄园剧情篇')}</button>
               <button class="btn-wood" data-act="playCh:study">${L('Quick Play · Ch. I','直入第一章')}</button>
             </div>
           </div>
         </div>
         <div style="display:flex;justify-content:center;gap:24px;flex-wrap:wrap;font-size:12px;color:var(--muted);">
-          <span>🏛️ ${L('3 Escape Chapters · 18 Puzzles','3 大密室 · 18 重精密机关')}</span>
-          <span>✏️ ${L('Drawable Parchment Notebook','支持 Apple Pencil / 手绘草稿本')}</span>
-          <span>🔊 ${L('Procedural Victorian Audio','原生合成钟表与黄铜音效')}</span>
+          <span>🚪 ${L('100 Vaults · 30 Distinct Venues','100 门机关 · 30 套独立场景')}</span>
+          <span>🏛️ ${L('3 Estate Chapters · 18 Puzzles','3 大剧情密室 · 18 重机关')}</span>
+          <span>✏️ ${L('Drawable Parchment Notebook','手写线索草稿本')}</span>
         </div>
       </div>`;
       return;
@@ -1423,7 +2136,10 @@
             <div class="mono" style="font-size:11px;letter-spacing:2px;color:var(--brass-bright);">${L('VANCE ESTATE ARCHIVE','范斯庄园密室档案')}</div>
             <strong style="font-size:21px;">${L('Choose a Sealed Sanctuary','选择要探索的密室章节')}</strong>
           </div>
-          <button class="pill" data-act="toggleLang">${state.lang==='en'?'EN':'中文'}</button>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <button class="btn-brass" style="padding:7px 12px;font-size:12.5px;" data-act="v100:openMap">🚪 ${L('100 Vaults','百门模式')}</button>
+            <button class="pill" data-act="toggleLang">${state.lang==='en'?'EN':'中文'}</button>
+          </div>
         </div>
         <div class="chapter-grid">
           ${Object.values(CHAPTERS).map(ch => {
@@ -1452,6 +2168,9 @@
       </div>`;
       return;
     }
+
+    if (state.route === 'vaultsMap') { app.innerHTML = renderV100Map(); return; }
+    if (state.route === 'vaultsPlaying') { app.innerHTML = renderV100Play(); return; }
 
     // Playing Screen
     const s = cur();
@@ -1634,6 +2353,7 @@
     const el = e.target.closest('[data-act],[data-action]');
     if (!el) return;
     const cmd = el.dataset.act || el.dataset.action;
+    if (cmd.startsWith('v100:')) return handleV100Action(cmd, el, e);
     const s = cur();
 
     if (cmd === 'toggleLang') { state.lang = state.lang === 'en' ? 'zh' : 'en'; sfx.click(); return render(); }

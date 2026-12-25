@@ -20,6 +20,9 @@
 		B1000000000000000000000C /* TitleAndChaptersView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000000000000000000000C /* TitleAndChaptersView.swift */; };
 		B1000000000000000000000D /* GameScreenView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000000000000000000000D /* GameScreenView.swift */; };
 		B1000000000000000000000E /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000000000000000000000E /* ContentView.swift */; };
+		B1000000000000000000000F /* HundredVaultsData.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000000000000000000000F /* HundredVaultsData.swift */; };
+		B10000000000000000000010 /* HundredVaultsStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000010 /* HundredVaultsStore.swift */; };
+		B10000000000000000000011 /* HundredVaultsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000011 /* HundredVaultsView.swift */; };
 		B1000000000000000000001A /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A1000000000000000000001A /* Assets.xcassets */; };
 		B1000000000000000000001C /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = A1000000000000000000001C /* PrivacyInfo.xcprivacy */; };
 /* End PBXBuildFile section */
@@ -39,6 +42,9 @@
 		A1000000000000000000000C /* TitleAndChaptersView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TitleAndChaptersView.swift; sourceTree = "<group>"; };
 		A1000000000000000000000D /* GameScreenView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameScreenView.swift; sourceTree = "<group>"; };
 		A1000000000000000000000E /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		A1000000000000000000000F /* HundredVaultsData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HundredVaultsData.swift; sourceTree = "<group>"; };
+		A10000000000000000000010 /* HundredVaultsStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HundredVaultsStore.swift; sourceTree = "<group>"; };
+		A10000000000000000000011 /* HundredVaultsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HundredVaultsView.swift; sourceTree = "<group>"; };
 		A1000000000000000000001A /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		A1000000000000000000001B /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		A1000000000000000000001C /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
@@ -91,6 +97,7 @@
 			children = (
 				A10000000000000000000003 /* Localization.swift */,
 				A10000000000000000000004 /* EscapeModels.swift */,
+				A1000000000000000000000F /* HundredVaultsData.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -108,6 +115,7 @@
 			isa = PBXGroup;
 			children = (
 				A10000000000000000000007 /* EscapeStore.swift */,
+				A10000000000000000000010 /* HundredVaultsStore.swift */,
 			);
 			path = Engine;
 			sourceTree = "<group>";
@@ -122,6 +130,7 @@
 				A1000000000000000000000C /* TitleAndChaptersView.swift */,
 				A1000000000000000000000D /* GameScreenView.swift */,
 				A1000000000000000000000E /* ContentView.swift */,
+				A10000000000000000000011 /* HundredVaultsView.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -211,6 +220,9 @@
 				B1000000000000000000000C /* TitleAndChaptersView.swift in Sources */,
 				B1000000000000000000000D /* GameScreenView.swift in Sources */,
 				B1000000000000000000000E /* ContentView.swift in Sources */,
+				B1000000000000000000000F /* HundredVaultsData.swift in Sources */,
+				B10000000000000000000010 /* HundredVaultsStore.swift in Sources */,
+				B10000000000000000000011 /* HundredVaultsView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
