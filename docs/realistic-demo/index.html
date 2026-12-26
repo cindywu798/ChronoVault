@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>RealEscape · 4 Escalating Realistic Escape Rooms</title>
+<title>RealEscape · 10 Escalating Realistic Escape Rooms</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23191715'/><text x='32' y='44' font-size='32' text-anchor='middle'>🔑</text></svg>" />
 <style>
   :root {
@@ -63,6 +63,23 @@
   .photo-frame.zoom-out .scene-img { animation: camZoomOut .26s cubic-bezier(.22,.61,.36,1); }
   @keyframes camZoomIn { from { transform: scale(1.1); opacity: .5; } to { transform: scale(1); opacity: 1; } }
   @keyframes camZoomOut { from { transform: scale(0.95); opacity: .6; } to { transform: scale(1); opacity: 1; } }
+
+  /* Hybrid Photorealistic Prop Overlays (vanish cleanly on pickup; animate 90° turn on Step 2) */
+  .scene-prop {
+    position: absolute; pointer-events: none; z-index: 4; object-fit: contain;
+    transform-origin: center center;
+    filter: drop-shadow(0 6px 10px rgba(0,0,0,0.62));
+    transition: transform .28s cubic-bezier(.22,.61,.36,1), opacity .2s ease;
+  }
+  .scene-prop.inserted {
+    animation: propSnapIn .24s cubic-bezier(.18,.89,.32,1.28);
+    filter: drop-shadow(0 8px 14px rgba(0,0,0,0.75)) drop-shadow(0 0 6px rgba(229,184,105,0.28));
+  }
+  @keyframes propSnapIn {
+    from { opacity: 0.25; transform: translate(-50%,-50%) scale(1.26) rotate(var(--rot, 0deg)); }
+    to   { opacity: 1;    transform: translate(-50%,-50%) scale(1) rotate(var(--rot, 0deg)); }
+  }
+  .inv-prop-img { width: 38px; height: 34px; object-fit: contain; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.55)); }
 
   /* INVISIBLE organic hit zones — ZERO dashed borders, ZERO floating boxes */
   .hit { position: absolute; background: transparent; border: none; outline: none; cursor: zoom-in; z-index: 5; }
@@ -253,6 +270,97 @@
     padding: 9px 15px; border-radius: 10px; font-size: 13px; font-weight: 600;
     background: rgba(255,255,255,0.09); border: 1px solid var(--border); color: var(--text);
   }
+
+  /* Rooms 05-10 Hardcore Puzzle Modals */
+  .ticket-card {
+    width: 100%; padding: 16px; border-radius: 10px; cursor: pointer;
+    background: linear-gradient(145deg, #faf0d6, #e8d4ab); color: #4d3018;
+    border: 1.5px solid #a67a38; display: flex; flex-direction: column; gap: 11px;
+  }
+  .ticket-card.ready { border-color: #fb923c; box-shadow: 0 0 20px rgba(251,146,60,0.45); }
+  .ticket-stops { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; text-align: center; }
+  .ticket-hole {
+    width: 44px; height: 44px; border-radius: 50%; margin: 4px auto 0;
+    display: flex; align-items: center; justify-content: center; font-weight: 900;
+    font-family: ui-monospace, Menlo, monospace; font-size: 9.5px;
+    background: rgba(92,54,24,0.14); color: rgba(92,54,24,0.55);
+  }
+  .ticket-hole.punched { background: #221c17; color: #f5d170; }
+
+  .gear-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: 100%; }
+  .gear-card {
+    min-height: 110px; padding: 10px 6px; border-radius: 12px;
+    background: rgba(255,255,255,0.07); border: 1.5px solid rgba(229,184,105,0.5);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+  }
+  .gear-card.used { border-color: var(--ok); opacity: 0.6; cursor: default; }
+
+  .clock-face {
+    width: 220px; height: 220px; border-radius: 50%; position: relative;
+    background: radial-gradient(circle, #faf2de, #dbccab);
+    border: 8px solid #a67a38; box-shadow: 0 12px 28px rgba(0,0,0,0.65);
+  }
+  .clock-tick {
+    position: absolute; left: 50%; top: 50%; background: #332414;
+    transform-origin: center center;
+  }
+  .clock-hand {
+    position: absolute; left: 50%; top: 50%; background: #261b12;
+    transform-origin: center bottom; border-radius: 3px;
+  }
+
+  .canvas-frame {
+    width: 100%; max-width: 310px; padding: 10px; border-radius: 10px;
+    background: #f2ebd9; border: 6px solid #734d29;
+  }
+  .canvas-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+  .canvas-cell { height: 46px; border-radius: 4px; border: 2px solid rgba(0,0,0,0.85); }
+
+  .pipe-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; width: 252px; }
+  .pipe-tile {
+    width: 80px; height: 80px; border-radius: 8px; position: relative; overflow: hidden;
+    background: #241f1a; border: 1.5px solid rgba(255,255,255,0.18);
+  }
+  .pipe-tile.wet { border-color: #4dc7fa; box-shadow: 0 0 10px rgba(77,199,250,0.35); }
+  .pipe-arm { position: absolute; background: #d1804d; }
+  .pipe-tile.wet .pipe-arm, .pipe-tile.wet .pipe-hub { background: #52d1ff; }
+  .pipe-hub { position: absolute; left: 50%; top: 50%; width: 18px; height: 18px; border-radius: 50%; background: #d1804d; transform: translate(-50%,-50%); }
+
+  .polybius-box {
+    width: 100%; padding: 14px; border-radius: 10px;
+    background: #14241c; border: 1.5px solid rgba(217,178,92,0.55);
+  }
+  .polybius-grid { display: grid; grid-template-columns: 30px repeat(4, 1fr); gap: 6px; align-items: center; text-align: center; }
+  .poly-hd { font-family: ui-monospace, Menlo, monospace; font-size: 13px; font-weight: 900; color: #f0c761; }
+  .poly-cell {
+    height: 38px; border-radius: 6px; background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(217,178,92,0.35); display: flex; align-items: center; justify-content: center;
+    font-family: ui-monospace, Menlo, monospace; font-size: 18px; font-weight: 800; color: #fff;
+  }
+
+  .bullion-lens {
+    width: 230px; height: 230px; border-radius: 50%;
+    background: radial-gradient(circle, #f5d161, #ad8029 68%, #402e0f);
+    border: 8px solid #e0b852; box-shadow: 0 0 22px rgba(245,209,97,0.3);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; color: #382408;
+  }
+
+  .scale-stage { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 6px 0; }
+  .scale-pans { display: flex; gap: 36px; transition: transform .35s cubic-bezier(.22,.61,.36,1); }
+  .scale-pan {
+    width: 112px; height: 64px; border-radius: 10px; background: rgba(255,255,255,0.06);
+    border: 1.5px solid rgba(224,184,82,0.55); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  }
+  .scale-pan.bal { border-color: var(--ok); }
+  .scale-beam { width: 230px; height: 5px; border-radius: 3px; background: #dbb357; transition: transform .35s cubic-bezier(.22,.61,.36,1); }
+  .weight-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; width: 100%; }
+  .weight-btn {
+    padding: 11px 4px; border-radius: 10px; border: 1.5px solid rgba(229,184,105,0.6);
+    background: rgba(255,255,255,0.07); color: #f2cc6b;
+    display: flex; flex-direction: column; align-items: center; gap: 3px;
+  }
+  .weight-btn.right { background: #f0c766; color: #15110c; }
+  .weight-btn.left { background: #66adf2; color: #0c131c; }
 </style>
 </head>
 <body>
@@ -305,10 +413,16 @@
 
   // === ROOMS & ITEMS CATALOG ===
   const ROOMS = {
-    1: { id: 1, badge: ['ROOM 01', '第 01 室'], stars: '★☆☆☆', diff: ['Lv.1 Easy', 'Lv.1 入门'], title: ['The Sunlit Suite', '阳光套房'], sub: ['Suite 408 · Living Room', '408 套房 · 客厅全景'], thumb: 'img/re_room_main_closed.jpg' },
-    2: { id: 2, badge: ['ROOM 02', '第 02 室'], stars: '★★☆☆', diff: ['Lv.2 Medium', 'Lv.2 进阶'], title: ["The Architect's Study", '建筑师书房'], sub: ['Room 204 · Private Study', '204 室 · 书房全景'], thumb: 'img/r2_room_main.jpg' },
-    3: { id: 3, badge: ['ROOM 03', '第 03 室'], stars: '★★★☆', diff: ['Lv.3 Hard', 'Lv.3 困难'], title: ['The Apothecary Atelier', '复古药草工坊'], sub: ['Room 309 · Herbarium Atelier', '309 室 · 药草工坊全景'], thumb: 'img/r3_room_main.jpg' },
-    4: { id: 4, badge: ['ROOM 04', '第 04 室'], stars: '★★★★', diff: ['Lv.4 Master', 'Lv.4 大师'], title: ['The Midnight Observatory', '午夜观星密室'], sub: ['Room 412 · Rooftop Observatory', '412 室 · 午夜观星室'], thumb: 'img/r4_room_dark.jpg' }
+    1:  { id: 1,  badge: ['ROOM 01', '第 01 室'], stars: '★☆☆☆☆', diff: ['Lv.1 Easy', 'Lv.1 入门'], title: ['The Sunlit Suite', '阳光套房'], sub: ['Suite 408 · Living Room', '408 套房 · 客厅全景'], thumb: 'img/re_room_main_closed.jpg' },
+    2:  { id: 2,  badge: ['ROOM 02', '第 02 室'], stars: '★★☆☆☆', diff: ['Lv.2 Medium', 'Lv.2 进阶'], title: ["The Architect's Study", '建筑师书房'], sub: ['Room 204 · Private Study', '204 室 · 书房全景'], thumb: 'img/r2_room_main.jpg' },
+    3:  { id: 3,  badge: ['ROOM 03', '第 03 室'], stars: '★★★☆☆', diff: ['Lv.3 Hard', 'Lv.3 困难'], title: ['The Apothecary Atelier', '复古药草工坊'], sub: ['Room 309 · Herbarium Atelier', '309 室 · 药草工坊全景'], thumb: 'img/r3_room_main.jpg' },
+    4:  { id: 4,  badge: ['ROOM 04', '第 04 室'], stars: '★★★☆☆', diff: ['Lv.4 Master', 'Lv.4 大师'], title: ['The Midnight Observatory', '午夜观星密室'], sub: ['Room 412 · Rooftop Observatory', '412 室 · 午夜观星室'], thumb: 'img/r4_room_dark.jpg' },
+    5:  { id: 5,  badge: ['ROOM 05', '第 05 室'], stars: '★★★★☆', diff: ['Lv.5 Hard', 'Lv.5 硬核'], title: ['The Tuscan Wine Cellar', '托斯卡纳酒窖'], sub: ['Cellar 501 · Limestone Vault', '501 窖 · 托斯卡纳拱石酒窖'], thumb: 'img/r5_room_main.jpg' },
+    6:  { id: 6,  badge: ['ROOM 06', '第 06 室'], stars: '★★★★☆', diff: ['Lv.6 Hard+', 'Lv.6 烧脑'], title: ['The Orient Express Dining Car', '东方快车餐车'], sub: ['Carriage 1928 · Alpine Express', '1928 车厢 · 东方快车夜行餐车'], thumb: 'img/r6_room_main.jpg' },
+    7:  { id: 7,  badge: ['ROOM 07', '第 07 室'], stars: '★★★★☆', diff: ['Lv.7 Very Hard', 'Lv.7 高难'], title: ["The Horologist's Workshop", '瑞士钟表工坊'], sub: ['Atelier 707 · Geneva Horology', '707 工坊 · 瑞士精密钟表室'], thumb: 'img/r7_room_main.jpg' },
+    8:  { id: 8,  badge: ['ROOM 08', '第 08 室'], stars: '★★★★★', diff: ['Lv.8 Expert', 'Lv.8 专家'], title: ["The Parisian Painter's Loft", '巴黎画室阁楼'], sub: ['Loft 814 · Montmartre Studio', '814 阁楼 · 蒙马特天窗画室'], thumb: 'img/r8_room_main.jpg' },
+    9:  { id: 9,  badge: ['ROOM 09', '第 09 室'], stars: '★★★★★', diff: ['Lv.9 Expert+', 'Lv.9 专家+'], title: ['The Victorian Conservatory', '维多利亚温室'], sub: ['Glasshouse 903 · Kew Conservatory', '903 温室 · 维多利亚玻璃花房'], thumb: 'img/r9_room_main.jpg' },
+    10: { id: 10, badge: ['ROOM 10', '第 10 室'], stars: '★★★★★', diff: ['Lv.10 Grandmaster', 'Lv.10 宗师'], title: ['The Grand Bank Vault', '大银行金库密室'], sub: ['Vault 1000 · Sovereign Reserve', '1000 金库 · 银行行长核心金库'], thumb: 'img/r10_room_main.jpg' }
   };
 
   const ITEMS = {
@@ -333,7 +447,36 @@
     // Room 04
     ceramicFuse: { name: ['Power Fuse', '陶瓷保险丝'], ico: '⚡', desc: ['High-voltage ceramic-and-brass power fuse found in the leather steamer trunk.', '复古皮革旅行箱里找到的陶瓷电源保险丝，用于恢复电箱供电。'] },
     eyepieceLens:{ name: ['Eyepiece', '黄铜目镜'], ico: '🔭', desc: ['Precision brass telescope eyepiece lens hidden inside the hinged terrestrial globe.', '藏在复古地球仪内部的精密黄铜望远镜目镜组件。'] },
-    rfidCard:    { name: ['RFID Keycard', '金黑门禁卡'], ico: '🪪', desc: ['Sleek gold-and-black Observatory RFID security keycard unlocked from the powered safe.', '通电电子保险箱里取出的观星室金黑电子门禁卡。'] }
+    rfidCard:    { name: ['RFID Keycard', '金黑门禁卡'], ico: '🪪', desc: ['Sleek gold-and-black Observatory RFID security keycard unlocked from the powered safe.', '通电电子保险箱里取出的观星室金黑电子门禁卡。'] },
+    // Room 05
+    corkscrew:   { name: ['Corkscrew', '黄铜开瓶器'], ico: '🍾', propAsset: 'prop_corkscrew', desc: ['Vintage brass T-handle sommelier corkscrew from the harvest crate.', '收获木箱稻草里的复古黄铜开瓶器，可拔开藏有线索的酒瓶木塞。'] },
+    spigotWrench:{ name: ['Iron Wrench', '桶阀铁扳手'], ico: '🔧', propAsset: 'prop_wrench', desc: ['Heavy forged-iron barrel spigot wrench unlocked from the cellar strongbox.', '酒窖密码箱里取出的锻铁扳手，用来扭开橡木大酒桶阀门。'] },
+    cellarKey:   { name: ['Cellar Key', '酒窖铁钥匙'], ico: '🗝️', propAsset: 'prop_cellar_key', desc: ['Heavy antique forged-iron cellar exit key recovered from the hollow oak barrel.', '从橡木桶暗格里取出的锻铁酒窖大门钥匙。'] },
+    // Room 06
+    ticketPunch: { name: ['Ticket Punch', '列车检票钳'], ico: '✂️', propAsset: 'prop_ticket_punch', desc: ['Chrome-and-brass conductor ticket punch found on the snowy Alpine window sill.', '雪山窗台上的列车长检票钳，用来给头等车票打孔显影密码规则。'] },
+    trainTicket: { name: ['1st Ticket', '头等车票'], ico: '🎫', propAsset: 'prop_train_ticket', desc: ['Embossed Orient Express First-Class Ticket. Tap 🔍 and punch with Ticket Punch!', '复古皮箱里的东方快车头等车票。点 🔍 放大后拿起检票钳打孔！'] },
+    barKey:      { name: ['Bar Key', '吧台小钥匙'], ico: '🗝️', propAsset: 'prop_bar_key', desc: ['Small antique brass key hidden beneath the silver dining cloche.', '银质餐盖下的精致黄铜钥匙，用来开红木吧台柜。'] },
+    carriageKey: { name: ['Carriage Key', '车厢通行钥匙'], ico: '🔑', propAsset: 'prop_carriage_key', desc: ['Heavy brass Orient Express master carriage key from the conductor lockbox.', '列车长密码盒里取出的重型黄铜车厢通行总钥匙。'] },
+    // Room 07
+    tweezers:    { name: ['Tweezers', '精密钢镊子'], ico: '🥢', propAsset: 'prop_tweezers', desc: ['Precision Swiss stainless-steel watchmaker tweezers from the workbench drawer.', '瑞士钟表工作台抽屉里的精密钢镊子，用于夹取微型齿轮。'] },
+    brassGear:   { name: ['Brass Gear', '黄铜擒纵齿轮'], ico: '⚙️', propAsset: 'prop_brass_gear', desc: ['Intricate Swiss brass escapement gear lifted from the watch-parts tray.', '用钢镊子从零件盘夹出的精密黄铜擒纵齿轮。'] },
+    chestKey:    { name: ['Chest Key', '工具箱钥匙'], ico: '🗝️', propAsset: 'prop_chest_key', desc: ['Small antique brass key dropped from the wall pendulum clock lower compartment.', '墙上摆钟走时后底部暗格弹出的工具箱钥匙。'] },
+    atelierKey:  { name: ['Atelier Key', '工坊大门钥匙'], ico: '🔑', propAsset: 'prop_atelier_key', desc: ['Heavy ornate brass Swiss workshop exit key unlocked from the chronometer box.', '从圆形黄铜天文台密码盒取出的工坊大门总钥匙。'] },
+    // Room 08
+    paletteKnife:{ name: ['Palette Knife', '调色刮刀'], ico: '🎨', propAsset: 'prop_palette_knife', desc: ['Flexible steel painter palette knife from the taboret cart drawer.', '画家推车抽屉里的钢刃调色刮刀，可撬开红蜡封木箱。'] },
+    turpentine:  { name: ['Turpentine', '松节油溶剂'], ico: '🧪', propAsset: 'prop_turpentine', desc: ['Amber glass bottle of pure studio turpentine solvent. Dissolves dried white oil paint.', '木箱里的琥珀瓶松节油溶剂，可溶解墙上保险箱干涸的白油漆。'] },
+    loftKey:     { name: ['Loft Key', '阁楼铁钥匙'], ico: '🔑', propAsset: 'prop_loft_key', desc: ['Heavy forged-iron Parisian loft door key from the cleaned brick wall safe.', '清洗干净的砖墙保险箱里取出的锻铁阁楼大门钥匙。'] },
+    // Room 09
+    trowel:      { name: ['Trowel', '黄铜花铲'], ico: '🪴', propAsset: 'prop_trowel', desc: ['Brass-and-wood botanical hand trowel from the potting bench.', '园艺台上的黄铜木柄小花铲，适合翻挖大兰花盆泥土。'] },
+    ventCrank:   { name: ['Vent Crank', '天窗摇柄'], ico: '⚙️', propAsset: 'prop_vent_crank', desc: ['Curved wrought-iron roof vent crank unearthed from the orchid planter.', '从兰花盆泥土里挖出的锻铁天窗摇柄。'] },
+    copperValve: { name: ['Copper Valve', '红铜水阀轮'], ico: '☸️', propAsset: 'prop_copper_valve', desc: ['Antique round copper spigot valve wheel from the conservatory iron pillar.', '温室铁柱暗格弹出的复古红铜水阀转轮。'] },
+    gateKey:     { name: ['Gate Key', '温室铁门钥匙'], ico: '🗝️', propAsset: 'prop_gate_key', desc: ['Ornate wrought-iron Victorian conservatory gate key from the floating brass capsule.', '从喷泉浮起防水胶囊取出的维多利亚锻铁花门钥匙。'] },
+    // Room 10
+    monocle:     { name: ['Gold Loupe', '金框放大镜'], ico: '🧐', propAsset: 'prop_monocle', desc: ['10x jeweler magnifying monocle loupe from the Bank Director desk.', '行长办公桌抽屉里的 10 倍金框放大镜，可读取金条微雕坐标。'] },
+    keyBlade:    { name: ['Key Blade', '钛钢钥匙齿杆'], ico: '🔩', propAsset: 'prop_key_blade', desc: ['Machined titanium vault key blade missing its bow. Tap 🔍 to forge with Key Bow!', '天平暗格弹出的钛钢钥匙齿杆。找到雕花握柄后点 🔍 拼装！'] },
+    directorCard:{ name: ['Director Card', '行长门禁卡'], ico: '🪪', propAsset: 'prop_director_card', desc: ['Brushed-silver Bank Director RFID keycard from the shuttered alcove.', '安全卷帘门内取出的银色行长门禁卡，用于解除金库顶部电子锁。'] },
+    keyBow:      { name: ['Key Grip Bow', '雕花钥匙握柄'], ico: '👑', propAsset: 'prop_key_bow', desc: ['Ornate solid brass vault key grip bow. Inspect Key Blade and attach to forge Master Key!', '雕花黄铜钥匙握柄！放大钛钢齿杆后拿起本握柄即可拼装金库总钥匙！'] },
+    vaultMasterKey:{ name: ['Vault Key', '金库总钥匙'], ico: '🔑', propAsset: 'prop_vault_master_key', desc: ['Complete forged Titanium-and-Brass Sovereign Vault Master Key!', '完整拼装的钛钢黄铜金库总钥匙，插进圆形金库门底部重型锁孔！'] }
   };
 
   let completedRooms = new Set(JSON.parse(localStorage.getItem('RealEscape.completed') || '[]'));
@@ -342,18 +485,25 @@
   function initRoom(roomId, keepLang = true) {
     const lang = (keepLang && state) ? state.lang : 'en';
     state = {
-      lang, room: roomId, view: 'room', camAnim: '',
+      lang, room: roomId, view: 'room', camAnim: '', turningPropId: null,
       flags: new Set(), inv: [], selected: null,
       overlay: null, overlayData: null,
       keypadCode: '', keypadErr: false, uvBeamOn: false,
       herbSeq: [], breakers: [false, false, false, false],
+      gearOrder: [], pipeRots: [1, 3, 2, 2, 0, 1, 1, 1, 1], scalePan: [0, 0, 0, 0],
       msg: '', msgOk: false, hintSpot: null
     };
     const intro = {
       1: L('Suite 408 — tap curtains, sofa pillows, rug, cabinet, or door to zoom in.', '408 套房——直接点击窗帘、抱枕、地毯、矮柜或大门放大搜寻。'),
       2: L("The Architect's Study — inspect desk, bookcase, painting, side-table box, clock, and door.", '建筑师书房——探索书桌、书架、墙画、边桌木盒、座钟与红木大门。'),
       3: L('The Apothecary Atelier — explore shutters, herb drawers, workbench, specimen cabinet, and door.', '复古药草工坊——探索百叶窗、药草抽屉、工作台、标本柜与拱门。'),
-      4: L('Midnight Observatory power outage! Restore electricity, assemble the telescope, and unlock the exit.', '午夜观星室停电了！恢复 15A 电力、组装望远镜并刷卡逃脱。')
+      4: L('Midnight Observatory power outage! Restore electricity, assemble the telescope, and unlock the exit.', '午夜观星室停电了！恢复 15A 电力、组装望远镜并刷卡逃脱。'),
+      5: L('The Tuscan Wine Cellar — decode Roman vintages, uncork the gold-foil bottle, and open the oak barrel.', '托斯卡纳酒窖——破解罗马数字酒账、拔开金箔酒瓶、打开橡木桶暗格。'),
+      6: L('Orient Express Dining Car — part the curtains, punch the first-class ticket, and calculate Alpine arrival times.', '东方快车餐车——拉开雪山窗帘、给头等车票打孔、推算阿尔卑斯时刻表密码。'),
+      7: L("Horologist's Workshop — mesh the brass gear train, un-mirror the pendulum dial, and calibrate the drift.", '瑞士钟表工坊——啮合黄铜齿轮组、还原水平镜像钟面并校准走时误差。'),
+      8: L("Parisian Painter's Loft — unveil the geometric canvas, count pigments without numbers, and dissolve the dried paint.", '巴黎画室阁楼——揭开几何画布、清点色块并结合颜料混合公式，清洗油漆保险箱。'),
+      9: L('Victorian Conservatory — solve the 4-plant sunlight riddle, crank open the roof vents, and route the copper pipes.', '维多利亚温室——破解四植日照逻辑谜题、摇开天窗并接通喷泉红铜水管。'),
+      10: L("Grand Bank Vault — decode Polybius coordinates, balance the Mensa two-pan scale, forge the Master Key, and open the dual-lock vault!", '大银行金库密室——查 4×4 矩阵坐标、破解双盘减法天平、拼装总钥匙打开双锁大金库！')
     };
     say(intro[roomId]);
     preloadRoom(roomId);
@@ -368,7 +518,13 @@
     1: ['re_room_main_closed','re_room_main','re_curtain_closed','re_curtain_open','re_curtain_empty','re_sofa_closed','re_sofa_lifted','re_sofa_empty','re_rug_flat','re_rug_lifted','re_rug_unscrewed','re_rug_hatch_open','re_rug_hatch_empty','re_cabinet_closeup','re_cabinet_key_in','re_cabinet_open','re_cabinet_empty','re_safe_open','re_safe_empty','re_door_closed','re_door_key_in','re_door_open'],
     2: ['r2_room_main','r2_room_painting_open','r2_desk_closed','r2_desk_open','r2_desk_empty','r2_books_closed','r2_books_open','r2_books_empty','r2_clock_closed','r2_clock_key_in','r2_clock_open','r2_clock_empty','r2_box_closed','r2_box_key_in','r2_box_open','r2_box_empty','r2_paint_closed','r2_paint_prying','r2_paint_open','r2_safe_handle_in','r2_safe_open','r2_safe_empty','r2_door_closed','r2_door_key_in','r2_door_open'],
     3: ['r3_room_main','r3_room_cabinet_open','r3_shelf_closed','r3_shelf_open','r3_shelf_empty','r3_drawers_closed','r3_drawers_open','r3_drawers_empty','r3_cab_locked','r3_cab_cutting','r3_cab_open','r3_cab_empty','r3_bench_idle','r3_bench_heating','r3_bench_open','r3_bench_empty','r3_door_closed','r3_door_key_in','r3_door_open'],
-    4: ['r4_room_dark','r4_room_lit','r4_trunk_closed','r4_trunk_open','r4_trunk_empty','r4_breaker_closed','r4_breaker_open','r4_breaker_fuse_in','r4_breaker_powered','r4_globe_closed','r4_globe_open','r4_globe_empty','r4_scope_no_lens','r4_scope_lens_in','r4_vault_dark','r4_vault_powered','r4_vault_open','r4_vault_empty','r4_door_dark','r4_door_powered','r4_door_card_in','r4_door_open']
+    4: ['r4_room_dark','r4_room_lit','r4_trunk_closed','r4_trunk_open','r4_trunk_empty','r4_breaker_closed','r4_breaker_open','r4_breaker_fuse_in','r4_breaker_powered','r4_globe_closed','r4_globe_open','r4_globe_empty','r4_scope_no_lens','r4_scope_lens_in','r4_vault_dark','r4_vault_powered','r4_vault_open','r4_vault_empty','r4_door_dark','r4_door_powered','r4_door_card_in','r4_door_open'],
+    5: ['r5_room_main','r5_room_barrel_open','r5_crate_closed','r5_crate_open','r5_bottle_closed','r5_strongbox_closed','r5_strongbox_open','r5_barrel_closed','r5_barrel_open','r5_door_closed','r5_door_open'],
+    6: ['r6_room_main','r6_room_curtain_open','r6_curtain_closed','r6_curtain_open','r6_cloche_closed','r6_cloche_open','r6_suitcase_closed','r6_suitcase_open','r6_bar_closed','r6_bar_open','r6_door_closed','r6_door_open'],
+    7: ['r7_room_main','r7_room_clock_open','r7_bench_closed','r7_bench_open','r7_tray_closed','r7_tray_open','r7_clock_closed','r7_clock_open','r7_chest_closed','r7_chest_open','r7_door_closed','r7_door_open'],
+    8: ['r8_room_main','r8_room_easel_open','r8_cart_closed','r8_cart_open','r8_easel_covered','r8_easel_open','r8_crate_closed','r8_crate_open','r8_box_dirty','r8_box_clean','r8_door_closed','r8_door_open'],
+    9: ['r9_room_main','r9_room_sunlit','r9_bench_open','r9_pot_closed','r9_pot_open','r9_vent_closed','r9_vent_open','r9_fountain_dry','r9_fountain_filled','r9_door_closed','r9_door_open'],
+    10: ['r10_room_main','r10_room_shutter_open','r10_desk_closed','r10_desk_open','r10_bullion_idle','r10_scale_closed','r10_scale_open','r10_term_closed','r10_term_open','r10_door_closed','r10_door_open']
   };
   function preloadRoom(id) {
     (ROOM_IMAGES[id] || []).forEach(n => { const i = new Image(); i.src = `img/${n}.jpg`; });
@@ -472,6 +628,54 @@
         if (has('r4_card_in')) return 'img/r4_door_card_in.jpg';
         return 'img/r4_door_powered.jpg';
       }
+    }
+    if (r === 5) {
+      if (v === 'room') return has('r5_barrel_open') ? 'img/r5_room_barrel_open.jpg' : 'img/r5_room_main.jpg';
+      if (v === 'crate') return has('r5_crate_open') ? 'img/r5_crate_open.jpg' : 'img/r5_crate_closed.jpg';
+      if (v === 'bottle') return 'img/r5_bottle_closed.jpg';
+      if (v === 'strongbox') return has('r5_strongbox_open') ? 'img/r5_strongbox_open.jpg' : 'img/r5_strongbox_closed.jpg';
+      if (v === 'barrel') return has('r5_barrel_open') ? 'img/r5_barrel_open.jpg' : 'img/r5_barrel_closed.jpg';
+      if (v === 'door') return has('r5_door_open') ? 'img/r5_door_open.jpg' : 'img/r5_door_closed.jpg';
+    }
+    if (r === 6) {
+      if (v === 'room') return has('r6_curtain_open') ? 'img/r6_room_curtain_open.jpg' : 'img/r6_room_main.jpg';
+      if (v === 'curtain') return has('r6_curtain_open') ? 'img/r6_curtain_open.jpg' : 'img/r6_curtain_closed.jpg';
+      if (v === 'cloche') return has('r6_cloche_open') ? 'img/r6_cloche_open.jpg' : 'img/r6_cloche_closed.jpg';
+      if (v === 'suitcase') return has('r6_suitcase_open') ? 'img/r6_suitcase_open.jpg' : 'img/r6_suitcase_closed.jpg';
+      if (v === 'bar') return has('r6_bar_open') ? 'img/r6_bar_open.jpg' : 'img/r6_bar_closed.jpg';
+      if (v === 'door') return has('r6_door_open') ? 'img/r6_door_open.jpg' : 'img/r6_door_closed.jpg';
+    }
+    if (r === 7) {
+      if (v === 'room') return has('r7_clock_running') ? 'img/r7_room_clock_open.jpg' : 'img/r7_room_main.jpg';
+      if (v === 'bench') return has('r7_bench_open') ? 'img/r7_bench_open.jpg' : 'img/r7_bench_closed.jpg';
+      if (v === 'tray') return has('r7_tray_open') ? 'img/r7_tray_open.jpg' : 'img/r7_tray_closed.jpg';
+      if (v === 'clock') return has('r7_clock_open') ? 'img/r7_clock_open.jpg' : 'img/r7_clock_closed.jpg';
+      if (v === 'chest') return has('r7_chest_open') ? 'img/r7_chest_open.jpg' : 'img/r7_chest_closed.jpg';
+      if (v === 'door') return has('r7_door_open') ? 'img/r7_door_open.jpg' : 'img/r7_door_closed.jpg';
+    }
+    if (r === 8) {
+      if (v === 'room') return has('r8_easel_open') ? 'img/r8_room_easel_open.jpg' : 'img/r8_room_main.jpg';
+      if (v === 'cart') return has('r8_cart_open') ? 'img/r8_cart_open.jpg' : 'img/r8_cart_closed.jpg';
+      if (v === 'easel') return has('r8_easel_open') ? 'img/r8_easel_open.jpg' : 'img/r8_easel_covered.jpg';
+      if (v === 'crate') return has('r8_crate_open') ? 'img/r8_crate_open.jpg' : 'img/r8_crate_closed.jpg';
+      if (v === 'lockbox') return has('r8_box_clean') ? 'img/r8_box_clean.jpg' : 'img/r8_box_dirty.jpg';
+      if (v === 'door') return has('r8_door_open') ? 'img/r8_door_open.jpg' : 'img/r8_door_closed.jpg';
+    }
+    if (r === 9) {
+      if (v === 'room') return has('r9_vent_open') ? 'img/r9_room_sunlit.jpg' : 'img/r9_room_main.jpg';
+      if (v === 'bench') return 'img/r9_bench_open.jpg';
+      if (v === 'pot') return has('r9_pot_open') ? 'img/r9_pot_open.jpg' : 'img/r9_pot_closed.jpg';
+      if (v === 'vent') return has('r9_vent_open') ? 'img/r9_vent_open.jpg' : 'img/r9_vent_closed.jpg';
+      if (v === 'fountain') return has('r9_fountain_filled') ? 'img/r9_fountain_filled.jpg' : 'img/r9_fountain_dry.jpg';
+      if (v === 'door') return has('r9_door_open') ? 'img/r9_door_open.jpg' : 'img/r9_door_closed.jpg';
+    }
+    if (r === 10) {
+      if (v === 'room') return has('r10_term_open') ? 'img/r10_room_shutter_open.jpg' : 'img/r10_room_main.jpg';
+      if (v === 'desk') return has('r10_desk_open') ? 'img/r10_desk_open.jpg' : 'img/r10_desk_closed.jpg';
+      if (v === 'bullion') return 'img/r10_bullion_idle.jpg';
+      if (v === 'scale') return has('r10_scale_open') ? 'img/r10_scale_open.jpg' : 'img/r10_scale_closed.jpg';
+      if (v === 'terminal') return has('r10_term_open') ? 'img/r10_term_open.jpg' : 'img/r10_term_closed.jpg';
+      if (v === 'door') return has('r10_door_open') ? 'img/r10_door_open.jpg' : 'img/r10_door_closed.jpg';
     }
     return 'img/re_room_main_closed.jpg';
   }
@@ -580,6 +784,136 @@
         return h('finishEscape',24,1,32,98,'action');
       }
     }
+
+    if (r === 5) {
+      if (v === 'room') return [h('zoom:crate',4,68,20,27), h('zoom:bottle',23,24,19,62), h('zoom:barrel',43,48,20,36), h('zoom:strongbox',63,56,15,28), h('zoom:door',80,24,19,63)].join('');
+      if (v === 'crate') return !has('r5_crate_open') ? h('r5_openCrate',19,24,61,66,'action') : h('r5_readLedger',30,22,18,16,'action') + (!has('r5_corkscrew_taken') ? h('r5_takeCorkscrew',48,18,18,20,'grab') : '');
+      if (v === 'bottle') {
+        if (!has('r5_bottle_corkscrew') && !has('r5_bottle_open')) return h('r5_insertCorkscrew',42,8,16,42,'action');
+        if (has('r5_bottle_corkscrew') && !has('r5_bottle_open')) return h('r5_pullCork',40,6,20,44,'action');
+        return h('r5_readScroll',40,12,20,66,'action');
+      }
+      if (v === 'strongbox') return !has('r5_strongbox_open') ? h('r5_openStrongbox',21,32,56,48,'action') : (!has('r5_wrench_taken') ? h('r5_takeWrench',34,18,24,24,'grab') : '');
+      if (v === 'barrel') {
+        if (!has('r5_barrel_wrench') && !has('r5_barrel_open')) return h('r5_clampWrench',40,62,22,26,'action');
+        if (has('r5_barrel_wrench') && !has('r5_barrel_open')) return h('r5_turnWrench',40,62,22,26,'action');
+        return !has('r5_key_taken') ? h('r5_takeCellarKey',38,34,24,34,'grab') : '';
+      }
+      if (v === 'door') {
+        if (!has('r5_door_key_in') && !has('r5_door_open')) return h('r5_insertCellarKey',32,46,16,24,'action');
+        if (has('r5_door_key_in') && !has('r5_door_open')) return h('r5_turnCellarKey',32,46,18,26,'action');
+        return h('finishEscape',33,10,35,84,'action');
+      }
+    }
+
+    if (r === 6) {
+      if (v === 'room') return [h('zoom:curtain',4,18,28,42), h('zoom:cloche',14,56,26,28), h('zoom:suitcase',39,53,17,26), h('zoom:bar',57,10,19,86), h('zoom:door',76,15,20,78)].join('');
+      if (v === 'curtain') return !has('r6_curtain_open') ? h('r6_openCurtain',20,15,62,72,'action') : h('r6_readTimetable',28,80,13,15,'action') + (!has('r6_punch_taken') ? h('r6_takePunch',51,80,17,17,'grab') : '');
+      if (v === 'cloche') return !has('r6_cloche_open') ? h('r6_liftCloche',36,40,34,38,'action') : (!has('r6_barkey_taken') ? h('r6_takeBarKey',44,54,22,22,'grab') : '');
+      if (v === 'suitcase') return !has('r6_suitcase_open') ? h('r6_openSuitcase',21,20,58,70,'action') : (!has('r6_ticket_taken') ? h('r6_takeTicket',38,50,24,22,'grab') : '');
+      if (v === 'bar') {
+        if (!has('r6_bar_key_in') && !has('r6_bar_open')) return h('r6_insertBarKey',30,38,20,32,'action');
+        if (has('r6_bar_key_in') && !has('r6_bar_open')) return h('r6_turnBarKey',30,38,20,32,'action');
+        if (!has('r6_lockbox_open')) return h('r6_openLockbox',40,66,20,20,'action');
+        return !has('r6_ckey_taken') ? h('r6_takeCarriageKey',41,58,19,22,'grab') : '';
+      }
+      if (v === 'door') {
+        if (!has('r6_door_key_in') && !has('r6_door_open')) return h('r6_insertCarriageKey',56,20,16,28,'action');
+        if (has('r6_door_key_in') && !has('r6_door_open')) return h('r6_turnCarriageKey',56,20,16,28,'action');
+        return h('finishEscape',32,4,36,92,'action');
+      }
+    }
+
+    if (r === 7) {
+      if (v === 'room') return [h('zoom:bench',3,50,25,48), h('zoom:tray',33,40,15,48), h('zoom:clock',44,12,11,42), h('zoom:chest',53,49,19,38), h('zoom:door',72,16,19,68)].join('');
+      if (v === 'bench') return !has('r7_bench_open') ? h('r7_openBench',26,66,48,28,'action') : h('r7_readDriftLog',32,70,15,13,'action') + (!has('r7_tweezers_taken') ? h('r7_takeTweezers',51,69,18,15,'grab') : '');
+      if (v === 'tray') return !has('r7_tray_open') ? h('r7_liftBellJar',36,14,38,66,'action') : (!has('r7_gear_taken') ? h('r7_takeGear',51,53,21,22,'grab') : '');
+      if (v === 'clock') {
+        if (!has('r7_clock_open')) return h('r7_openClockCase',44,18,24,62,'action');
+        if (!has('r7_gear_in')) return h('r7_mountGear',52,26,13,20,'action');
+        if (!has('r7_clock_running')) return h('r7_openGearTrain',52,26,13,20,'action');
+        return h('r7_readMirrorClock',46,24,18,24,'action') + (!has('r7_chestkey_taken') ? h('r7_takeChestKey',51,80,16,14,'grab') : '');
+      }
+      if (v === 'chest') {
+        if (!has('r7_chest_key_in') && !has('r7_chest_open')) return h('r7_insertChestKey',34,12,32,24,'action');
+        if (has('r7_chest_key_in') && !has('r7_chest_open')) return h('r7_turnChestKey',34,12,32,24,'action');
+        if (!has('r7_chrono_open')) return h('r7_openChrono',43,8,15,15,'action');
+        return !has('r7_akey_taken') ? h('r7_takeAtelierKey',51,8,18,16,'grab') : '';
+      }
+      if (v === 'door') {
+        if (!has('r7_door_key_in') && !has('r7_door_open')) return h('r7_insertAtelierKey',34,46,14,24,'action');
+        if (has('r7_door_key_in') && !has('r7_door_open')) return h('r7_turnAtelierKey',34,46,14,24,'action');
+        return h('finishEscape',36,8,28,86,'action');
+      }
+    }
+
+    if (r === 8) {
+      if (v === 'room') return [h('zoom:cart',6,50,21,46), h('zoom:easel',26,14,22,76), h('zoom:crate',48,66,17,24), h('zoom:lockbox',65,56,10,22), h('zoom:door',76,21,19,71)].join('');
+      if (v === 'cart') return !has('r8_cart_open') ? h('r8_openCart',30,52,56,36,'action') : h('r8_readPigmentLedger',35,58,22,16,'action') + (!has('r8_knife_taken') ? h('r8_takeKnife',58,56,20,18,'grab') : '');
+      if (v === 'easel') return !has('r8_easel_open') ? h('r8_unveilEasel',26,12,48,76,'action') : h('r8_inspectCanvas',28,12,44,68,'action');
+      if (v === 'crate') {
+        if (!has('r8_crate_prying') && !has('r8_crate_open')) return h('r8_wedgeKnife',28,34,44,42,'action');
+        if (has('r8_crate_prying') && !has('r8_crate_open')) return h('r8_pryCrate',28,34,44,42,'action');
+        return !has('r8_turp_taken') ? h('r8_takeTurpentine',40,32,20,24,'grab') : '';
+      }
+      if (v === 'lockbox') {
+        if (!has('r8_box_solvent') && !has('r8_box_clean')) return h('r8_pourTurpentine',34,14,32,74,'action');
+        if (has('r8_box_solvent') && !has('r8_box_clean')) return h('r8_wipePaint',34,14,32,74,'action');
+        if (!has('r8_box_unlocked')) return h('r8_openBoxKeypad',38,28,24,40,'action');
+        return !has('r8_lkey_taken') ? h('r8_takeLoftKey',42,58,18,20,'grab') : '';
+      }
+      if (v === 'door') {
+        if (!has('r8_door_key_in') && !has('r8_door_open')) return h('r8_insertLoftKey',34,46,14,22,'action');
+        if (has('r8_door_key_in') && !has('r8_door_open')) return h('r8_turnLoftKey',34,46,14,22,'action');
+        return h('finishEscape',36,12,28,80,'action');
+      }
+    }
+
+    if (r === 9) {
+      if (v === 'room') return [h('zoom:bench',0,48,25,51), h('zoom:pot',28,46,20,48), h('zoom:vent',47,22,7,68), h('zoom:fountain',55,43,16,47), h('zoom:door',73,8,22,78)].join('');
+      if (v === 'bench') return h('r9_readRiddle',26,38,21,21,'action') + (!has('r9_trowel_taken') ? h('r9_takeTrowel',53,46,20,22,'grab') : '');
+      if (v === 'pot') {
+        if (!has('r9_pot_digging') && !has('r9_pot_open')) return h('r9_plungeTrowel',24,44,52,36,'action');
+        if (has('r9_pot_digging') && !has('r9_pot_open')) return h('r9_digSoil',24,44,52,36,'action');
+        return !has('r9_crank_taken') ? h('r9_takeCrank',39,53,22,22,'grab') : '';
+      }
+      if (v === 'vent') {
+        if (!has('r9_crank_in') && !has('r9_vent_open')) return h('r9_mountCrank',40,32,22,36,'action');
+        if (has('r9_crank_in') && !has('r9_vent_open')) return h('r9_turnCrank',40,32,22,36,'action');
+        return !has('r9_valve_taken') ? h('r9_takeValve',40,72,18,22,'grab') : '';
+      }
+      if (v === 'fountain') {
+        if (!has('r9_valve_in') && !has('r9_fountain_filled')) return h('r9_mountValve',48,16,16,18,'action');
+        if (has('r9_valve_in') && !has('r9_fountain_filled')) return h('r9_openPipePuzzle',46,16,20,22,'action');
+        if (!has('r9_capsule_open')) return h('r9_openCapsuleKeypad',44,62,18,16,'action');
+        return !has('r9_gkey_taken') ? h('r9_takeGateKey',44,60,18,18,'grab') : '';
+      }
+      if (v === 'door') {
+        if (!has('r9_door_key_in') && !has('r9_door_open')) return h('r9_insertGateKey',45,53,14,18,'action');
+        if (has('r9_door_key_in') && !has('r9_door_open')) return h('r9_turnGateKey',45,53,14,18,'action');
+        return h('finishEscape',32,12,36,84,'action');
+      }
+    }
+
+    if (r === 10) {
+      if (v === 'room') return [h('zoom:desk',3,48,25,38), h('zoom:bullion',27,46,14,46), h('zoom:scale',40,48,20,34), h('zoom:terminal',50,26,18,32), h('zoom:door',68,20,31,66)].join('');
+      if (v === 'desk') return !has('r10_desk_open') ? h('r10_openDesk',20,56,60,34,'action') : h('r10_readPolybius',24,61,24,16,'action') + (!has('r10_monocle_taken') ? h('r10_takeMonocle',54,60,22,18,'grab') : '');
+      if (v === 'bullion') return !has('r10_loupe_in') ? h('r10_holdLoupe',36,36,28,34,'action') : h('r10_inspectBullion',36,36,28,34,'action');
+      if (v === 'scale') return !has('r10_scale_open') ? h('r10_openScalePuzzle',26,14,48,68,'action') : h('r10_readScalePlaque',44,72,11,10,'action') + (!has('r10_blade_taken') ? h('r10_takeKeyBlade',55,68,14,13,'grab') : '');
+      if (v === 'terminal') {
+        if (!has('r10_term_open')) return h('r10_openTermKeypad',68,46,20,42,'action');
+        return (!has('r10_card_taken') ? h('r10_takeDirectorCard',22,68,18,18,'grab') : '') + (!has('r10_bow_taken') ? h('r10_takeKeyBow',41,68,18,18,'grab') : '');
+      }
+      if (v === 'door') {
+        if (has('r10_door_open')) return h('finishEscape',28,10,44,82,'action');
+        let o = '';
+        if (!has('r10_card_in')) o += h('r10_scanDirectorCard',42,3,16,14,'action');
+        if (!has('r10_key_in')) o += h('r10_insertVaultKey',43,82,14,16,'action');
+        else if (!has('r10_key_turned')) o += h('r10_turnVaultKey',43,82,14,16,'action');
+        o += h('r10_turnVaultWheel',34,32,32,36,'action');
+        return o;
+      }
+    }
     return '';
   }
 
@@ -651,6 +985,94 @@
       if (!has('r4_card_taken')) return { text: L('Take the RFID Keycard inside the open vault.', '取出电子保险箱里的金黑门禁卡。'), spot: { view: 'vault', x: 60, y: 52 } };
       if (!has('r4_card_in')) return { text: L('Zoom to the penthouse exit door, pick RFID Keycard, and tap the glowing scanner.', '点大门放大，选中「金黑门禁卡」刷右侧发光读卡器。'), spot: { view: 'room', x: 90, y: 52 } };
       return { text: L('Green light is ON! Tap the door handle to swing open the penthouse door!', '绿灯亮了！再点门把手推开大门逃脱！'), spot: { view: 'door', x: 45, y: 65 } };
+    }
+    if (r === 5) {
+      if (!has('r5_crate_open')) return { text: L('Zoom into the wooden harvest crate on the left floor and lift its lid.', '点左下角葡萄园木箱放大并掀开箱盖。'), spot: { view: 'room', x: 14, y: 80 } };
+      if (!has('r5_corkscrew_taken')) return { text: L('Grab the Brass Corkscrew in the straw and read the Roman vintage ledger on the left.', '拾取稻草里的黄铜开瓶器，并阅读左侧罗马年份酒账。'), spot: { view: 'crate', x: 56, y: 28 } };
+      if (!has('r5_bottle_corkscrew') && !has('r5_bottle_open')) return { text: L('Zoom into the tall wine rack, pick Corkscrew in toolbox, and screw it into the gold-foil bottle.', '点酒架放大，选中「黄铜开瓶器」旋入金色锡箔酒瓶塞。'), spot: { view: 'room', x: 32, y: 50 } };
+      if (!has('r5_bottle_open')) return { text: L('Tap the inserted corkscrew again to pull the cork and reveal the extraction rule.', '再点一下开瓶器旋转拔出软木塞，取出解码规则纸卷。'), spot: { view: 'bottle', x: 50, y: 22 } };
+      if (!has('r5_strongbox_open')) return { text: L('Roman years sorted: 1984(4), 1987(7), 1991(1), 1993(3) → units 4713 reversed = 3174! Enter 3174 on the strongbox.', '罗马年份排序：1984(4)、1987(7)、1991(1)、1993(3) → 个位 4713 倒序为 3174！'), spot: { view: 'room', x: 70, y: 68 } };
+      if (!has('r5_wrench_taken')) return { text: L('Take the Iron Spigot Wrench from inside the open strongbox.', '拾取打开的铁箱里的桶阀铁扳手。'), spot: { view: 'strongbox', x: 44, y: 30 } };
+      if (!has('r5_barrel_wrench') && !has('r5_barrel_open')) return { text: L('Zoom into the giant oak barrel, pick Iron Wrench, and clamp it onto the brass spigot.', '点橡木大酒桶放大，选中「桶阀铁扳手」卡住底部黄铜龙头。'), spot: { view: 'room', x: 52, y: 66 } };
+      if (!has('r5_barrel_open')) return { text: L('Tap the clamped wrench to turn the spigot and swing open the secret barrel hatch!', '再点一下扳手用力扭动，打开橡木桶正面隐藏圆门！'), spot: { view: 'barrel', x: 51, y: 74 } };
+      if (!has('r5_key_taken')) return { text: L('Pick up the forged-iron Cellar Key inside the hollow oak barrel.', '拾取空心橡木桶里的酒窖铁钥匙。'), spot: { view: 'barrel', x: 50, y: 57 } };
+      if (!has('r5_door_key_in')) return { text: L('Zoom into the arched cellar gate on the right, pick Cellar Key, and insert it.', '点右侧拱石酒窖大门放大，选中「酒窖铁钥匙」插入锁孔。'), spot: { view: 'room', x: 89, y: 54 } };
+      return { text: L('Tap the inserted Cellar Key to turn it and escape into the Tuscan vineyard!', '再点一次插在锁孔里的钥匙转动开门逃脱！'), spot: { view: 'door', x: 39, y: 58 } };
+    }
+    if (r === 6) {
+      if (!has('r6_curtain_open')) return { text: L('Zoom into the closed burgundy velvet curtains on the left and pull them open.', '点左侧丝绒窗帘放大并拉开。'), spot: { view: 'room', x: 16, y: 40 } };
+      if (!has('r6_punch_taken')) return { text: L('Grab the Ticket Punch on the right sill and read the Alpine Timetable on the left.', '拾取右侧窗台上的检票钳，并查看左侧时刻表。'), spot: { view: 'curtain', x: 59, y: 89 } };
+      if (!has('r6_cloche_open')) return { text: L('Zoom into the silver dining cloche on the white tablecloth and lift it.', '点白色餐桌上的银质餐盖放大并掀开。'), spot: { view: 'room', x: 27, y: 68 } };
+      if (!has('r6_barkey_taken')) return { text: L('Pick up the brass Bar Key resting on the porcelain dinner plate.', '拾取瓷盘里的黄铜吧台小钥匙。'), spot: { view: 'cloche', x: 55, y: 65 } };
+      if (!has('r6_suitcase_open')) return { text: L('Zoom into the vintage leather suitcase on the red banquette and open it.', '点丝绒卡座上的复古皮箱放大并打开。'), spot: { view: 'room', x: 47, y: 66 } };
+      if (!has('r6_ticket_taken')) return { text: L('Take the unpunched First-Class Train Ticket from inside the suitcase.', '拾取皮箱里的头等车票。'), spot: { view: 'suitcase', x: 50, y: 61 } };
+      if (!has('r6_ticket_punched')) return { text: L('Tap 🔍 on 1st Ticket in your toolbox, then pick Ticket Punch in the right rail and tap the ticket!', '点道具栏「头等车票」右上角 🔍，再选右侧「列车检票钳」直接点击车票打孔！'), spot: null };
+      if (!has('r6_bar_key_in') && !has('r6_bar_open')) return { text: L('Zoom into the tall mahogany bar cabinet, pick Bar Key, and insert it.', '点高大的红木吧台柜放大，选中「吧台小钥匙」插进锁孔。'), spot: { view: 'room', x: 66, y: 50 } };
+      if (!has('r6_bar_open')) return { text: L('Tap the inserted Bar Key again to unlock and open the mahogany bar cabinet.', '再点一下钥匙转动打开红木吧台柜。'), spot: { view: 'bar', x: 37, y: 54 } };
+      if (!has('r6_lockbox_open')) return { text: L('Arrivals: Vienna 20:15, Zurich 23:40, Milan 02:20, Venice 04:10. Return minutes tens-digits = 1241!', '各站到达：维也纳20:15、苏黎世23:40、米兰02:20、威尼斯04:10。返程分钟十位为 1241！'), spot: { view: 'bar', x: 50, y: 74 } };
+      if (!has('r6_ckey_taken')) return { text: L('Grab the brass Carriage Master Key from the unlocked conductor lockbox.', '拾取密码盒里弹出的车厢通行钥匙。'), spot: { view: 'bar', x: 50, y: 68 } };
+      if (!has('r6_door_key_in')) return { text: L('Zoom into the mahogany corridor door on the right, pick Carriage Key, and insert it.', '点最右侧车厢走廊门放大，选中「车厢通行钥匙」插入锁孔。'), spot: { view: 'room', x: 85, y: 52 } };
+      return { text: L('Tap the inserted Carriage Key to turn & open the Orient Express corridor door!', '再点一下钥匙转动打开东方快车走廊门！'), spot: { view: 'door', x: 64, y: 35 } };
+    }
+    if (r === 7) {
+      if (!has('r7_bench_open')) return { text: L('Zoom into the oak workbench on the left and pull open its drawer.', '点左侧钟表匠橡木工作台放大并拉开抽屉。'), spot: { view: 'room', x: 15, y: 72 } };
+      if (!has('r7_tweezers_taken')) return { text: L('Take the Steel Tweezers on the green felt and read the Drift Log notebook on the left.', '拾取绿色绒垫上的精密钢镊子，并阅读左侧走时误差日志。'), spot: { view: 'bench', x: 59, y: 77 } };
+      if (!has('r7_tray_open')) return { text: L('Zoom into the glass bell-jar on the center-left table and lift the dome.', '点中左侧桌上的玻璃钟罩放大并揭开。'), spot: { view: 'room', x: 40, y: 60 } };
+      if (!has('r7_gear_taken')) return { text: L('Pick Steel Tweezers in your toolbox first, then tap the tiny Brass Escapement Gear.', '先在右侧选中「精密钢镊子」，再点击绒垫上的黄铜擒纵齿轮夹取。'), spot: { view: 'tray', x: 61, y: 64 } };
+      if (!has('r7_clock_open')) return { text: L('Zoom into the wall pendulum clock and swing open its glass door.', '点墙上的古董摆钟放大并打开玻璃门。'), spot: { view: 'room', x: 50, y: 32 } };
+      if (!has('r7_gear_in')) return { text: L('Pick Brass Gear in your toolbox and seat it into the exposed brass gear movement.', '选中「黄铜擒纵齿轮」装入表盘右侧裸露机芯中。'), spot: { view: 'clock', x: 58, y: 35 } };
+      if (!has('r7_clock_running')) return { text: L('Tap the gear movement and mount the 3 gears in ascending tooth order: 6T → 8T → 12T.', '点齿轮机芯，按齿数从小到大依次装入：6T → 8T → 12T。'), spot: { view: 'clock', x: 58, y: 35 } };
+      if (!has('r7_chestkey_taken')) return { text: L('Take the Chest Key from the popped-open bottom drawer (and tap the clock face to inspect the mirror dial!).', '拾取摆钟底部弹出的工具箱钥匙（并点击钟面查看镜像时间）。'), spot: { view: 'clock', x: 58, y: 86 } };
+      if (!has('r7_chest_key_in') && !has('r7_chest_open')) return { text: L('Zoom into the mahogany tool chest, pick Chest Key, and insert it.', '点红木多屉工具箱放大，选中「工具箱钥匙」插入顶锁孔。'), spot: { view: 'room', x: 62, y: 66 } };
+      if (!has('r7_chest_open')) return { text: L('Tap the inserted Chest Key to open the tool chest lid.', '再点一下钥匙转动掀开工具箱盖。'), spot: { view: 'chest', x: 50, y: 22 } };
+      if (!has('r7_chrono_open')) return { text: L('Mirrored dial reads 08:25 → horizontally un-mirrored = 03:35 → minus +18 min fast drift = 03:17! Enter 0317.', '镜像表盘显示 08:25 → 左右翻转还原为 03:35 → 减去快走的 18 分钟 = 03:17！'), spot: { view: 'chest', x: 50, y: 16 } };
+      if (!has('r7_akey_taken')) return { text: L('Take the ornate Swiss Atelier Key from the unlocked chronometer box.', '拾取天文台密码盒弹出的工坊大门钥匙。'), spot: { view: 'chest', x: 59, y: 16 } };
+      if (!has('r7_door_key_in')) return { text: L('Zoom into the oak workshop door on the right, pick Atelier Key, and insert it.', '点右侧橡木大门放大，选中「工坊大门钥匙」插入锁孔。'), spot: { view: 'room', x: 82, y: 52 } };
+      return { text: L('Tap the inserted Atelier Key to turn & step out into the Swiss Alpine lane!', '再点一下钥匙转动打开瑞士工坊大门！'), spot: { view: 'door', x: 39, y: 58 } };
+    }
+    if (r === 8) {
+      if (!has('r8_easel_open')) return { text: L('Zoom into the cloth-draped easel in the center and pull off the dropcloth.', '点中央盖布画架放大，扯下防尘亚麻布。'), spot: { view: 'room', x: 36, y: 48 } };
+      if (!has('r8_cart_open')) return { text: L('Zoom into the wooden taboret cart on the left and pull open its drawer.', '点左侧画家调色推车放大并拉开抽屉。'), spot: { view: 'room', x: 16, y: 72 } };
+      if (!has('r8_knife_taken')) return { text: L('Grab the steel Palette Knife inside the cart drawer and read the Pigment Ledger on the left.', '拾取抽屉里的调色刮刀，并阅读左侧颜料调配手记。'), spot: { view: 'cart', x: 66, y: 65 } };
+      if (!has('r8_crate_prying') && !has('r8_crate_open')) return { text: L('Zoom into the wooden shipping crate on the floor, pick Palette Knife, and wedge its wax seal.', '点地板上的蜡封木箱放大，选中「调色刮刀」楔入红蜡封口。'), spot: { view: 'room', x: 56, y: 76 } };
+      if (!has('r8_crate_open')) return { text: L('Tap the wedged Palette Knife again to pry open the shipping crate.', '再点一下调色刮刀撬开木箱盖。'), spot: { view: 'crate', x: 50, y: 55 } };
+      if (!has('r8_turp_taken')) return { text: L('Pick up the amber bottle of Turpentine solvent inside the open crate.', '拾取木箱木屑里的琥珀瓶松节油溶剂。'), spot: { view: 'crate', x: 50, y: 44 } };
+      if (!has('r8_box_solvent') && !has('r8_box_clean')) return { text: L('Zoom into the paint-splattered brick wall safe, pick Turpentine, and pour it over the white paint.', '点砖墙上沾满白漆的保险箱放大，选中「松节油溶剂」浇在上面。'), spot: { view: 'room', x: 70, y: 66 } };
+      if (!has('r8_box_clean')) return { text: L('Tap the solvent-soaked wall safe again to wipe off all the dried paint!', '再点一下保险箱把溶解的白油漆擦拭干净！'), spot: { view: 'lockbox', x: 50, y: 48 } };
+      if (!has('r8_box_unlocked')) return { text: L('Canvas counts: 3 Red, 4 Blue, 5 Yellow, 2 Black → 🟠3+5=8, 🟢4+5=9, 🟣3+4=7, ⚫5-2=3 → Enter 8973!', '画布统计：红3、蓝4、黄5、黑2 → 🟠8 🟢9 🟣7 ⚫3 → 输入 8973！'), spot: { view: 'lockbox', x: 50, y: 48 } };
+      if (!has('r8_lkey_taken')) return { text: L('Grab the black forged-iron Loft Key from the unlocked brick wall safe.', '拾取墙上保险箱弹出的阁楼铁钥匙。'), spot: { view: 'lockbox', x: 50, y: 68 } };
+      if (!has('r8_door_key_in')) return { text: L('Zoom into the matte-black steel loft door on the right, pick Loft Key, and insert it.', '点右侧黑钢阁楼大门放大，选中「阁楼铁钥匙」插进锁孔。'), spot: { view: 'room', x: 85, y: 56 } };
+      return { text: L('Tap the inserted Loft Key to swing open the steel door onto Montmartre rooftops!', '再点一下钥匙转动打开黑钢大门！'), spot: { view: 'door', x: 39, y: 55 } };
+    }
+    if (r === 9) {
+      if (!has('r9_trowel_taken')) return { text: L('Zoom into the wooden potting bench on the left to grab the Trowel and read the 4-Plant Sunlight Riddle.', '点左侧园艺台放大，拾取黄铜花铲并阅读四植日照逻辑手记。'), spot: { view: 'room', x: 14, y: 72 } };
+      if (!has('r9_pot_digging') && !has('r9_pot_open')) return { text: L('Zoom into the large white orchid ceramic planter, pick Trowel, and plunge it into the soil.', '点大白兰花陶盆放大，选中「黄铜花铲」插进盆土。'), spot: { view: 'room', x: 38, y: 68 } };
+      if (!has('r9_pot_open')) return { text: L('Tap the trowel again to excavate the buried wrought-iron crank!', '再点一下花铲挖出土里埋着的铁摇柄！'), spot: { view: 'pot', x: 49, y: 62 } };
+      if (!has('r9_crank_taken')) return { text: L('Pick up the heavy Vent Crank from the excavated soil hollow.', '拾取泥土洞里的天窗摇柄。'), spot: { view: 'pot', x: 49, y: 64 } };
+      if (!has('r9_crank_in') && !has('r9_vent_open')) return { text: L('Zoom into the center iron pillar gearbox, pick Vent Crank, and mount it on the square shaft.', '点中央铁柱齿轮箱放大，选中「天窗摇柄」装上方轴。'), spot: { view: 'room', x: 50, y: 56 } };
+      if (!has('r9_vent_open')) return { text: L('Tap the mounted Vent Crank to crank open the glass roof vents & pop the lower hatch!', '再点一下摇柄摇开天窗，同时弹开下方暗格！'), spot: { view: 'vent', x: 50, y: 54 } };
+      if (!has('r9_valve_taken')) return { text: L('Grab the round Copper Valve wheel inside the opened lower pillar hatch.', '拾取铁柱暗格里的红铜水阀轮。'), spot: { view: 'vent', x: 48, y: 83 } };
+      if (!has('r9_valve_in') && !has('r9_fountain_filled')) return { text: L('Zoom into the dry marble wall fountain, pick Copper Valve, and mount it onto the upper brass stem.', '点干涸大理石喷泉放大，选中「红铜水阀轮」装上阀杆。'), spot: { view: 'room', x: 62, y: 66 } };
+      if (!has('r9_fountain_filled')) return { text: L('Tap the mounted Copper Valve to rotate the 3×3 copper pipes into a continuous path from top-left IN to bottom-right SPOUT!', '点红铜水阀打开 3×3 管网，旋转水管从左上进水口一路连到右下出水口！'), spot: { view: 'fountain', x: 56, y: 24 } };
+      if (!has('r9_capsule_open')) return { text: L('Algebra: Fern=F, Bonsai=2F, Orchid=3F, Cactus=3F+3; 9F+3=21 → F=2, B=4, O=6, C=9 → Enter 2469!', '设蕨=F，盆景=2F，兰=3F，仙人掌=3F+3，总和 9F+3=21 → 2、4、6、9 → 胶囊输入 2469！'), spot: { view: 'fountain', x: 53, y: 70 } };
+      if (!has('r9_gkey_taken')) return { text: L('Take the Victorian Gate Key from the opened floating brass capsule.', '拾取黄铜胶囊里弹出的温室铁门钥匙。'), spot: { view: 'fountain', x: 52, y: 69 } };
+      if (!has('r9_door_key_in')) return { text: L('Zoom into the wrought-iron double conservatory gates, pick Gate Key, and insert it.', '点右侧维多利亚锻铁花门放大，选中「温室铁门钥匙」插进锁孔。'), spot: { view: 'room', x: 84, y: 54 } };
+      return { text: L('Tap the inserted Gate Key to swing open the conservatory gates!', '再点一下钥匙转动推开温室花门！'), spot: { view: 'door', x: 53, y: 64 } };
+    }
+    if (r === 10) {
+      if (!has('r10_desk_open')) return { text: L('Zoom into the Bank Director marble desk on the left and open its center drawer.', '点左侧银行行长办公桌放大，拉开中间抽屉。'), spot: { view: 'room', x: 15, y: 68 } };
+      if (!has('r10_monocle_taken')) return { text: L('Take the Gold Monocle Loupe on the right and inspect the 4×4 Polybius Matrix on the left.', '拾取右侧金框放大镜，并查看左侧 4×4 密码矩阵。'), spot: { view: 'desk', x: 64, y: 69 } };
+      if (!has('r10_loupe_in')) return { text: L('Zoom into the gold bullion display case, pick Gold Loupe, and hold it over the gold bar.', '点金条展示柜放大，选中「金框放大镜」对准金条。'), spot: { view: 'room', x: 34, y: 66 } };
+      if (!has('r10_bullion_read')) return { text: L('Tap the positioned 10× Loupe to read micro-coordinates B3 · D1 · A4 (Matrix lookup: 7 · 4 · 1).', '再点一下放大镜读取微雕坐标 B3 · D1 · A4（对照矩阵得 7 · 4 · 1）。'), spot: { view: 'bullion', x: 50, y: 52 } };
+      if (!has('r10_scale_open')) return { text: L('Zoom into the brass balance scale. Balance BOTH pans at 75g: put 7g + 15g on LEFT (53+7+15=75g) and 28g + 47g on RIGHT (75g)!', '点黄铜天平放大！双盘对冲：7g+15g 放左盘（75g），28g+47g 放右盘（75g）！'), spot: { view: 'room', x: 49, y: 62 } };
+      if (!has('r10_blade_taken')) return { text: L('Take the Titanium Key Blade from the scale drawer and read the plaque (Digit 4 = 75 − 67 = 8).', '拾取天平暗格里的钛钢钥匙齿杆，并看左侧铭牌（第 4 位 = 75 − 67 = 8）。'), spot: { view: 'scale', x: 61, y: 74 } };
+      if (!has('r10_term_open')) return { text: L('Zoom into the wall security shutter terminal and enter 7418 (B3=7, D1=4, A4=1, Scale=8).', '点墙上安全卷帘门终端放大，输入 7418。'), spot: { view: 'room', x: 59, y: 42 } };
+      if (!has('r10_card_taken') || !has('r10_bow_taken')) return { text: L('Collect BOTH the Silver Director Card and the Brass Key Grip Bow from the open security alcove!', '从打开的丝绒安全暗格里拿走「行长门禁卡」和「雕花钥匙握柄」！'), spot: { view: 'terminal', x: 40, y: 78 } };
+      if (!has('r10_key_forged')) return { text: L('Tap 🔍 on Key Blade in your toolbox, then pick Key Grip Bow in the right rail and tap the blade to forge the Vault Key!', '点道具栏「钛钢钥匙齿杆」右上角 🔍，再选右侧「雕花钥匙握柄」点击齿杆拼装金库总钥匙！'), spot: null };
+      if (!has('r10_card_in')) return { text: L('Zoom into the circular bank vault door, pick Director Card, and scan the glowing top slot!', '点圆形大金库门放大，选中「行长门禁卡」刷最顶部红灯读卡槽！'), spot: { view: 'room', x: 83, y: 52 } };
+      if (!has('r10_key_in')) return { text: L('Pick your forged Vault Key in the right toolbox and insert it into the heavy bottom keyhole!', '选中拼装好的「金库总钥匙」插进圆形大门最底部的重型锁孔！'), spot: { view: 'door', x: 50, y: 90 } };
+      if (!has('r10_key_turned')) return { text: L('Tap the inserted Vault Master Key at the bottom to turn & retract the heavy mechanical bolts!', '再点一下底部的金库总钥匙转动收回机械锁栓！'), spot: { view: 'door', x: 50, y: 90 } };
+      return { text: L('Both locks are clear! Tap the grand spoked brass wheel in the center of the vault door to swing it open!', '上下双锁已全部解除！点击大金库门正中央的黄铜转轮推开大门通关！'), spot: { view: 'door', x: 50, y: 50 } };
     }
     return { text: '', spot: null };
   }
@@ -808,12 +1230,212 @@
         </div>
       </div></div>`;
     }
+    if (state.overlay === 'inspectTicket') {
+      const punched = has('r6_ticket_punched'), holdP = state.selected === 'ticketPunch', hasP = state.inv.includes('ticketPunch');
+      const tip = punched ? `<div style="font-size:12.5px;color:var(--ok);font-weight:600;text-align:center;">${L('✓ Mask punched! Cross-reference with the Alpine Window Timetable to compute the 4 digits.','✓ 规则已显现！结合车窗时刻表算出各站到达时间，提取 4 位密码。')}</div>`
+        : holdP ? `<div style="font-size:13px;color:var(--gold);font-weight:700;text-align:center;">${L('✋ Holding Ticket Punch — tap directly on the ticket above!','✋ 已手持检票钳 — 直接点击上方车票打孔！')}</div>`
+        : hasP ? `<div style="font-size:12.5px;color:var(--gold);text-align:center;">${L('Pick Ticket Punch from the right toolbox first, then tap the ticket!','请先点右侧工具箱选中「列车检票钳」，再点击上方车票！')}</div>`
+        : `<div style="font-size:12.5px;color:var(--muted);text-align:center;">${L('Find the Conductor Ticket Punch behind the burgundy window curtains first.','先去拉开车窗绒布窗帘寻找列车长检票钳。')}</div>`;
+      return `<div class="overlay" data-act="closeOverlay"><div class="modal-box">
+        <div class="modal-hd"><strong>🎫 ${L('Orient Express First-Class Ticket','东方快车头等车票')}</strong><button class="top-btn" data-act="closeOverlay">✕</button></div>
+        <div class="modal-bd">
+          <div class="ticket-card ${holdP && !punched ? 'ready' : ''}" data-act="punchTicket">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span style="font-size:10.5px;font-weight:800;letter-spacing:1.8px;color:#73401f;">ORIENT EXPRESS · 1928</span>
+              <span style="font-size:10px;font-weight:800;padding:3px 8px;border-radius:999px;background:${punched ? 'rgba(34,197,94,.22)' : 'rgba(115,64,31,.15)'};color:${punched ? '#1e7333' : '#73401f'};">${punched ? L('MASK PUNCHED ★','已打孔显影 ★') : L('UNPUNCHED','未打孔')}</span>
+            </div>
+            <div style="height:1px;background:rgba(115,64,31,.25);"></div>
+            <div class="ticket-stops">
+              ${['VENICE','MILAN','ZURICH','VIENNA'].map(st => `<div>
+                <div style="font-size:9px;font-weight:800;color:#663d1f;">${st}</div>
+                <div class="ticket-hole ${punched ? 'punched' : ''}">${punched ? 'HH:M•' : '•'}</div>
+              </div>`).join('')}
+            </div>
+            <div style="font-family:Georgia,serif;font-size:12.5px;line-height:1.5;text-align:center;white-space:pre-line;">${punched
+              ? L('RETURN ORDER (Venice → Milan → Zurich → Vienna)\nExtract the MINUTES TENS-DIGIT of each station arrival time!','返程顺序（威尼斯 → 米兰 → 苏黎世 → 维也纳）\n读取每站到达时间的「分钟十位数字」作为 4 位密码！')
+              : L('Punch this ticket with a Conductor Ticket Punch to reveal the hidden cipher mask!','用列车长检票钳打孔，显影隐藏的时刻表密码提取规则！')}</div>
+          </div>
+          ${tip}
+          <button class="btn-secondary" data-act="closeOverlay">${L('Close','关闭')}</button>
+        </div>
+      </div></div>`;
+    }
+    if (state.overlay === 'inspectKeyBlade') {
+      const forged = has('r10_key_forged'), holdB = state.selected === 'keyBow', hasB = state.inv.includes('keyBow');
+      const tip = forged ? `<div style="font-size:12.5px;color:var(--ok);font-weight:600;text-align:center;">${L('✓ Vault Master Key added to your toolbox! Ready for the circular bank vault door.','✓ 金库总钥匙已收入右侧工具箱！可以去开圆形大金库门了。')}</div>`
+        : holdB ? `<div style="font-size:13px;color:var(--gold);font-weight:700;text-align:center;">${L('✋ Holding Key Grip Bow — tap the Titanium Blade above to lock together!','✋ 已手持雕花钥匙握柄 — 直接点击上方钛钢齿杆合体组装！')}</div>`
+        : hasB ? `<div style="font-size:12.5px;color:var(--gold);text-align:center;">${L('Pick Key Grip Bow in the right toolbox first, then tap the blade above!','请先点右侧工具箱选中「雕花钥匙握柄」，再点击上方齿杆拼装！')}</div>`
+        : `<div style="font-size:12.5px;color:var(--muted);text-align:center;">${L('Unlock the wall security shutter terminal first to find the matching Brass Key Grip Bow.','先输入密码打开墙上的安全卷帘门，找到配套的黄铜钥匙握柄。')}</div>`;
+      return `<div class="overlay" data-act="closeOverlay"><div class="modal-box">
+        <div class="modal-hd"><strong>🔑 ${L('Titanium Key Blade Assembly','金库总钥匙拼装')}</strong><button class="top-btn" data-act="closeOverlay">✕</button></div>
+        <div class="modal-bd">
+          <div class="lamp-box ${forged ? 'lit' : (holdB ? 'ready' : '')}" data-act="assembleVaultKey">
+            <img src="img/props/${forged ? 'prop_vault_master_key' : 'prop_key_blade'}.png" alt="" style="width:94px;height:94px;object-fit:contain;filter:drop-shadow(0 6px 14px rgba(0,0,0,0.65));" />
+            <div style="font-size:12px;font-weight:700;text-align:center;padding:0 12px;color:${forged ? 'var(--ok)' : 'var(--muted)'};">${forged
+              ? L('COMPLETE VAULT MASTER KEY FORGED!','钛钢黄铜金库总钥匙已拼装完成！')
+              : L('Machined Titanium Blade — Missing Brass Grip Bow','精密钛钢钥匙齿杆 — 缺少黄铜雕花握柄')}</div>
+          </div>
+          ${tip}
+          <button class="btn-secondary" data-act="closeOverlay">${L('Close','关闭')}</button>
+        </div>
+      </div></div>`;
+    }
+    if (state.overlay === 'gearRatio') {
+      const gears = [[12,'12T Large Wheel','12 齿大主轮',38],[6,'6T Small Pinion','6 齿小主动轮',24],[8,'8T Medium Idler','8 齿中过渡轮',31]];
+      return `<div class="overlay" data-act="closeOverlay"><div class="modal-box" style="max-width:420px;">
+        <div class="modal-hd"><strong>⚙️ ${L('Escapement Gear Train','座钟擒纵齿轮传动组')}</strong><button class="top-btn" data-act="closeOverlay">✕</button></div>
+        <div class="modal-bd">
+          <div style="font-size:12.5px;color:var(--muted);text-align:center;">${L('Mount the 3 brass gears onto spindles 1 → 2 → 3 in ascending torque order (fewest → most teeth).','按扭矩传动比（齿数由少到多）将 3 枚黄铜齿轮依次装上 1 → 2 → 3 号主轴。')}</div>
+          <div style="display:flex;gap:8px;">
+            ${[0,1,2].map(i => `<span style="padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.07);font-family:ui-monospace,Menlo,monospace;font-size:12.5px;font-weight:800;color:${i < state.gearOrder.length ? 'var(--gold)' : 'var(--muted)'};">${i+1}: ${i < state.gearOrder.length ? state.gearOrder[i]+'T' : '—'}</span>`).join('')}
+          </div>
+          <div class="gear-grid">
+            ${gears.map(([t,en,zh,sz]) => {
+              const used = state.gearOrder.includes(t);
+              return `<button class="gear-card ${used?'used':''}" data-act="gear:${t}" ${used?'disabled':''}>
+                <div style="font-size:${sz}px;line-height:1;">⚙️</div>
+                <strong style="font-family:ui-monospace,Menlo,monospace;font-size:15px;">${t}T</strong>
+                <span style="font-size:10px;color:var(--muted);text-align:center;">${L(en,zh)}</span>
+              </button>`;
+            }).join('')}
+          </div>
+          <div style="display:flex;gap:10px;">
+            <button class="btn-secondary" data-act="gearReset">${L('Reset Gears','重置齿轮')}</button>
+            <button class="btn-secondary" data-act="closeOverlay">${L('Close','关闭')}</button>
+          </div>
+        </div>
+      </div></div>`;
+    }
+    if (state.overlay === 'mirrorClock') {
+      const ticks = Array.from({ length: 12 }, (_, h) => {
+        const major = h % 3 === 0;
+        return `<div class="clock-tick" style="width:${major?4:2}px;height:${major?15:9}px;margin-left:${major?-2:-1}px;margin-top:${major?-7.5:-4.5}px;transform:rotate(${h*30}deg) translateY(-90px);"></div>`;
+      }).join('');
+      return `<div class="overlay" data-act="closeOverlay"><div class="modal-box" style="max-width:400px;">
+        <div class="modal-hd"><strong>🕰️ ${L('Mirrored Pendulum Clock Face','水平镜像古董座钟表盘')}</strong><button class="top-btn" data-act="closeOverlay">✕</button></div>
+        <div class="modal-bd">
+          <div class="clock-face">
+            ${ticks}
+            <div class="clock-hand" style="width:6px;height:54px;margin-left:-3px;margin-top:-54px;transform:rotate(252.5deg);"></div>
+            <div class="clock-hand" style="width:3.5px;height:78px;margin-left:-1.75px;margin-top:-78px;transform:rotate(150deg);"></div>
+            <div style="position:absolute;left:50%;top:50%;width:12px;height:12px;border-radius:50%;background:#b88a38;transform:translate(-50%,-50%);"></div>
+          </div>
+          <div style="font-size:12.5px;color:var(--muted);text-align:center;line-height:1.55;">${L('Viewed through the brass inspection mirror! Un-mirror the hands horizontally, then apply the Workbench Drift Log.','这是透过黄铜检修镜看到的镜像表盘！请先做左右水平翻转还原真实读数，再结合工作台走时误差日志校准。')}</div>
+          <button class="btn-primary" data-act="closeOverlay">${L('Step Back','收回检修镜')}</button>
+        </div>
+      </div></div>`;
+    }
+    if (state.overlay === 'easelGuide') {
+      const R='#d93833', Y='#f0c72e', B='#2e6bc7', K='#242429', C='#ede6d6';
+      const cells = [R,Y,B,K, B,Y,R,Y, Y,B,K,R, B,Y,C,C];
+      return `<div class="overlay" data-act="closeOverlay"><div class="modal-box" style="max-width:400px;">
+        <div class="modal-hd"><strong>🎨 ${L('Unveiled Montmartre Canvas','揭幕的蒙马特几何油画')}</strong><button class="top-btn" data-act="closeOverlay">✕</button></div>
+        <div class="modal-bd">
+          <div class="canvas-frame"><div class="canvas-grid">${cells.map(c => `<div class="canvas-cell" style="background:${c};"></div>`).join('')}</div></div>
+          <div style="font-size:12.5px;color:var(--muted);text-align:center;line-height:1.55;">${L('Count the painted Red, Blue, Yellow, and Black squares (ignore bare cream linen), then apply the Pigment Ledger!','仔细数清红、蓝、黄、黑四色油彩方格的数量（忽略空白亚麻底布），再结合画车里的颜料调配手记计算！')}</div>
+          <button class="btn-primary" data-act="closeOverlay">${L('Close Canvas','收起画布')}</button>
+        </div>
+      </div></div>`;
+    }
+    if (state.overlay === 'pipeRouter') {
+      const wet = getPressurizedPipes();
+      return `<div class="overlay" data-act="closeOverlay"><div class="modal-box" style="max-width:420px;">
+        <div class="modal-hd"><strong>🔧 ${L('Conservatory Copper Pipe Grid','温室大理石喷泉红铜管网')}</strong><button class="top-btn" data-act="closeOverlay">✕</button></div>
+        <div class="modal-bd">
+          <div style="font-size:12.5px;color:var(--muted);text-align:center;">${L('Tap copper pipe tiles to rotate 90° and route water from INLET (top-left) to SPOUT (bottom-right)!','点击红铜水管旋转 90°，将左上角进水口与右下角喷泉出水口连通！')}</div>
+          <div style="display:flex;justify-content:space-between;width:252px;font-size:11px;font-weight:800;">
+            <span style="color:#59d1ff;">💧 IN →</span><span style="color:#59eb9c;">→ SPOUT ⛲</span>
+          </div>
+          <div class="pipe-grid">
+            ${Array.from({ length: 9 }, (_, idx) => {
+              const m = pipeMask(idx), isWet = wet.has(idx);
+              let arms = '';
+              if (m & 1) arms += `<div class="pipe-arm" style="left:33px;top:0;width:14px;height:40px;"></div>`;
+              if (m & 4) arms += `<div class="pipe-arm" style="left:33px;bottom:0;width:14px;height:40px;"></div>`;
+              if (m & 8) arms += `<div class="pipe-arm" style="left:0;top:33px;width:40px;height:14px;"></div>`;
+              if (m & 2) arms += `<div class="pipe-arm" style="right:0;top:33px;width:40px;height:14px;"></div>`;
+              return `<button class="pipe-tile ${isWet?'wet':''}" data-act="pipe:${idx}">${arms}<div class="pipe-hub"></div></button>`;
+            }).join('')}
+          </div>
+          <button class="btn-secondary" data-act="closeOverlay">${L('Close','关闭')}</button>
+        </div>
+      </div></div>`;
+    }
+    if (state.overlay === 'polybiusMatrix') {
+      const rows = [['A',['5','9','2','1']],['B',['3','8','7','6']],['C',['0','6','4','9']],['D',['4','2','5','3']]];
+      return `<div class="overlay" data-act="closeOverlay"><div class="modal-box" style="max-width:400px;">
+        <div class="modal-hd"><strong>📊 ${L("Bank Director's Polybius Matrix",'银行行长 4×4 密码对照矩阵')}</strong><button class="top-btn" data-act="closeOverlay">✕</button></div>
+        <div class="modal-bd">
+          <div class="polybius-box"><div class="polybius-grid">
+            <div></div><div class="poly-hd">1</div><div class="poly-hd">2</div><div class="poly-hd">3</div><div class="poly-hd">4</div>
+            ${rows.map(([rk, vals]) => `<div class="poly-hd">${rk}</div>${vals.map(v => `<div class="poly-cell">${v}</div>`).join('')}`).join('')}
+          </div></div>
+          <div style="font-size:12.5px;color:var(--muted);text-align:center;">${L('Cross-reference Row (A–D) and Column (1–4) coordinates engraved on the gold bullion bar.','用金框放大镜读取金条上的行列坐标（A–D 行，1–4 列），在本矩阵中查出前三位终端密码。')}</div>
+          <button class="btn-primary" data-act="closeOverlay">${L('Put Down Matrix','收起矩阵')}</button>
+        </div>
+      </div></div>`;
+    }
+    if (state.overlay === 'bullionMagnify') {
+      return `<div class="overlay" data-act="closeOverlay"><div class="modal-box" style="max-width:390px;">
+        <div class="modal-hd"><strong>🧐 ${L('10× Loupe · Bullion Coordinates','10 倍放大镜 · 金条微雕坐标')}</strong><button class="top-btn" data-act="closeOverlay">✕</button></div>
+        <div class="modal-bd">
+          <div class="bullion-lens">
+            <div style="font-size:10px;font-weight:800;letter-spacing:2px;opacity:.75;">FINE GOLD 999.9</div>
+            <div style="font-family:ui-monospace,Menlo,monospace;font-size:30px;font-weight:900;">B3 · D1 · A4</div>
+            <div style="font-size:9.5px;font-weight:800;letter-spacing:1.3px;opacity:.72;">MATRIX COORDS (DIGITS 1–3)</div>
+          </div>
+          <div style="font-size:12.5px;color:var(--muted);text-align:center;line-height:1.55;">${L('Micro-engraved coordinates: B3 · D1 · A4. Look them up in the Desk Polybius Matrix, then solve the Two-Pan Scale for Digit 4!','金条微雕坐标：B3 · D1 · A4！对照行长办公桌的 4×4 矩阵查出前三位密码，再平衡黄铜天平获取第 4 位！')}</div>
+          <button class="btn-primary" data-act="closeOverlay">${L('Put Down Loupe','移开放大镜')}</button>
+        </div>
+      </div></div>`;
+    }
+    if (state.overlay === 'bankerScale') {
+      const weights = [7, 15, 28, 47];
+      const leftSum = 53 + weights.reduce((s, w, i) => s + (state.scalePan[i] === -1 ? w : 0), 0);
+      const rightSum = weights.reduce((s, w, i) => s + (state.scalePan[i] === 1 ? w : 0), 0);
+      const bal = leftSum === rightSum;
+      const tilt = bal ? 0 : (rightSum < leftSum ? -11 : 11);
+      return `<div class="overlay" data-act="closeOverlay"><div class="modal-box" style="max-width:450px;">
+        <div class="modal-hd"><strong>⚖️ ${L("Mensa Two-Pan Banker's Scale",'银行家双盘减法黄铜天平')}</strong><button class="top-btn" data-act="closeOverlay">✕</button></div>
+        <div class="modal-bd">
+          <div style="font-size:12.5px;color:var(--muted);text-align:center;line-height:1.5;">${L('Left pan holds a fixed 53g bullion ingot. Tap each weight to cycle: OFF → RIGHT PAN → LEFT PAN. Balance BOTH pans equally!','左盘固定放着一块 53g 金锭。点击下方砝码在「未放 → 右盘 → 左盘」之间切换，利用双盘对冲使左右精确平衡！')}</div>
+          <div class="scale-stage">
+            <div class="scale-pans" style="transform:rotate(${tilt}deg);">
+              <div class="scale-pan ${bal?'bal':''}">
+                <span style="font-size:9.5px;font-weight:700;color:var(--muted);">${L('LEFT PAN (53g+)','左盘 (53g+)')}</span>
+                <strong style="font-family:ui-monospace,Menlo,monospace;font-size:22px;color:${bal?'var(--ok)':'var(--gold)'};">${leftSum}g</strong>
+              </div>
+              <div class="scale-pan ${bal?'bal':''}">
+                <span style="font-size:9.5px;font-weight:700;color:var(--muted);">${L('RIGHT PAN','右盘')}</span>
+                <strong style="font-family:ui-monospace,Menlo,monospace;font-size:22px;color:${bal?'var(--ok)':'#fff'};">${rightSum}g</strong>
+              </div>
+            </div>
+            <div class="scale-beam" style="transform:rotate(${tilt}deg);"></div>
+          </div>
+          <div class="weight-row">
+            ${weights.map((w, i) => {
+              const st = state.scalePan[i];
+              const cls = st === 1 ? 'right' : (st === -1 ? 'left' : '');
+              const lbl = st === 1 ? L('RIGHT →','右盘 →') : (st === -1 ? L('← LEFT','← 左盘') : L('OFF','未放'));
+              return `<button class="weight-btn ${cls}" data-act="scale:${i}">
+                <strong style="font-family:ui-monospace,Menlo,monospace;font-size:16px;">${w}g</strong>
+                <span style="font-size:9.5px;font-weight:800;">${lbl}</span>
+              </button>`;
+            }).join('')}
+          </div>
+          <button class="btn-secondary" data-act="closeOverlay">${L('Close','关闭')}</button>
+        </div>
+      </div></div>`;
+    }
     if (state.overlay === 'inspectItem' && state.overlayData) {
       const it = ITEMS[state.overlayData];
+      const visual = it.propAsset
+        ? `<img src="img/props/${it.propAsset}.png" alt="" style="width:94px;height:94px;object-fit:contain;filter:drop-shadow(0 6px 12px rgba(0,0,0,0.6));padding:6px;" />`
+        : `<div style="font-size:56px;padding:12px;">${it.ico}</div>`;
       return `<div class="overlay" data-act="closeOverlay"><div class="modal-box" style="max-width:360px;">
         <div class="modal-hd"><strong>🔍 ${T(it.name)}</strong><button class="top-btn" data-act="closeOverlay">✕</button></div>
         <div class="modal-bd">
-          <div style="font-size:56px;padding:12px;">${it.ico}</div>
+          ${visual}
           <p style="margin:0;font-size:13.5px;line-height:1.55;color:var(--muted);text-align:center;">${T(it.desc)}</p>
           <button class="btn-secondary" data-act="closeOverlay">${L('Close','关闭')}</button>
         </div>
@@ -833,11 +1455,12 @@
       </div></div>`;
     }
     if (state.overlay === 'roomMenu') {
-      return `<div class="overlay" data-act="closeOverlay"><div class="modal-box" style="max-width:560px;">
-        <div class="modal-hd"><strong>🚪 ${L('Escalating Realistic Rooms','递增难度写实密室')} (${completedRooms.size}/4)</strong><button class="top-btn" data-act="closeOverlay">✕</button></div>
-        <div class="modal-bd">
+      const ids = Object.keys(ROOMS).map(Number);
+      return `<div class="overlay" data-act="closeOverlay"><div class="modal-box" style="max-width:580px;">
+        <div class="modal-hd"><strong>🚪 ${L('Escalating Realistic Rooms','递增难度写实密室')} (${completedRooms.size}/${ids.length})</strong><button class="top-btn" data-act="closeOverlay">✕</button></div>
+        <div class="modal-bd" style="max-height:70vh;overflow-y:auto;">
           <div class="room-grid">
-            ${[1,2,3,4].map(id => {
+            ${ids.map(id => {
               const rm = ROOMS[id], done = completedRooms.has(id), cur = state.room === id;
               return `<button class="room-card ${cur?'cur':''}" data-act="switchRoom:${id}">
                 <div style="position:relative;">
@@ -856,7 +1479,9 @@
       </div></div>`;
     }
     if (state.overlay === 'victory') {
-      const rm = ROOMS[state.room], nextId = state.room < 4 ? state.room + 1 : null;
+      const totalRooms = Object.keys(ROOMS).length;
+      const rm = ROOMS[state.room], nextId = state.room < totalRooms ? state.room + 1 : null;
+      const nextPad = nextId ? String(nextId).padStart(2, '0') : '';
       return `<div class="overlay"><div class="modal-box" style="max-width:430px;text-align:center;">
         <div class="modal-bd" style="padding:26px 22px;">
           <div style="font-size:44px;">${nextId ? '🚪✨' : '🏆🔑'}</div>
@@ -865,10 +1490,10 @@
           <div style="font-size:12px;color:var(--gold);font-weight:700;">${rm.stars} · ${T(rm.diff)}</div>
           <p style="margin:0;font-size:13.5px;color:var(--muted);line-height:1.6;">${nextId
             ? L('Brilliant deduction! Ready to step into the next photorealistic room with deeper mechanisms?', '精彩解谜！准备挑战下一间难度升级、全新机关的写实密室吗？')
-            : L('Master Escapist! You conquered all 4 photorealistic rooms from Suite 408 to the Midnight Observatory!', '密室大师！你已成功征服全部 4 间递增难度写实密室！')
+            : L(`Grandmaster Escapist! You conquered all ${totalRooms} photorealistic rooms from Suite 408 to the Grand Bank Vault!`, `密室宗师！你已成功征服全部 ${totalRooms} 间递增难度硬核写实密室！`)
           }</p>
           <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">
-            ${nextId ? `<button class="btn-primary" data-act="switchRoom:${nextId}">${L(`Next: ROOM 0${nextId} →`, `下一关：第 0${nextId} 室 →`)}</button>` : ''}
+            ${nextId ? `<button class="btn-primary" data-act="switchRoom:${nextId}">${L(`Next: ROOM ${nextPad} →`, `下一关：第 ${nextPad} 室 →`)}</button>` : ''}
             <button class="btn-secondary" data-act="reset">${L('Replay','重玩')}</button>
             <button class="btn-secondary" data-act="openRooms">${L('Rooms','选关')}</button>
           </div>
@@ -878,15 +1503,150 @@
     return '';
   }
 
+  // Room 09: 3x3 Rotating Copper Pipe Router helpers (N=1, E=2, S=4, W=8)
+  const PIPE_TYPES = ['S','L','L','L','L','L','L','S','S'];
+  function pipeMask(idx) {
+    let m = PIPE_TYPES[idx] === 'S' ? 10 : 6;
+    const rot = state.pipeRots[idx] % 4;
+    for (let k = 0; k < rot; k++) {
+      let nm = 0;
+      if (m & 1) nm |= 2;
+      if (m & 2) nm |= 4;
+      if (m & 4) nm |= 8;
+      if (m & 8) nm |= 1;
+      m = nm;
+    }
+    return m;
+  }
+  function getPressurizedPipes() {
+    const vis = new Set();
+    if (!(pipeMask(0) & 8)) return vis;
+    const q = [0]; vis.add(0);
+    const dirs = [[-1,0,1,4],[0,1,2,8],[1,0,4,1],[0,-1,8,2]];
+    while (q.length) {
+      const cur = q.shift(), r = Math.floor(cur / 3), c = cur % 3, m = pipeMask(cur);
+      for (const [dr, dc, outB, inB] of dirs) {
+        if (!(m & outB)) continue;
+        const nr = r + dr, nc = c + dc;
+        if (nr >= 0 && nr < 3 && nc >= 0 && nc < 3) {
+          const ni = nr * 3 + nc;
+          if (!vis.has(ni) && (pipeMask(ni) & inB)) { vis.add(ni); q.push(ni); }
+        }
+      }
+    }
+    return vis;
+  }
+
+  function currentSceneProps() {
+    const r = state.room, v = state.view, p = [];
+    if (r === 5) {
+      if (v === 'crate' && has('r5_crate_open') && !has('r5_corkscrew_taken')) p.push({ id:'r5_cork', asset:'prop_corkscrew', x:56, y:28, w:14, h:18, rot:-28 });
+      if (v === 'bottle' && has('r5_bottle_corkscrew') && !has('r5_bottle_open')) p.push({ id:'r5_cork_in', asset:'prop_corkscrew', x:49.5, y:15, w:13, h:20, rot:0, inserted:true, turnDeg:180 });
+      if (v === 'strongbox' && has('r5_strongbox_open') && !has('r5_wrench_taken')) p.push({ id:'r5_wr', asset:'prop_wrench', x:44, y:30, w:18, h:16, rot:-10 });
+      if (v === 'barrel') {
+        if (has('r5_barrel_wrench') && !has('r5_barrel_open')) p.push({ id:'r5_wr_in', asset:'prop_wrench', x:51, y:74, w:15, h:18, rot:35, inserted:true, turnDeg:90 });
+        if (has('r5_barrel_open') && !has('r5_key_taken')) p.push({ id:'r5_ckey', asset:'prop_cellar_key', x:50, y:57, w:13, h:18, rot:72 });
+      }
+      if (v === 'door' && has('r5_door_key_in') && !has('r5_door_open')) p.push({ id:'r5_dkey_in', asset:'prop_cellar_key', x:38.5, y:59, w:10, h:16, rot:0, inserted:true, turnDeg:90 });
+    }
+    if (r === 6) {
+      if (v === 'curtain' && has('r6_curtain_open') && !has('r6_punch_taken')) p.push({ id:'r6_punch', asset:'prop_ticket_punch', x:59, y:89, w:14, h:16, rot:-74 });
+      if (v === 'cloche' && has('r6_cloche_open') && !has('r6_barkey_taken')) p.push({ id:'r6_bkey', asset:'prop_bar_key', x:55, y:65, w:12, h:15, rot:58 });
+      if (v === 'suitcase' && has('r6_suitcase_open') && !has('r6_ticket_taken')) p.push({ id:'r6_tkt', asset:'prop_train_ticket', x:50, y:61, w:16, h:14, rot:-6 });
+      if (v === 'bar') {
+        if (has('r6_bar_key_in') && !has('r6_bar_open')) p.push({ id:'r6_bkey_in', asset:'prop_bar_key', x:36.5, y:54, w:9, h:14, rot:0, inserted:true, turnDeg:90 });
+        if (has('r6_lockbox_open') && !has('r6_ckey_taken')) p.push({ id:'r6_ckey', asset:'prop_carriage_key', x:50, y:68, w:13, h:16, rot:76 });
+      }
+      if (v === 'door' && has('r6_door_key_in') && !has('r6_door_open')) p.push({ id:'r6_dkey_in', asset:'prop_carriage_key', x:64.6, y:36, w:9, h:15, rot:0, inserted:true, turnDeg:90 });
+    }
+    if (r === 7) {
+      if (v === 'bench' && has('r7_bench_open') && !has('r7_tweezers_taken')) p.push({ id:'r7_twz', asset:'prop_tweezers', x:59, y:77, w:12, h:15, rot:72 });
+      if (v === 'tray' && has('r7_tray_open') && !has('r7_gear_taken')) p.push({ id:'r7_gear', asset:'prop_brass_gear', x:61, y:64, w:12, h:14, rot:14 });
+      if (v === 'clock') {
+        if (has('r7_gear_in')) p.push({ id:'r7_gear_in', asset:'prop_brass_gear', x:58, y:35, w:8, h:11, rot:0, inserted:!has('r7_clock_running'), turnDeg:120 });
+        if (has('r7_clock_running') && !has('r7_chestkey_taken')) p.push({ id:'r7_chkey', asset:'prop_chest_key', x:58, y:86, w:10, h:13, rot:84 });
+      }
+      if (v === 'chest') {
+        if (has('r7_chest_key_in') && !has('r7_chest_open')) p.push({ id:'r7_chkey_in', asset:'prop_chest_key', x:50, y:24, w:9, h:14, rot:0, inserted:true, turnDeg:90 });
+        if (has('r7_chrono_open') && !has('r7_akey_taken')) p.push({ id:'r7_akey', asset:'prop_atelier_key', x:59, y:16, w:12, h:14, rot:78 });
+      }
+      if (v === 'door' && has('r7_door_key_in') && !has('r7_door_open')) p.push({ id:'r7_dkey_in', asset:'prop_atelier_key', x:39, y:59, w:9, h:15, rot:0, inserted:true, turnDeg:90 });
+    }
+    if (r === 8) {
+      if (v === 'cart' && has('r8_cart_open') && !has('r8_knife_taken')) p.push({ id:'r8_knife', asset:'prop_palette_knife', x:66, y:65, w:15, h:15, rot:-32 });
+      if (v === 'crate') {
+        if (has('r8_crate_prying') && !has('r8_crate_open')) p.push({ id:'r8_knife_in', asset:'prop_palette_knife', x:50, y:55, w:14, h:17, rot:-25, inserted:true, turnDeg:48 });
+        if (has('r8_crate_open') && !has('r8_turp_taken')) p.push({ id:'r8_turp', asset:'prop_turpentine', x:50, y:44, w:11, h:18, rot:-8 });
+      }
+      if (v === 'lockbox') {
+        if (has('r8_box_solvent') && !has('r8_box_clean')) p.push({ id:'r8_turp_in', asset:'prop_turpentine', x:49, y:48, w:12, h:19, rot:-35, inserted:true, turnDeg:-32 });
+        if (has('r8_box_unlocked') && !has('r8_lkey_taken')) p.push({ id:'r8_lkey', asset:'prop_loft_key', x:50, y:68, w:13, h:16, rot:76 });
+      }
+      if (v === 'door' && has('r8_door_key_in') && !has('r8_door_open')) p.push({ id:'r8_dkey_in', asset:'prop_loft_key', x:39, y:56, w:9, h:15, rot:0, inserted:true, turnDeg:90 });
+    }
+    if (r === 9) {
+      if (v === 'bench' && !has('r9_trowel_taken')) p.push({ id:'r9_trowel', asset:'prop_trowel', x:62, y:56, w:17, h:19, rot:28 });
+      if (v === 'pot') {
+        if (has('r9_pot_digging') && !has('r9_pot_open')) p.push({ id:'r9_trowel_in', asset:'prop_trowel', x:48, y:62, w:15, h:18, rot:35, inserted:true, turnDeg:-48 });
+        if (has('r9_pot_open') && !has('r9_crank_taken')) p.push({ id:'r9_crank', asset:'prop_vent_crank', x:49, y:64, w:16, h:18, rot:18 });
+      }
+      if (v === 'vent') {
+        if (has('r9_crank_in')) p.push({ id:'r9_crank_in', asset:'prop_vent_crank', x:51, y:54, w:15, h:20, rot:10, inserted:!has('r9_vent_open'), turnDeg:180 });
+        if (has('r9_vent_open') && !has('r9_valve_taken')) p.push({ id:'r9_valve', asset:'prop_copper_valve', x:48, y:83, w:13, h:18, rot:0 });
+      }
+      if (v === 'fountain') {
+        if (has('r9_valve_in')) p.push({ id:'r9_valve_in', asset:'prop_copper_valve', x:56, y:24, w:11, h:15, rot:0, inserted:!has('r9_fountain_filled'), turnDeg:120 });
+        if (has('r9_capsule_open') && !has('r9_gkey_taken')) p.push({ id:'r9_gkey', asset:'prop_gate_key', x:52, y:69, w:12, h:15, rot:76 });
+      }
+      if (v === 'door' && has('r9_door_key_in') && !has('r9_door_open')) p.push({ id:'r9_dkey_in', asset:'prop_gate_key', x:53, y:64, w:9, h:15, rot:0, inserted:true, turnDeg:90 });
+    }
+    if (r === 10) {
+      if (v === 'desk' && has('r10_desk_open') && !has('r10_monocle_taken')) p.push({ id:'r10_mono', asset:'prop_monocle', x:64, y:69, w:15, h:16, rot:-18 });
+      if (v === 'bullion' && has('r10_loupe_in')) p.push({ id:'r10_loupe', asset:'prop_monocle', x:53, y:52, w:18, h:22, rot:-15, inserted:true, turnDeg:12 });
+      if (v === 'scale' && has('r10_scale_open') && !has('r10_blade_taken')) p.push({ id:'r10_blade', asset:'prop_key_blade', x:61, y:74, w:13, h:12, rot:74 });
+      if (v === 'terminal' && has('r10_term_open')) {
+        if (!has('r10_card_taken')) p.push({ id:'r10_card', asset:'prop_director_card', x:31, y:78, w:13, h:16, rot:-8 });
+        if (!has('r10_bow_taken')) p.push({ id:'r10_bow', asset:'prop_key_bow', x:49, y:79, w:13, h:16, rot:8 });
+      }
+      if (v === 'door' && !has('r10_door_open')) {
+        if (has('r10_card_in')) p.push({ id:'r10_card_in', asset:'prop_director_card', x:50, y:11, w:9, h:11, rot:90, inserted:false, turnDeg:0 });
+        if (has('r10_key_in')) p.push({ id:'r10_vkey_in', asset:'prop_vault_master_key', x:50, y:90, w:10, h:16, rot:0, inserted:!has('r10_key_turned'), turnDeg:90 });
+      }
+    }
+    return p;
+  }
+
+  function renderSceneProps() {
+    return currentSceneProps().map(p => {
+      const turning = state.turningPropId === p.id;
+      const deg = (p.rot || 0) + (turning ? (p.turnDeg || 90) : 0);
+      const cls = `scene-prop${p.inserted ? ' inserted' : ''}`;
+      return `<img class="${cls}" src="img/props/${p.asset}.png" alt="" style="left:${p.x}%;top:${p.y}%;width:${p.w}%;height:${p.h}%;--rot:${p.rot||0}deg;transform:translate(-50%,-50%) rotate(${deg}deg) scale(${turning ? 1.05 : 1});" />`;
+    }).join('');
+  }
+
+  function performPropTurn(propId, cb) {
+    if (state.turningPropId) return;
+    state.turningPropId = propId;
+    sfx.screw();
+    render();
+    setTimeout(() => {
+      state.turningPropId = null;
+      cb();
+      render();
+    }, 290);
+  }
+
   function render() {
     const rm = ROOMS[state.room];
+    const totalRooms = Object.keys(ROOMS).length;
     const showPulse = state.hintSpot && state.hintSpot.view === state.view;
     document.getElementById('app').innerHTML = `
       <div class="topbar">
         <button class="room-badge" data-act="openRooms">${T(rm.badge)} ▾</button>
         <div class="top-titles">
           <span class="top-title">${T(rm.title)}</span>
-          <span class="top-sub">${rm.stars} · ${T(rm.diff)} (${completedRooms.size}/4)</span>
+          <span class="top-sub">${rm.stars} · ${T(rm.diff)} (${completedRooms.size}/${totalRooms})</span>
         </div>
         <div style="flex:1;"></div>
         <button class="top-btn" data-act="openHint">💡 ${L('Hint','提示')}</button>
@@ -898,6 +1658,7 @@
         <div class="stage-shell">
           <div class="photo-frame ${state.camAnim}" id="photoFrame">
             <img class="scene-img" src="${currentPhoto()}" alt="Room Scene" />
+            ${renderSceneProps()}
             ${renderHits()}
             ${showPulse ? `<div class="hint-pulse" style="left:${state.hintSpot.x}%;top:${state.hintSpot.y}%;"></div>` : ''}
             ${state.view !== 'room' ? `<button class="back-pill" data-act="zoom:room">↓ ${L('Step Back to Room','退回房间全景')}</button>` : ''}
@@ -913,8 +1674,11 @@
               const id = state.inv[i];
               if (!id) return `<div class="inv-slot empty"></div>`;
               const it = ITEMS[id], sel = state.selected === id;
+              const icoHtml = it.propAsset
+                ? `<img class="inv-prop-img" src="img/props/${it.propAsset}.png" alt="" />`
+                : `<span class="inv-ico">${it.ico}</span>`;
               return `<div class="inv-slot ${sel ? 'selected' : ''}" data-act="selItem:${id}" role="button" tabindex="0">
-                <span class="inv-ico">${it.ico}</span>
+                ${icoHtml}
                 <span class="inv-lbl">${T(it.name)}</span>
                 <button class="inv-zoom-btn" data-act="inspect:${id}" title="Inspect">🔍</button>
               </div>`;
@@ -973,6 +1737,8 @@
       const id = act.split(':')[1];
       if (id === 'navyCard') state.overlay = 'inspectCard';
       else if (id === 'spiritLamp' || id === 'litLamp') state.overlay = 'inspectLamp';
+      else if (id === 'trainTicket') state.overlay = 'inspectTicket';
+      else if (id === 'keyBlade') state.overlay = 'inspectKeyBlade';
       else { state.overlay = 'inspectItem'; state.overlayData = id; }
       return render();
     }
@@ -986,6 +1752,16 @@
       if (state.selected === 'flintLighter' && id === 'spiritLamp' && state.overlay !== 'inspectLamp') {
         state.overlay = 'inspectLamp'; sfx.zoom();
         say(L('Inspecting Spirit Lamp — tap the lamp wick directly with your Flint Lighter!', '放大酒精灯——直接点击灯芯用打火机点燃！'));
+        return render();
+      }
+      if (state.selected === 'ticketPunch' && id === 'trainTicket' && state.overlay !== 'inspectTicket') {
+        state.overlay = 'inspectTicket'; sfx.zoom();
+        say(L('Inspecting First-Class Ticket — tap directly on the ticket with your Ticket Punch!', '放大头等车票——直接点击车票打孔显影！'));
+        return render();
+      }
+      if (state.selected === 'keyBow' && id === 'keyBlade' && state.overlay !== 'inspectKeyBlade') {
+        state.overlay = 'inspectKeyBlade'; sfx.zoom();
+        say(L('Inspecting Titanium Key Blade — tap the blade with your Brass Key Bow to forge the Master Key!', '放大钛钢钥匙齿杆——直接点击齿杆装上黄铜握柄！'));
         return render();
       }
       state.selected = (state.selected === id) ? null : id;
@@ -1006,6 +1782,12 @@
           if (d.id === 'r2_vault') { state.flags.add('r2_safe_open'); say(L('6548 accepted! Wall vault opens revealing the Study Master Key!', '6548 正确！墙内保险箱弹开，露出书房总钥匙！'), true); }
           if (d.id === 'r3_canister') { state.flags.add('r3_bench_open'); say(L('385 unlocked the brass canister — Ornate Skeleton Key inside!', '385 正确！黄铜密码罐弹开，里面是复古镂空钥匙！'), true); }
           if (d.id === 'r4_vault') { state.flags.add('r4_vault_open'); say(L('9163 verified! Digital vault opens revealing the RFID Keycard!', '9163 正确！电子保险箱弹开，露出金黑门禁卡！'), true); }
+          if (d.id === 'r5_strongbox') { state.flags.add('r5_strongbox_open'); say(L('3174 unlocked the iron strongbox — a heavy forged Iron Spigot Wrench lies on the velvet!', '3174 破解成功！酒窖铁箱弹开，红绒垫上放着桶阀铁扳手！'), true); }
+          if (d.id === 'r6_lockbox') { state.flags.add('r6_lockbox_open'); say(L('1241 verified! The brass conductor lockbox clicks open revealing the Carriage Master Key!', '1241 密码正确！列车长密码盒弹开，露出车厢通行总钥匙！'), true); }
+          if (d.id === 'r7_chrono') { state.flags.add('r7_chrono_open'); say(L('0317 calibrated! The circular brass chronometer opens revealing the Swiss Atelier Key!', '0317 校准正确！天文台黄铜密码盒弹开，露出工坊大门钥匙！'), true); }
+          if (d.id === 'r8_lockbox') { state.flags.add('r8_box_unlocked'); say(L('8973 accepted! The brick wall safe unlatches revealing the forged-iron Loft Key!', '8973 正确！砖墙保险箱弹开，露出锻铁阁楼大门钥匙！'), true); }
+          if (d.id === 'r9_capsule') { state.flags.add('r9_capsule_open'); say(L('2469 unlocked the floating waterproof brass capsule — ornate Victorian Gate Key inside!', '2469 破解成功！防水黄铜胶囊旋开，里面藏着温室锻铁花门钥匙！'), true); }
+          if (d.id === 'r10_term') { state.flags.add('r10_term_open'); say(L('7418 accepted! The steel security shutter rolls up (wide vault updated) revealing the Silver Director Card & Brass Key Bow!', '7418 密码正确！安全钢卷帘门轰隆升起（金库全景同步更新），露出银色行长门禁卡与雕花钥匙握柄！'), true); }
         } else {
           state.keypadErr = true; state.keypadCode = ''; sfx.locked();
           say(L('Incorrect code. Double-check your room clues!', '密码错误，请核对房间线索！'));
@@ -1195,6 +1977,331 @@
       return render();
     }
     if (act === 'r4_openPenthouseDoor') { state.flags.add('r4_door_open'); say(L('Swung open the penthouse door onto the glittering skyline — MASTER ESCAPE COMPLETE!', '推开观星室大门步入璀璨夜景露台——第 04 室大师通关！'), true); markEscaped(); return render(); }
+
+    // === ROOM 05: The Tuscan Wine Cellar ===
+    if (act === 'r5_openCrate') { state.flags.add('r5_crate_open'); sfx.fabric(); say(L('Lifted the harvest crate lid — vintage ledger & Brass Corkscrew in the straw!', '掀开葡萄园收获木箱盖，稻草里放着陈年酒账和黄铜开瓶器！'), true); return render(); }
+    if (act === 'r5_readLedger') return openNote(['Cellar Vintage Ledger','托斯卡纳酒窖陈年酒账'],['PRIVATE RESERVE ARCHIVE · CELLAR 501','501 窖 · 珍藏年份登记簿'],['Four reserve casks logged by Roman vintage:\n\n• Barolo — MCMLXXXIV\n• Brunello — MCMXCI\n• Chianti — MCMLXXXVII\n• Amarone — MCMXCIII\n\n(Uncork the gold-foil bottle on the rack for the strongbox cipher rule.)','四批珍藏酒桶的罗马数字年份记录：\n\n• 巴罗洛 — MCMLXXXIV\n• 布鲁奈罗 — MCMXCI\n• 基安蒂 — MCMLXXXVII\n• 阿玛罗尼 — MCMXCIII\n\n（拔开酒架上金箔酒瓶的木塞，查看密码箱解码规则。）']);
+    if (act === 'r5_takeCorkscrew') { state.flags.add('r5_corkscrew_taken'); addItem('corkscrew'); return render(); }
+    if (act === 'r5_insertCorkscrew') {
+      if (state.selected === 'corkscrew') { removeItem('corkscrew'); state.flags.add('r5_bottle_corkscrew'); sfx.keyInsert(); say(L('Screwed Brass Corkscrew into the gold-foil cork! Tap again to twist & pull it free.', '黄铜开瓶器已旋入软木塞！再点一下旋转拔出木塞。'), true); }
+      else { sfx.locked(); say(L('Sealed tight with wax and cork. Pick Corkscrew from your toolbox first.', '瓶塞封得很紧，请先点右侧工具箱拿起「黄铜开瓶器」。')); }
+      return render();
+    }
+    if (act === 'r5_pullCork') {
+      return performPropTurn('r5_cork_in', () => {
+        state.flags.add('r5_bottle_open'); sfx.unlock();
+        say(L('Popped the cork! A rolled parchment cipher rule slipped out of the bottle neck!', '啵的一声拔开软木塞！瓶口滑出一张密码规则羊皮纸卷！'), true);
+        openNote(['Bottle-Neck Cipher Scroll','酒瓶暗藏羊皮纸卷'],['STRONGBOX EXTRACTION RULE','铁箱解码规则'],['Sort all four Roman vintages from EARLIEST year to LATEST year.\n\nTake ONLY the final (units) digit of each year — then REVERSE the 4-digit sequence.','将酒账里的四个罗马数字年份按「从最早到最晚」排序。\n\n仅提取每个年份的「个位数字」，再将这 4 位数字「整体倒序」排列，即为铁箱密码。']);
+      });
+    }
+    if (act === 'r5_readScroll') return openNote(['Bottle-Neck Cipher Scroll','酒瓶暗藏羊皮纸卷'],['STRONGBOX EXTRACTION RULE','铁箱解码规则'],['Sort all four Roman vintages from EARLIEST year to LATEST year.\n\nTake ONLY the final (units) digit of each year — then REVERSE the 4-digit sequence.','将酒账里的四个罗马数字年份按「从最早到最晚」排序。\n\n仅提取每个年份的「个位数字」，再将这 4 位数字「整体倒序」排列，即为铁箱密码。']);
+    if (act === 'r5_openStrongbox') return openKeypad('r5_strongbox', '3174', 4, ['Iron Cellar Strongbox','锻铁酒窖密码箱'], ['Apply the uncorked scroll rule to the four Roman vintages.','按羊皮纸规则破解酒账里的四个罗马年份密码。'], ['IV','III','II','I']);
+    if (act === 'r5_takeWrench') { state.flags.add('r5_wrench_taken'); addItem('spigotWrench'); return render(); }
+    if (act === 'r5_clampWrench') {
+      if (state.selected === 'spigotWrench') { removeItem('spigotWrench'); state.flags.add('r5_barrel_wrench'); sfx.keyInsert(); say(L('Clamped Iron Wrench onto the oak barrel brass spigot! Tap again to crank it open.', '锻铁扳手已卡住橡木酒桶黄铜阀门！再点一下用力扳动。'), true); }
+      else { sfx.locked(); say(L('The brass barrel spigot is seized solid. Pick Iron Wrench from your toolbox first.', '酒桶黄铜阀门锈死了，请先点右侧工具箱拿起「桶阀铁扳手」。')); }
+      return render();
+    }
+    if (act === 'r5_turnWrench') {
+      return performPropTurn('r5_wr_in', () => {
+        state.flags.add('r5_barrel_open'); sfx.unlock();
+        say(L('Cranked the spigot — a hidden hatch in the oak barrel swings wide open (wide cellar view updated)!', '扭动阀门触发内部暗销，橡木桶正面圆门弹开（酒窖全景同步更新）！'), true);
+      });
+    }
+    if (act === 'r5_takeCellarKey') { state.flags.add('r5_key_taken'); addItem('cellarKey'); return render(); }
+    if (act === 'r5_insertCellarKey') {
+      if (state.selected === 'cellarKey') { removeItem('cellarKey'); state.flags.add('r5_door_key_in'); sfx.keyInsert(); say(L('Inserted forged-iron Cellar Key into the gate lock! Tap again to turn & escape.', '酒窖铁钥匙已插进锁孔！再点一次转动开门！'), true); }
+      else { sfx.locked(); say(L('Arched cellar gate is bolted shut. Pick Cellar Key from your toolbox first.', '拱石酒窖大门紧锁，请先点右侧工具箱拿起「酒窖铁钥匙」。')); }
+      return render();
+    }
+    if (act === 'r5_turnCellarKey') {
+      return performPropTurn('r5_dkey_in', () => {
+        state.flags.add('r5_door_open');
+        say(L('Swung open the cellar gate to the sunlit Tuscan vineyard — Room 05 escaped!', '推开酒窖铁门走进金色托斯卡纳葡萄园——第 05 室逃脱成功！'), true);
+        markEscaped();
+      });
+    }
+
+    // === ROOM 06: The Orient Express Dining Car ===
+    if (act === 'r6_openCurtain') { state.flags.add('r6_curtain_open'); sfx.fabric(); say(L('Parted burgundy velvet curtains — moonlit Alps outside, Timetable & Ticket Punch on sill!', '拉开丝绒窗帘露出雪山夜色，窗台上放着列车时刻表与检票钳！'), true); return render(); }
+    if (act === 'r6_readTimetable') return openNote(['Alpine Express Timetable','东方快车时刻表'],['NIGHT EXPRESS · CARRIAGE 1928','1928 车厢 · 夜行特快行程'],['• Vienna — Depart 20:15\n• Leg 1 to Zurich: + 3h 25m\n• Leg 2 to Milan: + 2h 40m\n• Leg 3 to Venice: + 1h 50m\n\n(Zero stops between legs. Punch a First-Class Ticket to reveal the conductor cipher mask.)','• 维也纳 — 发车时间 20:15\n• 第 1 段至苏黎世：+ 3 小时 25 分\n• 第 2 段至米兰：+ 2 小时 40 分\n• 第 3 段至威尼斯：+ 1 小时 50 分\n\n（中途不停靠延误。给头等车票打孔即可显现列车长密码提取规则。）']);
+    if (act === 'r6_takePunch') { state.flags.add('r6_punch_taken'); addItem('ticketPunch'); return render(); }
+    if (act === 'r6_liftCloche') { state.flags.add('r6_cloche_open'); sfx.keyInsert(); say(L('Lifted the silver dining cloche — gleaming antique brass Bar Key on the china plate!', '掀开银质餐盖，金边瓷盘正中放着一把精致的黄铜吧台钥匙！'), true); return render(); }
+    if (act === 'r6_takeBarKey') { state.flags.add('r6_barkey_taken'); addItem('barKey'); return render(); }
+    if (act === 'r6_openSuitcase') { state.flags.add('r6_suitcase_open'); sfx.fabric(); say(L('Unbuckled the leather suitcase — an unpunched First-Class Ticket lies inside!', '解开复古皮箱搭扣，丝绸内衬上放着一张尚未打孔的头等车票！'), true); return render(); }
+    if (act === 'r6_takeTicket') { state.flags.add('r6_ticket_taken'); addItem('trainTicket'); return render(); }
+    if (act === 'punchTicket') {
+      if (has('r6_ticket_punched')) { say(L('Ticket mask is already punched!', '车票打孔规则已经显影啦！')); return render(); }
+      if (state.selected === 'ticketPunch') {
+        removeItem('ticketPunch'); state.flags.add('r6_ticket_punched'); sfx.unlock();
+        say(L('Punched the ticket! Return order Venice→Milan→Zurich→Vienna: extract each arrival minutes tens-digit!', '咔嚓打孔成功！按返程顺序读取各站到达时间的「分钟十位数字」！'), true);
+      } else {
+        sfx.locked(); say(L('Pick Ticket Punch from the right toolbox first, then tap directly on the ticket!', '请先点右侧工具箱选中「列车检票钳」，再直接点击上方车票！'));
+      }
+      return render();
+    }
+    if (act === 'r6_insertBarKey') {
+      if (state.selected === 'barKey') { removeItem('barKey'); state.flags.add('r6_bar_key_in'); sfx.keyInsert(); say(L('Inserted Bar Key into the mahogany cabinet lock! Tap again to turn & open.', '吧台小钥匙已插进红木柜锁孔！再点一下转动开柜。'), true); }
+      else { sfx.locked(); say(L('Art-Deco bar cabinet is locked. Pick Bar Key from your toolbox first.', '红木吧台柜锁住了，请先点右侧工具箱拿起「吧台小钥匙」。')); }
+      return render();
+    }
+    if (act === 'r6_turnBarKey') {
+      return performPropTurn('r6_bkey_in', () => {
+        state.flags.add('r6_bar_open'); sfx.unlock();
+        say(L('Opened the mahogany bar — a brass Conductor 4-dial Lockbox sits on the lower shelf!', '打开红木吧台门，下层丝绒架上放着列车长的黄铜四位密码盒！'), true);
+      });
+    }
+    if (act === 'r6_openLockbox') return openKeypad('r6_lockbox', '1241', 4, ["Conductor's Brass Lockbox",'列车长黄铜密码盒'], ['Compute all 4 arrival times from Vienna 20:15, then apply the punched ticket mask.','从维也纳 20:15 累加算出四站到达时间，再按车票打孔规则提取 4 位数字。'], ['VEN','MIL','ZUR','VIE']);
+    if (act === 'r6_takeCarriageKey') { state.flags.add('r6_ckey_taken'); addItem('carriageKey'); return render(); }
+    if (act === 'r6_insertCarriageKey') {
+      if (state.selected === 'carriageKey') { removeItem('carriageKey'); state.flags.add('r6_door_key_in'); sfx.keyInsert(); say(L('Carriage Key inserted in the corridor door! Tap again to turn & step through.', '车厢通行钥匙已插进门锁！再点一次转动开门！'), true); }
+      else { sfx.locked(); say(L('Corridor exit door is bolted. Pick Carriage Key from your toolbox first.', '车厢大门反锁了，请先点右侧工具箱拿起「车厢通行钥匙」。')); }
+      return render();
+    }
+    if (act === 'r6_turnCarriageKey') {
+      return performPropTurn('r6_dkey_in', () => {
+        state.flags.add('r6_door_open');
+        say(L('Unlocked the Orient Express corridor door — Room 06 escaped!', '推开东方快车走廊大门——第 06 室逃脱成功！'), true);
+        markEscaped();
+      });
+    }
+
+    // === ROOM 07: The Horologist's Workshop ===
+    if (act === 'r7_openBench') { state.flags.add('r7_bench_open'); sfx.fabric(); say(L('Pulled open the oak workbench drawer — Calibration Drift Log & Steel Tweezers inside!', '拉开橡木工作台抽屉，里面放着走时误差日志和精密钢镊子！'), true); return render(); }
+    if (act === 'r7_readDriftLog') return openNote(["Horologist's Drift Log",'瑞士钟表匠误差日志'],['CALIBRATION RECORD · ATELIER 707','707 工坊 · 走时校准手记'],['Note on the repaired wall pendulum clock:\n\n• Inspection mirror flips the dial HORIZONTALLY (left ↔ right).\n• True mechanical movement currently runs +18 MINUTES FAST.\n\n(Enter the TRUE calibrated 4-digit HHMM time on the chronometer lockbox.)','墙上古董摆钟校准备注：\n\n• 检修镜会让表盘呈「左右水平镜像」翻转。\n• 机芯实际走时比标准时间「快 18 分钟」。\n\n（在圆形天文台密码盒输入还原并校准后的真实 4 位时间 HHMM。）']);
+    if (act === 'r7_takeTweezers') { state.flags.add('r7_tweezers_taken'); addItem('tweezers'); return render(); }
+    if (act === 'r7_liftBellJar') { state.flags.add('r7_tray_open'); sfx.keyInsert(); say(L('Lifted the glass bell-jar — delicate Swiss Brass Escapement Gear on the velvet!', '取下玻璃钟罩，天鹅绒托盘上放着一枚极其精密的黄铜擒纵齿轮！'), true); return render(); }
+    if (act === 'r7_takeGear') {
+      if (state.selected === 'tweezers') { removeItem('tweezers'); state.flags.add('r7_gear_taken'); addItem('brassGear'); }
+      else { sfx.locked(); say(L('Too tiny and oily to lift by hand! Pick Steel Tweezers from your toolbox first.', '齿轮太精细怕沾指油！请先点右侧工具箱拿起「精密钢镊子」夹取。')); }
+      return render();
+    }
+    if (act === 'r7_openClockCase') { state.flags.add('r7_clock_open'); sfx.screw(); say(L('Swung open the pendulum clock glass bezel — missing an escapement wheel!', '打开墙上摆钟玻璃门，铜制齿轮传动组缺了一枚擒纵齿轮！'), true); return render(); }
+    if (act === 'r7_mountGear') {
+      if (state.selected === 'brassGear') { removeItem('brassGear'); state.flags.add('r7_gear_in'); sfx.keyInsert(); say(L('Seated Brass Escapement Gear! Tap the gear train to set the 3-gear meshing order.', '黄铜擒纵齿轮已就位！再点齿轮组调整三轮传动啮合顺序。'), true); }
+      else { sfx.locked(); say(L('Escapement spindle is empty! Pick Brass Gear from your toolbox first.', '擒纵主轴空着！请先点右侧工具箱拿起「黄铜擒纵齿轮」。')); }
+      return render();
+    }
+    if (act === 'r7_openGearTrain') { state.gearOrder = []; state.overlay = 'gearRatio'; sfx.zoom(); return render(); }
+    if (act === 'gearReset') { state.gearOrder = []; sfx.zoom(); return render(); }
+    if (act.startsWith('gear:')) {
+      const t = Number(act.split(':')[1]);
+      if (!state.gearOrder.includes(t)) state.gearOrder.push(t);
+      sfx.screw();
+      if (state.gearOrder.length === 3) {
+        if (state.gearOrder.join(',') === '6,8,12') {
+          state.flags.add('r7_clock_running'); state.overlay = null; sfx.unlock();
+          say(L('6T → 8T → 12T meshed! Pendulum swings to life, revealing a Chest Key & mirrored dial!', '6齿→8齿→12齿完美啮合！座钟恢复走时，底部弹出工具箱钥匙，表盘呈现镜像时间！'), true);
+        } else {
+          state.gearOrder = []; sfx.locked();
+          say(L('Gears jammed! Ascending torque ratio requires Smallest → Largest tooth count.', '齿轮卡死了！必须按齿数从小到大依次啮合传动。'));
+        }
+      }
+      return render();
+    }
+    if (act === 'r7_readMirrorClock') { state.flags.add('r7_clock_inspected'); state.overlay = 'mirrorClock'; sfx.zoom(); return render(); }
+    if (act === 'r7_takeChestKey') { state.flags.add('r7_chestkey_taken'); addItem('chestKey'); return render(); }
+    if (act === 'r7_insertChestKey') {
+      if (state.selected === 'chestKey') { removeItem('chestKey'); state.flags.add('r7_chest_key_in'); sfx.keyInsert(); say(L('Inserted Chest Key into the tool chest! Tap again to turn & lift the lid.', '工具箱钥匙已插进锁孔！再点一次转动开盖。'), true); }
+      else { sfx.locked(); say(L('The mahogany tool chest is locked. Pick Chest Key from your toolbox first.', '红木钟表工具箱锁住了，请先点右侧工具箱拿起「工具箱钥匙」。')); }
+      return render();
+    }
+    if (act === 'r7_turnChestKey') {
+      return performPropTurn('r7_chkey_in', () => {
+        state.flags.add('r7_chest_open'); sfx.unlock();
+        say(L('Opened the tool chest — brass Marine Chronometer 4-digit Lockbox rests inside!', '打开工具箱，里面放着一只圆形黄铜天文台四位密码盒！'), true);
+      });
+    }
+    if (act === 'r7_openChrono') return openKeypad('r7_chrono', '0317', 4, ['Brass Chronometer Lockbox','黄铜天文台密码盒'], ['Un-mirror the clock face horizontally, then adjust for the Drift Log (HHMM).','先将表盘做水平镜像还原，再按误差日志校准得出真实 4 位时间 HHMM。'], ['H','H','M','M']);
+    if (act === 'r7_takeAtelierKey') { state.flags.add('r7_akey_taken'); addItem('atelierKey'); return render(); }
+    if (act === 'r7_insertAtelierKey') {
+      if (state.selected === 'atelierKey') { removeItem('atelierKey'); state.flags.add('r7_door_key_in'); sfx.keyInsert(); say(L('Atelier Key inserted in the oak workshop door! Tap again to turn & escape.', '工坊大门钥匙已插进锁孔！再点一次转动开门！'), true); }
+      else { sfx.locked(); say(L('Swiss oak shop door is locked tight. Pick Atelier Key from your toolbox first.', '工坊大门反锁了，请先点右侧工具箱拿起「工坊大门钥匙」。')); }
+      return render();
+    }
+    if (act === 'r7_turnAtelierKey') {
+      return performPropTurn('r7_dkey_in', () => {
+        state.flags.add('r7_door_open');
+        say(L('Stepped out into the sunlit Alpine village lane — Room 07 escaped!', '推开瑞士橡木门步入阿尔卑斯阳光石板街——第 07 室逃脱成功！'), true);
+        markEscaped();
+      });
+    }
+
+    // === ROOM 08: The Parisian Painter's Loft ===
+    if (act === 'r8_openCart') { state.flags.add('r8_cart_open'); sfx.fabric(); say(L('Pulled open the taboret cart drawer — Pigment Mixing Ledger & steel Palette Knife inside!', '拉开画家推车抽屉，里面放着颜料混合手记与钢刃调色刮刀！'), true); return render(); }
+    if (act === 'r8_readPigmentLedger') return openNote(['Montmartre Pigment Ledger','蒙马特画室颜料手记'],['STUDIO FORMULA · LOFT 814','814 阁楼 · 调色配方'],['Count the exact painted squares of each base pigment on the unveiled geometric canvas (Red, Blue, Yellow, Black):\n\n• 🟠 Orange = Red + Yellow\n• 🟢 Green  = Blue + Yellow\n• 🟣 Purple = Red + Blue\n• ⚫ Slate  = Yellow − Black','仔细数出揭幕油画上红、蓝、黄、黑四种颜料方格的数量（忽略空白画布）：\n\n• 🟠 橙 = 红 + 黄\n• 🟢 绿 = 蓝 + 黄\n• 🟣 紫 = 红 + 蓝\n• ⚫ 灰黑 = 黄 − 黑']);
+    if (act === 'r8_takeKnife') { state.flags.add('r8_knife_taken'); addItem('paletteKnife'); return render(); }
+    if (act === 'r8_unveilEasel') { state.flags.add('r8_easel_open'); sfx.fabric(); say(L('Pulled off the dropcloth — vivid geometric oil canvas appears (wide loft view updated)! Tap to count.', '扯下防尘亚麻布，色彩鲜明的几何油画跃然眼前（画室全景同步更新）！点击画布细数色块。'), true); return render(); }
+    if (act === 'r8_inspectCanvas') { state.flags.add('r8_canvas_viewed'); state.overlay = 'easelGuide'; sfx.zoom(); return render(); }
+    if (act === 'r8_wedgeKnife') {
+      if (state.selected === 'paletteKnife') { removeItem('paletteKnife'); state.flags.add('r8_crate_prying'); sfx.keyInsert(); say(L('Wedged steel Palette Knife under the crimson wax seal! Tap again to pry it open.', '钢刃调色刮刀已楔入红蜡封口！再点一次撬开木箱。'), true); }
+      else { sfx.locked(); say(L('Sealed shut with hardened crimson wax. Pick Palette Knife from your toolbox first.', '木箱被红火漆封死了，请先点右侧工具箱拿起「调色刮刀」。')); }
+      return render();
+    }
+    if (act === 'r8_pryCrate') {
+      return performPropTurn('r8_knife_in', () => {
+        state.flags.add('r8_crate_open'); sfx.unlock();
+        say(L('Cracked the wax seal and lifted the crate lid — amber bottle of Turpentine solvent inside!', '咔嚓撬开火漆木箱，木屑里放着一瓶琥珀色松节油溶剂！'), true);
+      });
+    }
+    if (act === 'r8_takeTurpentine') { state.flags.add('r8_turp_taken'); addItem('turpentine'); return render(); }
+    if (act === 'r8_pourTurpentine') {
+      if (state.selected === 'turpentine') { removeItem('turpentine'); state.flags.add('r8_box_solvent'); sfx.fabric(); say(L('Poured pure Turpentine onto the dried white oil paint! Tap again to wipe the safe clean.', '松节油已泼洒在干涸白油漆上！再点一下擦拭干净。'), true); }
+      else { sfx.locked(); say(L('Keypad is buried under dried white oil paint! Pick Turpentine from your toolbox first.', '密码箱表面糊满干涸白油漆！请先点右侧工具箱拿起「松节油溶剂」。')); }
+      return render();
+    }
+    if (act === 'r8_wipePaint') {
+      return performPropTurn('r8_turp_in', () => {
+        state.flags.add('r8_box_clean'); sfx.unlock();
+        say(L('Wiped the paint away — 4 enamel dots (🟠 🟢 🟣 ⚫) & brass keypad gleam cleanly!', '油漆彻底溶解擦净！露出橙、绿、紫、黑四颗珐琅色点与黄铜密码盘！'), true);
+      });
+    }
+    if (act === 'r8_openBoxKeypad') return openKeypad('r8_lockbox', '8973', 4, ['Brick Wall Studio Safe','蒙马特砖墙暗保险箱'], ['Enter the 4 mixed-pigment counts in dot order: 🟠 🟢 🟣 ⚫.','按珐琅色点顺序 🟠 🟢 🟣 ⚫ 输入颜料混合计算结果。'], ['🟠','🟢','🟣','⚫']);
+    if (act === 'r8_takeLoftKey') { state.flags.add('r8_lkey_taken'); addItem('loftKey'); return render(); }
+    if (act === 'r8_insertLoftKey') {
+      if (state.selected === 'loftKey') { removeItem('loftKey'); state.flags.add('r8_door_key_in'); sfx.keyInsert(); say(L('Inserted forged-iron Loft Key! Tap again to turn & open the steel door.', '阁楼铁钥匙已插进锁孔！再点一次转动打开钢门！'), true); }
+      else { sfx.locked(); say(L('Heavy black steel loft door is bolted. Pick Loft Key from your toolbox first.', '黑色工业钢门反锁了，请先点右侧工具箱拿起「阁楼铁钥匙」。')); }
+      return render();
+    }
+    if (act === 'r8_turnLoftKey') {
+      return performPropTurn('r8_dkey_in', () => {
+        state.flags.add('r8_door_open');
+        say(L('Swung open the steel door onto Parisian Montmartre rooftops — Room 08 escaped!', '推开黑钢大门步入巴黎蒙马特阳光露台——第 08 室逃脱成功！'), true);
+        markEscaped();
+      });
+    }
+
+    // === ROOM 09: The Victorian Conservatory ===
+    if (act === 'r9_readRiddle') return openNote(['Botanical Sunlight Ledger','维多利亚温室日照逻辑手记'],['GLASSHOUSE 903 · CAPSULE CIPHER','903 温室 · 胶囊密码谜题'],['Daily sunlight hours required by four rare specimens:\n\n• Cactus needs 3 hours MORE than Orchid.\n• Fern needs EXACTLY HALF as many hours as Bonsai.\n• Bonsai sits EXACTLY MIDWAY between Fern and Orchid.\n• All four specimens together require 21 hours.\n\nCapsule Dial Order:  Fern · Bonsai · Orchid · Cactus','温室四种珍稀植物的每日光照时长满足以下条件：\n\n• 仙人掌比兰花多 3 小时。\n• 蕨类恰好是盆景的一半。\n• 盆景恰好位于蕨类与兰花的正中间。\n• 四种植物每日总光照恰好为 21 小时。\n\n黄铜胶囊输入顺序：蕨类 · 盆景 · 兰花 · 仙人掌']);
+    if (act === 'r9_takeTrowel') { state.flags.add('r9_trowel_taken'); addItem('trowel'); return render(); }
+    if (act === 'r9_plungeTrowel') {
+      if (state.selected === 'trowel') { removeItem('trowel'); state.flags.add('r9_pot_digging'); sfx.rug(); say(L('Plunged Brass Trowel into the orchid soil — hit metal! Tap again to excavate.', '黄铜花铲插进兰花盆泥土，碰到了硬金属！再点一次挖出！'), true); }
+      else { sfx.locked(); say(L('Dark soil looks freshly disturbed around the orchids. Pick Trowel from your toolbox first.', '兰花根部泥土有翻动痕迹，请先点右侧工具箱拿起「黄铜花铲」。')); }
+      return render();
+    }
+    if (act === 'r9_digSoil') {
+      return performPropTurn('r9_trowel_in', () => {
+        state.flags.add('r9_pot_open'); sfx.unlock();
+        say(L('Scooped the soil aside — a heavy wrought-iron Roof Vent Crank was buried inside!', '挖开泥土，里面埋着一根重型锻铁天窗摇柄！'), true);
+      });
+    }
+    if (act === 'r9_takeCrank') { state.flags.add('r9_crank_taken'); addItem('ventCrank'); return render(); }
+    if (act === 'r9_mountCrank') {
+      if (state.selected === 'ventCrank') { removeItem('ventCrank'); state.flags.add('r9_crank_in'); sfx.keyInsert(); say(L('Fitted Vent Crank onto the iron pillar gearbox! Tap again to crank open the glass roof.', '天窗摇柄已套上铁柱齿轮轴！再点一下摇开玻璃天窗！'), true); }
+      else { sfx.locked(); say(L('Gearbox square shaft is missing its hand crank. Pick Vent Crank from your toolbox first.', '齿轮箱方轴缺少摇柄！请先点右侧工具箱拿起「天窗摇柄」。')); }
+      return render();
+    }
+    if (act === 'r9_turnCrank') {
+      return performPropTurn('r9_crank_in', () => {
+        state.flags.add('r9_vent_open'); sfx.unlock();
+        say(L('Cranked open the glass roof — golden sunbeams flood the conservatory & pop the pillar hatch!', '摇开温室玻璃天窗，金色阳光倾泻全室，铁柱下方暗格同步弹开！'), true);
+      });
+    }
+    if (act === 'r9_takeValve') { state.flags.add('r9_valve_taken'); addItem('copperValve'); return render(); }
+    if (act === 'r9_mountValve') {
+      if (state.selected === 'copperValve') { removeItem('copperValve'); state.flags.add('r9_valve_in'); sfx.keyInsert(); say(L('Mounted Copper Valve wheel onto the fountain stem! Tap again to route the water pipes.', '红铜水阀轮已装上大理石喷泉阀杆！再点一下接通内部红铜管网！'), true); }
+      else { sfx.locked(); say(L('Fountain stem is missing its valve wheel! Pick Copper Valve from your toolbox first.', '大理石喷泉阀杆缺少水阀转轮！请先点右侧工具箱拿起「红铜水阀轮」。')); }
+      return render();
+    }
+    if (act === 'r9_openPipePuzzle') { state.overlay = 'pipeRouter'; sfx.zoom(); return render(); }
+    if (act.startsWith('pipe:')) {
+      const idx = Number(act.split(':')[1]);
+      state.pipeRots[idx] = (state.pipeRots[idx] + 1) % 4;
+      sfx.keybeep(idx);
+      const wet = getPressurizedPipes();
+      if (wet.has(8) && (pipeMask(8) & 2)) {
+        state.flags.add('r9_fountain_filled'); state.overlay = null; sfx.unlock();
+        say(L('Water surges through the copper pipes! The fountain fills and floats a brass code capsule!', '水流贯通红铜管网！大理石喷泉蓄满清水，一枚防水黄铜密码胶囊浮出水面！'), true);
+      }
+      return render();
+    }
+    if (act === 'r9_openCapsuleKeypad') return openKeypad('r9_capsule', '2469', 4, ['Waterproof Brass Capsule','浮起防水黄铜密码胶囊'], ['Enter the 4 daily sunlight hours: Fern · Bonsai · Orchid · Cactus.','输入推算出的四种植物日照时长：蕨类 · 盆景 · 兰花 · 仙人掌。'], ['🌿','🪴','🌸','🌵']);
+    if (act === 'r9_takeGateKey') { state.flags.add('r9_gkey_taken'); addItem('gateKey'); return render(); }
+    if (act === 'r9_insertGateKey') {
+      if (state.selected === 'gateKey') { removeItem('gateKey'); state.flags.add('r9_door_key_in'); sfx.keyInsert(); say(L('Inserted wrought-iron Gate Key! Tap again to turn & open the conservatory doors.', '温室铁门钥匙已插进锁孔！再点一次转动开门！'), true); }
+      else { sfx.locked(); say(L('Ornate Victorian double gates are locked. Pick Gate Key from your toolbox first.', '维多利亚锻铁花门锁住了，请先点右侧工具箱拿起「温室铁门钥匙」。')); }
+      return render();
+    }
+    if (act === 'r9_turnGateKey') {
+      return performPropTurn('r9_dkey_in', () => {
+        state.flags.add('r9_door_open');
+        say(L('Swung open the conservatory gates to the English rose garden — Room 09 escaped!', '推开玻璃温室铁门步入阳光英式玫瑰园——第 09 室逃脱成功！'), true);
+        markEscaped();
+      });
+    }
+
+    // === ROOM 10: The Grand Bank Director's Vault ===
+    if (act === 'r10_openDesk') { state.flags.add('r10_desk_open'); sfx.fabric(); say(L('Pulled open marble desk drawer — 4×4 Polybius Cipher Matrix & Gold Monocle Loupe inside!', '拉开行长办公桌抽屉，露出 4×4 密码矩阵卡与金框放大镜！'), true); return render(); }
+    if (act === 'r10_readPolybius') { state.overlay = 'polybiusMatrix'; sfx.zoom(); return render(); }
+    if (act === 'r10_takeMonocle') { state.flags.add('r10_monocle_taken'); addItem('monocle'); return render(); }
+    if (act === 'r10_holdLoupe') {
+      if (state.selected === 'monocle') { removeItem('monocle'); state.flags.add('r10_loupe_in'); sfx.keyInsert(); say(L('Positioned 10× Gold Loupe over the gold bullion bar! Tap the lens to read micro-engraving.', '10 倍金框放大镜已对准金条微雕处！再点一下目镜读取坐标。'), true); }
+      else { sfx.locked(); say(L('Microscopic characters etched on the gold bar — too tiny! Pick Gold Loupe first.', '金条表面有肉眼看不清的微雕字迹！请先点右侧工具箱拿起「金框放大镜」。')); }
+      return render();
+    }
+    if (act === 'r10_inspectBullion') { state.flags.add('r10_bullion_read'); state.overlay = 'bullionMagnify'; sfx.uv(); return render(); }
+    if (act === 'r10_openScalePuzzle') { state.overlay = 'bankerScale'; sfx.zoom(); return render(); }
+    if (act.startsWith('scale:')) {
+      const i = Number(act.split(':')[1]);
+      const cur = state.scalePan[i];
+      state.scalePan[i] = cur === 0 ? 1 : (cur === 1 ? -1 : 0);
+      sfx.keybeep(i + 2);
+      const weights = [7, 15, 28, 47];
+      const leftSum = 53 + weights.reduce((s, w, idx) => s + (state.scalePan[idx] === -1 ? w : 0), 0);
+      const rightSum = weights.reduce((s, w, idx) => s + (state.scalePan[idx] === 1 ? w : 0), 0);
+      if (leftSum === rightSum) {
+        state.flags.add('r10_scale_open'); state.overlay = null; sfx.unlock();
+        say(L('Balanced at 75g = 75g! Base drawer pops open revealing a Titanium Key Blade & Digit 4 plaque!', '两盘精确平衡在 75g = 75g！底座暗格弹出钛钢钥匙齿杆与第 4 位密码铭牌！'), true);
+      }
+      return render();
+    }
+    if (act === 'r10_readScalePlaque') return openNote(['Engraved Balance Plaque','天平底座黄铜铭牌'],['SECURITY TERMINAL · DIGIT 4','安全终端 · 第 4 位密码公式'],['Digit 4 = (Balanced Weight of ONE Pan in grams) − 67\n\nCombine with Digits 1–3 from the Desk Polybius Matrix to open the Wall Security Shutter.','第 4 位密码 = （单侧托盘平衡后的克数）− 67\n\n结合办公桌 4×4 矩阵查出的前三位数字，输入墙上安全终端卷帘门。']);
+    if (act === 'r10_takeKeyBlade') { state.flags.add('r10_blade_taken'); addItem('keyBlade'); return render(); }
+    if (act === 'r10_openTermKeypad') return openKeypad('r10_term', '7418', 4, ['Vault Security Terminal','金库安全卷帘门终端'], ['Enter Polybius Digits 1–3 (B3·D1·A4) + Scale Digit 4.','输入 4×4 矩阵前三位（B3·D1·A4）与天平算出的第 4 位密码。'], ['B3','D1','A4','⚖️']);
+    if (act === 'r10_takeDirectorCard') { state.flags.add('r10_card_taken'); addItem('directorCard'); return render(); }
+    if (act === 'r10_takeKeyBow') { state.flags.add('r10_bow_taken'); addItem('keyBow'); return render(); }
+    if (act === 'assembleVaultKey') {
+      if (has('r10_key_forged')) { say(L('Vault Master Key is already forged!', '金库总钥匙已经组装完成！')); return render(); }
+      if (state.selected === 'keyBow') {
+        removeItem('keyBow'); removeItem('keyBlade');
+        state.flags.add('r10_key_forged'); state.inv.push('vaultMasterKey'); sfx.unlock();
+        say(L('Forged the complete Titanium-and-Brass Vault Master Key! Added to your toolbox.', '咔嗒一声完美拼装成完整的「金库总钥匙」！已收入右侧工具箱。'), true);
+      } else {
+        sfx.locked(); say(L('Pick Key Grip Bow from the right toolbox first, then tap the Titanium Blade above!', '请先点右侧工具箱选中「雕花钥匙握柄」，再点击上方钛钢齿杆拼装！'));
+      }
+      return render();
+    }
+    if (act === 'r10_scanDirectorCard') {
+      if (state.selected === 'directorCard') { removeItem('directorCard'); state.flags.add('r10_card_in'); sfx.unlock(); say(L('Director RFID Card verified — upper electronic bolt DISENGAGED!', '行长门禁卡验证通过——圆形大金库门顶部电子锁已解除！'), true); }
+      else { sfx.locked(); say(L('Upper vault scanner requires the Silver Director Card. Pick Director Card first.', '金库顶部读卡器需要银色行长门禁卡！请先点右侧工具箱拿起「行长门禁卡」。')); }
+      return render();
+    }
+    if (act === 'r10_insertVaultKey') {
+      if (state.selected === 'vaultMasterKey') { removeItem('vaultMasterKey'); state.flags.add('r10_key_in'); sfx.keyInsert(); say(L('Inserted forged Vault Master Key into the lower steel lock! Tap again to turn it.', '金库总钥匙已插进底部重型钢锁！再点一下钥匙转动解开机械栓！'), true); }
+      else if (state.selected === 'keyBlade' || state.selected === 'keyBow') { sfx.locked(); say(L('Incomplete key! Tap 🔍 on Key Blade in toolbox & attach Key Grip Bow to forge first.', '钥匙尚未组装完整！先点道具栏「钛钢钥匙齿杆」的 🔍，再拿起握柄拼装！')); }
+      else { sfx.locked(); say(L('Lower mechanical vault lock requires the forged Vault Master Key.', '底部重型机械锁需要完整组装的「金库总钥匙」。')); }
+      return render();
+    }
+    if (act === 'r10_turnVaultKey') {
+      return performPropTurn('r10_vkey_in', () => {
+        state.flags.add('r10_key_turned'); sfx.unlock();
+        say(L('Heavy mechanical tumblers retracted! Now tap the grand brass wheel to open the bank vault!', '重型机械锁栓全部收回！现在点击中央大黄铜转轮打开金库大门！'), true);
+      });
+    }
+    if (act === 'r10_turnVaultWheel') {
+      if (has('r10_card_in') && has('r10_key_turned')) {
+        state.flags.add('r10_door_open');
+        say(L('The 10-ton circular steel bank vault swings open to the Grand Atrium — GRANDMASTER ESCAPE COMPLETE!', '十吨重的圆形大银行金库门轰然开启——全部 10 间硬核写实密室宗师级通关！'), true);
+        markEscaped();
+      } else if (!has('r10_card_in') && !has('r10_key_turned')) {
+        sfx.locked(); say(L('Dual-lock vault wheel won\'t budge! Disengage BOTH the upper RFID scanner & lower Master Key lock first.', '双锁大金库转轮纹丝不动！必须先解除顶部行长门禁卡锁 AND 底部金库总钥匙机械锁！'));
+      } else if (!has('r10_card_in')) {
+        sfx.locked(); say(L('Lower bolt clear, but upper RFID electronic lock is still red! Scan Director Card at top.', '底部机械锁已解开，但顶部电子锁仍是红灯！请用行长门禁卡刷顶部槽位。'));
+      } else {
+        sfx.locked(); say(L('Upper RFID lock clear, but lower mechanical bolt is engaged! Insert & turn Vault Key at bottom.', '顶部电子锁已解除，但底部机械锁仍未打开！请将拼装好的金库总钥匙插进底部锁孔并转动。'));
+      }
+      return render();
+    }
   });
 
   initRoom(1, false);
