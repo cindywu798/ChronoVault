@@ -366,8 +366,12 @@
 <body>
 <div id="app"></div>
 
+<script src="wave2.js"></script>
+<script src="wave3.js"></script>
 <script>
 (() => {
+  const W2 = window.RE_WAVE2;
+  const W3 = window.RE_WAVE3;
   // === PROCEDURAL FOLEY AUDIO ===
   let ctx = null, soundOn = true;
   function ac() {
@@ -424,6 +428,8 @@
     9:  { id: 9,  badge: ['ROOM 09', '第 09 室'], stars: '★★★★★', diff: ['Lv.9 Expert+', 'Lv.9 专家+'], title: ['The Victorian Conservatory', '维多利亚温室'], sub: ['Glasshouse 903 · Kew Conservatory', '903 温室 · 维多利亚玻璃花房'], thumb: 'img/r9_room_main.jpg' },
     10: { id: 10, badge: ['ROOM 10', '第 10 室'], stars: '★★★★★', diff: ['Lv.10 Grandmaster', 'Lv.10 宗师'], title: ['The Grand Bank Vault', '大银行金库密室'], sub: ['Vault 1000 · Sovereign Reserve', '1000 金库 · 银行行长核心金库'], thumb: 'img/r10_room_main.jpg' }
   };
+  if (W2) Object.assign(ROOMS, W2.ROOMS);
+  if (W3) Object.assign(ROOMS, W3.ROOMS);
 
   const ITEMS = {
     // Room 01
@@ -478,6 +484,8 @@
     keyBow:      { name: ['Key Grip Bow', '雕花钥匙握柄'], ico: '👑', propAsset: 'prop_key_bow', desc: ['Ornate solid brass vault key grip bow. Inspect Key Blade and attach to forge Master Key!', '雕花黄铜钥匙握柄！放大钛钢齿杆后拿起本握柄即可拼装金库总钥匙！'] },
     vaultMasterKey:{ name: ['Vault Key', '金库总钥匙'], ico: '🔑', propAsset: 'prop_vault_master_key', desc: ['Complete forged Titanium-and-Brass Sovereign Vault Master Key!', '完整拼装的钛钢黄铜金库总钥匙，插进圆形金库门底部重型锁孔！'] }
   };
+  if (W2) Object.assign(ITEMS, W2.ITEMS);
+  if (W3) Object.assign(ITEMS, W3.ITEMS);
 
   let completedRooms = new Set(JSON.parse(localStorage.getItem('RealEscape.completed') || '[]'));
   let state;
@@ -493,6 +501,8 @@
       gearOrder: [], pipeRots: [1, 3, 2, 2, 0, 1, 1, 1, 1], scalePan: [0, 0, 0, 0],
       msg: '', msgOk: false, hintSpot: null
     };
+    if (W2) W2.initState(state);
+    if (W3) W3.initState(state);
     const intro = {
       1: L('Suite 408 — tap curtains, sofa pillows, rug, cabinet, or door to zoom in.', '408 套房——直接点击窗帘、抱枕、地毯、矮柜或大门放大搜寻。'),
       2: L("The Architect's Study — inspect desk, bookcase, painting, side-table box, clock, and door.", '建筑师书房——探索书桌、书架、墙画、边桌木盒、座钟与红木大门。'),
@@ -505,7 +515,7 @@
       9: L('Victorian Conservatory — solve the 4-plant sunlight riddle, crank open the roof vents, and route the copper pipes.', '维多利亚温室——破解四植日照逻辑谜题、摇开天窗并接通喷泉红铜水管。'),
       10: L("Grand Bank Vault — decode Polybius coordinates, balance the Mensa two-pan scale, forge the Master Key, and open the dual-lock vault!", '大银行金库密室——查 4×4 矩阵坐标、破解双盘减法天平、拼装总钥匙打开双锁大金库！')
     };
-    say(intro[roomId]);
+    say(intro[roomId] || (W3 && roomId >= 19 ? W3.intro(roomId, L) : (W2 ? W2.intro(roomId, L) : '')));
     preloadRoom(roomId);
     render();
   }
@@ -526,6 +536,8 @@
     9: ['r9_room_main','r9_room_sunlit','r9_bench_open','r9_pot_closed','r9_pot_open','r9_vent_closed','r9_vent_open','r9_fountain_dry','r9_fountain_filled','r9_door_closed','r9_door_open'],
     10: ['r10_room_main','r10_room_shutter_open','r10_desk_closed','r10_desk_open','r10_bullion_idle','r10_scale_closed','r10_scale_open','r10_term_closed','r10_term_open','r10_door_closed','r10_door_open']
   };
+  if (W2) Object.assign(ROOM_IMAGES, W2.ROOM_IMAGES);
+  if (W3) Object.assign(ROOM_IMAGES, W3.ROOM_IMAGES);
   function preloadRoom(id) {
     (ROOM_IMAGES[id] || []).forEach(n => { const i = new Image(); i.src = `img/${n}.jpg`; });
   }
@@ -677,6 +689,8 @@
       if (v === 'terminal') return has('r10_term_open') ? 'img/r10_term_open.jpg' : 'img/r10_term_closed.jpg';
       if (v === 'door') return has('r10_door_open') ? 'img/r10_door_open.jpg' : 'img/r10_door_closed.jpg';
     }
+    if (W3 && r >= 19) { const p = W3.currentPhoto(state, has); if (p) return p; }
+    if (W2) { const p = W2.currentPhoto(state, has); if (p) return p; }
     return 'img/re_room_main_closed.jpg';
   }
 
@@ -914,6 +928,8 @@
         return o;
       }
     }
+    if (W3 && r >= 19) return W3.renderHits(state, has, h);
+    if (W2 && r >= 11) return W2.renderHits(state, has, h);
     return '';
   }
 
@@ -1074,6 +1090,8 @@
       if (!has('r10_key_turned')) return { text: L('Tap the inserted Vault Master Key at the bottom to turn & retract the heavy mechanical bolts!', '再点一下底部的金库总钥匙转动收回机械锁栓！'), spot: { view: 'door', x: 50, y: 90 } };
       return { text: L('Both locks are clear! Tap the grand spoked brass wheel in the center of the vault door to swing it open!', '上下双锁已全部解除！点击大金库门正中央的黄铜转轮推开大门通关！'), spot: { view: 'door', x: 50, y: 50 } };
     }
+    if (W3 && r >= 19) { const wh = W3.getNextHint(state, has, L); if (wh) return wh; }
+    if (W2 && r >= 11) { const wh = W2.getNextHint(state, has, L); if (wh) return wh; }
     return { text: '', spot: null };
   }
 
@@ -1490,7 +1508,7 @@
           <div style="font-size:12px;color:var(--gold);font-weight:700;">${rm.stars} · ${T(rm.diff)}</div>
           <p style="margin:0;font-size:13.5px;color:var(--muted);line-height:1.6;">${nextId
             ? L('Brilliant deduction! Ready to step into the next photorealistic room with deeper mechanisms?', '精彩解谜！准备挑战下一间难度升级、全新机关的写实密室吗？')
-            : L(`Grandmaster Escapist! You conquered all ${totalRooms} photorealistic rooms from Suite 408 to the Grand Bank Vault!`, `密室宗师！你已成功征服全部 ${totalRooms} 间递增难度硬核写实密室！`)
+            : L(`Grandmaster Escapist! You conquered all ${totalRooms} photorealistic rooms!`, `密室宗师！你已成功征服全部 ${totalRooms} 间递增难度硬核写实密室！`)
           }</p>
           <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">
             ${nextId ? `<button class="btn-primary" data-act="switchRoom:${nextId}">${L(`Next: ROOM ${nextPad} →`, `下一关：第 ${nextPad} 室 →`)}</button>` : ''}
@@ -1500,6 +1518,8 @@
         </div>
       </div></div>`;
     }
+    if (W3) { const wo = W3.renderOverlay({ state, has, L, ITEMS }); if (wo) return wo; }
+    if (W2) { const wo = W2.renderOverlay({ state, has, L, ITEMS }); if (wo) return wo; }
     return '';
   }
 
@@ -1613,6 +1633,8 @@
         if (has('r10_key_in')) p.push({ id:'r10_vkey_in', asset:'prop_vault_master_key', x:50, y:90, w:10, h:16, rot:0, inserted:!has('r10_key_turned'), turnDeg:90 });
       }
     }
+    if (W3 && r >= 19) p.push(...W3.currentSceneProps(state, has));
+    else if (W2 && r >= 11) p.push(...W2.currentSceneProps(state, has));
     return p;
   }
 
@@ -1739,6 +1761,8 @@
       else if (id === 'spiritLamp' || id === 'litLamp') state.overlay = 'inspectLamp';
       else if (id === 'trainTicket') state.overlay = 'inspectTicket';
       else if (id === 'keyBlade') state.overlay = 'inspectKeyBlade';
+      else if (W2 && W2.inspectItem(state, id)) {}
+      else if (W3 && W3.inspectItem(state, id)) {}
       else { state.overlay = 'inspectItem'; state.overlayData = id; }
       return render();
     }
@@ -1764,6 +1788,8 @@
         say(L('Inspecting Titanium Key Blade — tap the blade with your Brass Key Bow to forge the Master Key!', '放大钛钢钥匙齿杆——直接点击齿杆装上黄铜握柄！'));
         return render();
       }
+      if (W2 && W2.selectCombine({ state, sfx, say, L }, id)) return render();
+      if (W3 && W3.selectCombine({ state, sfx, say, L }, id)) return render();
       state.selected = (state.selected === id) ? null : id;
       sfx.zoom();
       say(state.selected ? L(`Holding: ${ITEMS[id].name[0]}`, `已拿起：${ITEMS[id].name[1]}`) : L('Put item back in toolbox.', '已放回道具栏。'));
@@ -1788,6 +1814,8 @@
           if (d.id === 'r8_lockbox') { state.flags.add('r8_box_unlocked'); say(L('8973 accepted! The brick wall safe unlatches revealing the forged-iron Loft Key!', '8973 正确！砖墙保险箱弹开，露出锻铁阁楼大门钥匙！'), true); }
           if (d.id === 'r9_capsule') { state.flags.add('r9_capsule_open'); say(L('2469 unlocked the floating waterproof brass capsule — ornate Victorian Gate Key inside!', '2469 破解成功！防水黄铜胶囊旋开，里面藏着温室锻铁花门钥匙！'), true); }
           if (d.id === 'r10_term') { state.flags.add('r10_term_open'); say(L('7418 accepted! The steel security shutter rolls up (wide vault updated) revealing the Silver Director Card & Brass Key Bow!', '7418 密码正确！安全钢卷帘门轰隆升起（金库全景同步更新），露出银色行长门禁卡与雕花钥匙握柄！'), true); }
+          if (W2) W2.evaluateKeypad({ state, say, L }, d.id);
+          if (W3) W3.evaluateKeypad({ state, say, L }, d.id);
         } else {
           state.keypadErr = true; state.keypadCode = ''; sfx.locked();
           say(L('Incorrect code. Double-check your room clues!', '密码错误，请核对房间线索！'));
@@ -2302,6 +2330,8 @@
       }
       return render();
     }
+    if (W2) W2.handleAction({ state, has, sfx, say, L, addItem, removeItem, openNote, openKeypad, performPropTurn, markEscaped, render }, act);
+    if (W3) W3.handleAction({ state, has, sfx, say, L, addItem, removeItem, openNote, openKeypad, performPropTurn, markEscaped, render }, act);
   });
 
   initRoom(1, false);
