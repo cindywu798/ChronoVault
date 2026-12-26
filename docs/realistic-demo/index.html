@@ -434,13 +434,34 @@
   }
 
   // === IMAGE & INVISIBLE HIT-ZONE DEFINITIONS PER VIEW ===
+  const ALL_PHOTOS = [
+    'img/re_room_main.jpg',
+    'img/re_curtain_closed.jpg', 'img/re_curtain_open.jpg', 'img/re_curtain_empty.jpg',
+    'img/re_sofa_closed.jpg', 'img/re_sofa_lifted.jpg', 'img/re_sofa_empty.jpg',
+    'img/re_rug_flat.jpg', 'img/re_rug_lifted.jpg', 'img/re_rug_hatch_open.jpg', 'img/re_rug_hatch_empty.jpg',
+    'img/re_cabinet_closeup.jpg', 'img/re_cabinet_open.jpg', 'img/re_cabinet_empty.jpg',
+    'img/re_safe_open.jpg', 'img/re_safe_empty.jpg',
+    'img/re_door_closed.jpg', 'img/re_door_open.jpg'
+  ];
+  ALL_PHOTOS.forEach(src => { const i = new Image(); i.src = src; });
+
   function currentPhoto() {
     switch (state.view) {
       case 'room': return 'img/re_room_main.jpg';
-      case 'curtain': return state.curtainOpen ? 'img/re_curtain_open.jpg' : 'img/re_curtain_closed.jpg';
-      case 'sofa': return state.pillowLifted ? 'img/re_sofa_lifted.jpg' : 'img/re_sofa_closed.jpg';
-      case 'rug': return state.hatchOpen ? 'img/re_rug_hatch_open.jpg' : (state.rugLifted ? 'img/re_rug_lifted.jpg' : 'img/re_rug_flat.jpg');
-      case 'cabinet': return state.safeOpen ? 'img/re_safe_open.jpg' : (state.drawerOpen ? 'img/re_cabinet_open.jpg' : 'img/re_cabinet_closeup.jpg');
+      case 'curtain':
+        if (!state.curtainOpen) return 'img/re_curtain_closed.jpg';
+        return state.screwdriverTaken ? 'img/re_curtain_empty.jpg' : 'img/re_curtain_open.jpg';
+      case 'sofa':
+        if (!state.pillowLifted) return 'img/re_sofa_closed.jpg';
+        return state.drawerKeyTaken ? 'img/re_sofa_empty.jpg' : 'img/re_sofa_lifted.jpg';
+      case 'rug':
+        if (!state.rugLifted) return 'img/re_rug_flat.jpg';
+        if (!state.hatchOpen) return 'img/re_rug_lifted.jpg';
+        return state.navyCardTaken ? 'img/re_rug_hatch_empty.jpg' : 'img/re_rug_hatch_open.jpg';
+      case 'cabinet':
+        if (state.safeOpen) return state.masterKeyTaken ? 'img/re_safe_empty.jpg' : 'img/re_safe_open.jpg';
+        if (state.drawerOpen) return state.uvTaken ? 'img/re_cabinet_empty.jpg' : 'img/re_cabinet_open.jpg';
+        return 'img/re_cabinet_closeup.jpg';
       case 'door': return state.doorOpen ? 'img/re_door_open.jpg' : 'img/re_door_closed.jpg';
     }
   }
@@ -462,7 +483,6 @@
       if (!state.curtainOpen) return h('pullCurtain', 7, 0, 86, 92, 'action');
       let out = h('readNoteCurtain', 6, 79, 13, 18, 'action');
       if (!state.screwdriverTaken) out += h('takeScrewdriver', 61, 86, 16, 12, 'grab');
-      else out += `<span class="taken-badge" style="left:69%;top:92%;">${L('Taken','已拾取')}</span>`;
       return out;
     }
     if (state.view === 'sofa') {
@@ -475,14 +495,13 @@
       }
       let out = h('readNoteSofa', 43, 74, 14, 19, 'action');
       if (!state.drawerKeyTaken) out += h('takeDrawerKey', 37, 78, 10, 14, 'grab');
-      else out += `<span class="taken-badge" style="left:41%;top:85%;">${L('Taken','已拾取')}</span>`;
       return out;
     }
     if (state.view === 'rug') {
       if (!state.rugLifted) return h('liftRug', 6, 12, 74, 84, 'action');
       if (!state.hatchOpen) return h('unscrewHatch', 56, 42, 26, 34, 'action');
       if (!state.navyCardTaken) return h('takeNavyCard', 58, 48, 20, 24, 'grab');
-      return `<span class="taken-badge" style="left:68%;top:60%;">${L('Empty','已取空')}</span>`;
+      return '';
     }
     if (state.view === 'cabinet') {
       let out = '';
@@ -495,8 +514,6 @@
         out += h('openKeypad', 48, 21, 38, 67, 'action');
       } else if (!state.masterKeyTaken) {
         out += h('takeMasterKey', 52, 54, 24, 22, 'grab');
-      } else {
-        out += `<span class="taken-badge" style="left:64%;top:65%;">${L('Empty','已取空')}</span>`;
       }
       return out;
     }
