@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>RealEscape · 38 Escalating Realistic Escape Rooms</title>
+<title>RealEscape · 48 Escalating Realistic Escape Rooms</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23191715'/><text x='32' y='44' font-size='32' text-anchor='middle'>🔑</text></svg>" />
 <style>
   :root {
@@ -369,11 +369,13 @@
 <script src="wave2.js"></script>
 <script src="wave3.js"></script>
 <script src="wave4.js"></script>
+<script src="wave5.js"></script>
 <script>
 (() => {
   const W2 = window.RE_WAVE2;
   const W3 = window.RE_WAVE3;
   const W4 = window.RE_WAVE4;
+  const W5 = window.RE_WAVE5;
   // === PROCEDURAL FOLEY AUDIO ===
   let ctx = null, soundOn = true;
   function ac() {
@@ -433,6 +435,7 @@
   if (W2) Object.assign(ROOMS, W2.ROOMS);
   if (W3) Object.assign(ROOMS, W3.ROOMS);
   if (W4) Object.assign(ROOMS, W4.ROOMS);
+  if (W5) Object.assign(ROOMS, W5.ROOMS);
 
   const ITEMS = {
     // Room 01
@@ -490,6 +493,7 @@
   if (W2) Object.assign(ITEMS, W2.ITEMS);
   if (W3) Object.assign(ITEMS, W3.ITEMS);
   if (W4) Object.assign(ITEMS, W4.ITEMS);
+  if (W5) Object.assign(ITEMS, W5.ITEMS);
 
   let completedRooms = new Set(JSON.parse(localStorage.getItem('RealEscape.completed') || '[]'));
   let state;
@@ -508,6 +512,7 @@
     if (W2) W2.initState(state);
     if (W3) W3.initState(state);
     if (W4) W4.initState(state);
+    if (W5) W5.initState(state);
     const intro = {
       1: L('Suite 408 — tap curtains, sofa pillows, rug, cabinet, or door to zoom in.', '408 套房——直接点击窗帘、抱枕、地毯、矮柜或大门放大搜寻。'),
       2: L("The Architect's Study — inspect desk, bookcase, painting, side-table box, clock, and door.", '建筑师书房——探索书桌、书架、墙画、边桌木盒、座钟与红木大门。'),
@@ -520,7 +525,7 @@
       9: L('Victorian Conservatory — solve the 4-plant sunlight riddle, crank open the roof vents, and route the copper pipes.', '维多利亚温室——破解四植日照逻辑谜题、摇开天窗并接通喷泉红铜水管。'),
       10: L("Grand Bank Vault — decode Polybius coordinates, balance the Mensa two-pan scale, forge the Master Key, and open the dual-lock vault!", '大银行金库密室——查 4×4 矩阵坐标、破解双盘减法天平、拼装总钥匙打开双锁大金库！')
     };
-    say(intro[roomId] || (W4 && roomId >= 29 ? W4.intro(roomId, L) : (W3 && roomId >= 19 ? W3.intro(roomId, L) : (W2 ? W2.intro(roomId, L) : ''))));
+    say(intro[roomId] || (W5 && roomId >= 39 ? W5.intro(roomId, L) : (W4 && roomId >= 29 ? W4.intro(roomId, L) : (W3 && roomId >= 19 ? W3.intro(roomId, L) : (W2 ? W2.intro(roomId, L) : '')))));
     preloadRoom(roomId);
     render();
   }
@@ -544,6 +549,7 @@
   if (W2) Object.assign(ROOM_IMAGES, W2.ROOM_IMAGES);
   if (W3) Object.assign(ROOM_IMAGES, W3.ROOM_IMAGES);
   if (W4) Object.assign(ROOM_IMAGES, W4.ROOM_IMAGES);
+  if (W5) Object.assign(ROOM_IMAGES, W5.ROOM_IMAGES);
   function preloadRoom(id) {
     (ROOM_IMAGES[id] || []).forEach(n => { const i = new Image(); i.src = `img/${n}.jpg`; });
   }
@@ -695,6 +701,7 @@
       if (v === 'terminal') return has('r10_term_open') ? 'img/r10_term_open.jpg' : 'img/r10_term_closed.jpg';
       if (v === 'door') return has('r10_door_open') ? 'img/r10_door_open.jpg' : 'img/r10_door_closed.jpg';
     }
+    if (W5 && r >= 39) { const p = W5.currentPhoto(state, has); if (p) return p; }
     if (W4 && r >= 29) { const p = W4.currentPhoto(state, has); if (p) return p; }
     if (W3 && r >= 19) { const p = W3.currentPhoto(state, has); if (p) return p; }
     if (W2) { const p = W2.currentPhoto(state, has); if (p) return p; }
@@ -935,6 +942,7 @@
         return o;
       }
     }
+    if (W5 && r >= 39) return W5.renderHits(state, has, h);
     if (W4 && r >= 29) return W4.renderHits(state, has, h);
     if (W3 && r >= 19) return W3.renderHits(state, has, h);
     if (W2 && r >= 11) return W2.renderHits(state, has, h);
@@ -1098,6 +1106,7 @@
       if (!has('r10_key_turned')) return { text: L('Tap the inserted Vault Master Key at the bottom to turn & retract the heavy mechanical bolts!', '再点一下底部的金库总钥匙转动收回机械锁栓！'), spot: { view: 'door', x: 50, y: 90 } };
       return { text: L('Both locks are clear! Tap the grand spoked brass wheel in the center of the vault door to swing it open!', '上下双锁已全部解除！点击大金库门正中央的黄铜转轮推开大门通关！'), spot: { view: 'door', x: 50, y: 50 } };
     }
+    if (W5 && r >= 39) { const wh = W5.getNextHint(state, has, L); if (wh) return wh; }
     if (W4 && r >= 29) { const wh = W4.getNextHint(state, has, L); if (wh) return wh; }
     if (W3 && r >= 19) { const wh = W3.getNextHint(state, has, L); if (wh) return wh; }
     if (W2 && r >= 11) { const wh = W2.getNextHint(state, has, L); if (wh) return wh; }
@@ -1527,6 +1536,7 @@
         </div>
       </div></div>`;
     }
+    if (W5) { const wo = W5.renderOverlay({ state, has, L, ITEMS }); if (wo) return wo; }
     if (W4) { const wo = W4.renderOverlay({ state, has, L, ITEMS }); if (wo) return wo; }
     if (W3) { const wo = W3.renderOverlay({ state, has, L, ITEMS }); if (wo) return wo; }
     if (W2) { const wo = W2.renderOverlay({ state, has, L, ITEMS }); if (wo) return wo; }
@@ -1643,7 +1653,8 @@
         if (has('r10_key_in')) p.push({ id:'r10_vkey_in', asset:'prop_vault_master_key', x:50, y:90, w:10, h:16, rot:0, inserted:!has('r10_key_turned'), turnDeg:90 });
       }
     }
-    if (W4 && r >= 29) p.push(...W4.currentSceneProps(state, has));
+    if (W5 && r >= 39) p.push(...W5.currentSceneProps(state, has));
+    else if (W4 && r >= 29) p.push(...W4.currentSceneProps(state, has));
     else if (W3 && r >= 19) p.push(...W3.currentSceneProps(state, has));
     else if (W2 && r >= 11) p.push(...W2.currentSceneProps(state, has));
     return p;
@@ -1775,6 +1786,7 @@
       else if (W2 && W2.inspectItem(state, id)) {}
       else if (W3 && W3.inspectItem(state, id)) {}
       else if (W4 && W4.inspectItem(state, id)) {}
+      else if (W5 && W5.inspectItem(state, id)) {}
       else { state.overlay = 'inspectItem'; state.overlayData = id; }
       return render();
     }
@@ -1803,6 +1815,7 @@
       if (W2 && W2.selectCombine({ state, sfx, say, L }, id)) return render();
       if (W3 && W3.selectCombine({ state, sfx, say, L }, id)) return render();
       if (W4 && W4.selectCombine({ state, sfx, say, L }, id)) return render();
+      if (W5 && W5.selectCombine({ state, sfx, say, L }, id)) return render();
       state.selected = (state.selected === id) ? null : id;
       sfx.zoom();
       say(state.selected ? L(`Holding: ${ITEMS[id].name[0]}`, `已拿起：${ITEMS[id].name[1]}`) : L('Put item back in toolbox.', '已放回道具栏。'));
@@ -1830,6 +1843,7 @@
           if (W2) W2.evaluateKeypad({ state, say, L }, d.id);
           if (W3) W3.evaluateKeypad({ state, say, L }, d.id);
           if (W4) W4.evaluateKeypad({ state, say, L }, d.id);
+          if (W5) W5.evaluateKeypad({ state, say, L }, d.id);
         } else {
           state.keypadErr = true; state.keypadCode = ''; sfx.locked();
           say(L('Incorrect code. Double-check your room clues!', '密码错误，请核对房间线索！'));
@@ -2347,6 +2361,7 @@
     if (W2) W2.handleAction({ state, has, sfx, say, L, addItem, removeItem, openNote, openKeypad, performPropTurn, markEscaped, render }, act);
     if (W3) W3.handleAction({ state, has, sfx, say, L, addItem, removeItem, openNote, openKeypad, performPropTurn, markEscaped, render }, act);
     if (W4) W4.handleAction({ state, has, sfx, say, L, addItem, removeItem, openNote, openKeypad, performPropTurn, markEscaped, render }, act);
+    if (W5) W5.handleAction({ state, has, sfx, say, L, addItem, removeItem, openNote, openKeypad, performPropTurn, markEscaped, render }, act);
   });
 
   initRoom(1, false);
